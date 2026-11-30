@@ -5,6 +5,9 @@ workflows:
     environment:
       xcode: latest
       node: 24
+      vars:
+        VITE_REVENUECAT_IOS_API_KEY: appl_MpzmHqYaTXmspLrDXyMEwvliFoH
+        VITE_FLORIA_ADS_ENABLED: "false"
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.floria.cycle
@@ -15,7 +18,6 @@ workflows:
           npm run build:ios
       - name: Sign and build IPA
         script: |
-          sed -i '' 's/CURRENT_PROJECT_VERSION = 3;/CURRENT_PROJECT_VERSION = 11;/g' ios/App/App.xcodeproj/project.pbxproj
           xcode-project use-profiles --project ios/App/App.xcodeproj
           xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
     artifacts:

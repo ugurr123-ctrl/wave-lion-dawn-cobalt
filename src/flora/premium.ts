@@ -58,8 +58,8 @@ export async function loadStorePlans(): Promise<StorePlan[]> {
   if (!await configure()) return [];
   const offerings = await Purchases.getOfferings();
   available = (offerings.current?.availablePackages ?? []).flatMap(pkg => {
-    const id: PremiumPlanId | undefined = pkg.packageType === 'WEEKLY' ? 'week'
-      : pkg.packageType === 'MONTHLY' ? 'month' : pkg.packageType === 'ANNUAL' ? 'year' : undefined;
+    const id: PremiumPlanId | undefined = pkg.packageType === 'MONTHLY' ? 'month'
+      : pkg.packageType === 'ANNUAL' ? 'year' : undefined;
     return id ? [{ id, name: planName(id), price: pkg.product.priceString,
       period: { week: 'hafta', month: 'ay', year: 'yıl' }[id], package: pkg }] : [];
   });
