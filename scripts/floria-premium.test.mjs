@@ -26,7 +26,7 @@ async function fixture() {
     { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
   const api = await import('data:text/javascript;base64,' + Buffer.from(js + '\n//' + Math.random()).toString('base64'));
   return { api, state, activate: (until = '2099-01-01T00:00:00Z') => {
-    info = { entitlements: { active: { premium: { isActive: true, expirationDate: until, productIdentifier: pkg.product.identifier } } }, managementURL: 'https://apps.apple.com/account/subscriptions' };
+    info = { entitlements: { active: { floria_premium: { isActive: true, expirationDate: until, productIdentifier: pkg.product.identifier } } }, managementURL: 'https://apps.apple.com/account/subscriptions' };
   } };
 }
 test('prices come from store and repeated initialization configures SDK once', async () => {

@@ -28,3 +28,5 @@ Before enabling ads:
 Verification required before release: sandbox purchase/cancel/pending/restore/refund/expiry on both stores; background/resume state; premium removes banner; consent accepted/rejected/reopened; real layout/banner on iPhone/iPad/Android. Browser tests cannot verify StoreKit or actual ad delivery.
 
 Until products exist, guide/PDF stay accessible and the premium screen reports that sales are coming soon. No existing local records are locked, uploaded or deleted.
+
+RevenueCat project created 30 November: 493ab3b6 (Floria). Entitlement floria_premium (entl4b5767b107), default offering ofrngbca4e7407c. Three Test Store products weekly/monthly/yearly created and attached. These are test products, not Apple/Google sales. Email unconfirmed. iOS real-store configuration blocked by required In-App Purchase p8 key/Key ID/Issuer ID; no existing Apple IAP keys (Active 0). Apple key page prepared at /access/integrations/api/subs. No server credential created or transmitted. No live SDK keys configured.

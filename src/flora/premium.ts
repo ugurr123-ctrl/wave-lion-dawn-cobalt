@@ -28,7 +28,7 @@ export function isPremiumActive(now = new Date()): boolean {
 export function formatUntil(iso: string): string { return new Date(iso).toLocaleDateString('tr-TR'); }
 export function planName(id: PremiumPlanId): string { return { week: 'Haftalık', month: 'Aylık', year: 'Yıllık' }[id]; }
 function applyCustomer(info: CustomerInfo) {
-  const active = info.entitlements.active.premium;
+  const active = info.entitlements.active.floria_premium;
   const match = available.find(p => p.package.product.identifier === active?.productIdentifier);
   // Only the store SDK grants access; localStorage cannot activate a subscription.
   receipt = active?.isActive && active.expirationDate
