@@ -28,6 +28,10 @@
 	<string>Profil fotoğrafını seçmek için fotoğraflarına erişim gerekir. Seçtiğin fotoğraf bu cihazda saklanır.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-1265611390628500~6648139448</string>
+	<key>GADDelayAppMeasurementInit</key>
+	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

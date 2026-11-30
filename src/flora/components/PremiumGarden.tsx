@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { DEMO_PURCHASES_ENABLED, FREE_LINE, formatUntil, isPremiumActive, planName, PREMIUM_INCLUDES, PREMIUM_PLANS, purchasePlan, readReceipt, restorePlan } from '../premium';
+import React, { useEffect, useState } from 'react';
+import { adPrivacyRequired, openAdPrivacy } from '../admob';
+import { FREE_LINE, formatUntil, isPremiumActive, planName, PREMIUM_INCLUDES, loadStorePlans, purchasePlan, readReceipt, restorePlan, subscriptionManagementURL, type StorePlan } from '../premium';
 
 export function PremiumGarden({
   compact = false,
@@ -12,26 +13,51 @@ export function PremiumGarden({
 }) {
   const [receipt, setReceipt] = useState(readReceipt);
   const [note, setNote] = useState('');
+  const [plans, setPlans] = useState<StorePlan[]>([]);
+  const [busy, setBusy] = useState(true);
+  const [privacyOptions, setPrivacyOptions] = useState(adPrivacyRequired);
+  useEffect(() => {
+    let mounted = true;
+    const sync = () => setReceipt(readReceipt());
+    window.addEventListener('flora-premium', sync);
+    const privacySync = () => setPrivacyOptions(adPrivacyRequired());
+    window.addEventListener('flora-ad-privacy', privacySync);
+    loadStorePlans().then(items => { if (mounted) { setPlans(items); sync(); } })
+      .catch(() => { if (mounted) setNote('Mağazaya bağlanılamadı. Biraz sonra tekrar dene.'); })
+      .finally(() => { if (mounted) setBusy(false); });
+    return () => { mounted = false; window.removeEventListener('flora-premium', sync); window.removeEventListener('flora-ad-privacy', privacySync); };
+  }, []);
   const active = isPremiumActive();
 
-  const buy = (id: (typeof PREMIUM_PLANS)[number]['id']) => {
-    const next = purchasePlan(id);
+  const buy = async (id: StorePlan['id']) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+    const next = await purchasePlan(id);
     setReceipt(next);
-    const message = `${planName(id)} açıldı. ${formatUntil(next.until)} tarihine kadar. Yeni plan bugünden sayılır.`;
+    const message = next ? `Premium açıldı. ${formatUntil(next.until)} tarihine kadar.` : 'Ödemenin mağazada tamamlanması bekleniyor.';
     setNote(message);
     showToast?.('Premium', message, 'success');
     onChange?.();
+    } catch (error) {
+      if (!(error as { userCancelled?: boolean }).userCancelled) setNote('Satın alma tamamlanamadı. Ücret ve abonelik durumunu mağazadan kontrol edebilirsin.');
+    } finally { setBusy(false); }
   };
 
-  const restore = () => {
-    const found = restorePlan();
+  const restore = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+    const found = await restorePlan();
     setReceipt(readReceipt());
     const message = found
       ? `${planName(found.plan)} geri yüklendi. ${formatUntil(found.until)} tarihine kadar.`
-      : 'Bu cihazda geçerli bir satın alma bulunamadı.';
+      : 'Mağaza hesabında aktif bir abonelik bulunamadı.';
     setNote(message);
     showToast?.(found ? 'Geri yüklendi' : 'Satın alma yok', message, 'info');
     onChange?.();
+    } catch { setNote('Satın almalar geri yüklenemedi. Mağaza hesabını ve bağlantını kontrol et.'); }
+    finally { setBusy(false); }
   };
 
   return (
@@ -62,28 +88,37 @@ export function PremiumGarden({
         </ul>
         <p className="mt-3 text-[11px] text-white/75 leading-relaxed">{FREE_LINE}</p>
       </div>
-      {DEMO_PURCHASES_ENABLED && <>
+      {plans.length > 0 && <>
       <div className={`relative mt-4 grid gap-2 ${compact ? 'grid-cols-1' : 'grid-cols-3'}`}>
-        {PREMIUM_PLANS.map((plan) => (
+        {plans.map((plan) => (
           <button
             key={plan.id}
             type="button"
+            disabled={busy || active}
             onClick={() => buy(plan.id)}
             className={`rounded-2xl px-3 py-3 text-left cursor-pointer border ${
               plan.id === 'year' ? 'bg-white text-[#4a1230] border-white' : 'bg-white/10 border-white/25'
             }`}
           >
-            <span className="block text-[10px] font-semibold uppercase tracking-wide opacity-70">{plan.note}</span>
+            <span className="block text-[10px] font-semibold uppercase tracking-wide opacity-70">Otomatik yenilenir</span>
             <span className="block text-sm font-semibold mt-1">{plan.name}</span>
-            <span className="block text-lg font-semibold">{plan.price} TL</span>
+            <span className="block text-lg font-semibold">{plan.price} / {plan.period}</span>
           </button>
         ))}
       </div>
-      <button type="button" onClick={restore} className="relative mt-3 w-full text-xs font-semibold underline underline-offset-4 cursor-pointer">
+      <p className="relative mt-3 text-xs text-center">Ödeme mağaza hesabından alınır. Abonelik iptal edilene kadar seçilen dönem ve mağazada gösterilen fiyatla yenilenir. İptali mağazanın abonelik ayarlarından yapabilirsin.</p>
+      </>}
+      <button type="button" disabled={busy} onClick={restore} className="relative mt-3 min-h-11 w-full text-xs font-semibold underline underline-offset-4 cursor-pointer">
         Satın almayı geri yükle
       </button>
-      </>}
-      {!DEMO_PURCHASES_ENABLED && <p className="relative mt-4 text-center text-sm">Premium alımı şu anda kapalı.</p>}
+      {busy && <p className="relative mt-4 text-center text-sm" role="status">Mağaza işlemi sürüyor…</p>}
+      {!busy && plans.length === 0 && <p className="relative mt-4 text-center text-sm">Premium yakında mağazada kullanıma açılacak.</p>}
+      <div className="relative mt-3 flex flex-wrap justify-center gap-4 text-xs underline">
+        {active && <a href={subscriptionManagementURL()} target="_blank" rel="noreferrer">Aboneliği yönet</a>}
+        <a href="https://floria.business/gizlilik/" target="_blank" rel="noreferrer">Gizlilik</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer">Kullanım koşulları</a>
+      </div>
+      {privacyOptions && <button type="button" className="relative mt-3 min-h-11 w-full text-xs underline" onClick={() => { void openAdPrivacy().catch(() => setNote('Gizlilik seçenekleri açılamadı. Daha sonra tekrar dene.')); }}>Reklam gizlilik tercihleri</button>}
       {note && <p className="relative mt-2 text-center text-[11px] text-white/85">{note}</p>}
     </div>
   );
@@ -102,7 +137,6 @@ export function PremiumRibbon({ active, onOpen }: { active: boolean; onOpen: () 
   return (
     <button type="button" onClick={onOpen} className="w-full rounded-[24px] bg-white border border-[#f3c3d4] px-4 py-3 text-left cursor-pointer">
       <p className="text-sm font-semibold text-[#4a1230]">👑 Kraliçe planı</p>
-      {DEMO_PURCHASES_ENABLED && <p className="text-[11px] text-[#805062] mt-1 leading-relaxed">Rehber ve PDF özeti bu planda. Haftalık 50 TL, aylık 99 TL, yıllık 499 TL.</p>}
       <p className="text-[11px] text-[#805062] mt-1">{FREE_LINE}</p>
     </button>
   );

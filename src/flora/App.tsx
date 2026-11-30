@@ -18,7 +18,8 @@ import { WaterSettingsModal } from './components/WaterSettingsModal';
 import { DoctorReportModal } from './components/DoctorReportModal';
 import { RehberTab } from './components/GuideHub';
 import { cycleDayFromLastPeriod, phaseForCycleDay, parseLocalISO, toLocalISO } from './utils/cycleIntelligence';
-import { isPremiumActive } from './premium';
+import { isPremiumActive, loadStorePlans, refreshPremium, premiumSalesEnabled } from './premium';
+import { PremiumGarden } from './components/PremiumGarden';
 import { defaultPartnerShare, PARTNER_ENABLED } from './types';
 import { syncReminders } from './notifications';
 
@@ -135,6 +136,15 @@ export default function App() {
 
   // User Profile State
   const [profile, setProfile] = useState<UserProfile>(emptyProfile);
+  const [, setPremiumRevision] = useState(0);
+  useEffect(() => {
+    const sync = () => setPremiumRevision(value => value + 1);
+    const refresh = () => { if (document.visibilityState === 'visible') void refreshPremium().catch(() => {}); };
+    window.addEventListener('flora-premium', sync);
+    document.addEventListener('visibilitychange', refresh);
+    void loadStorePlans().catch(() => {});
+    return () => { window.removeEventListener('flora-premium', sync); document.removeEventListener('visibilitychange', refresh); };
+  }, []);
 
   // Day Data Map
   const [dayDataMap, setDayDataMap] = useState<Record<string, DayInfo>>({});
@@ -458,7 +468,7 @@ export default function App() {
           )}
 
           {activeTab === 'rehber' && (
-            <RehberTab
+            premiumSalesEnabled() && !isPremiumActive() ? <PremiumGarden /> : <RehberTab
               phase={phase}
               cycleDay={cycleDay}
               cycleLength={profile.cycleLength}
@@ -478,7 +488,7 @@ export default function App() {
 
           {activeTab === 'raporlar' && (
             <ReportsTab
-              onOpenDoctorReport={() => setShowDoctorReportModal(true)}
+              onOpenDoctorReport={() => premiumSalesEnabled() && !isPremiumActive() ? setActiveTab('profil') : setShowDoctorReportModal(true)}
               cycleLength={profile.cycleLength}
               periodLength={profile.periodLength}
               lastPeriodDate={profile.lastPeriodDate}
@@ -503,6 +513,7 @@ export default function App() {
           )}
 
           {activeTab === 'profil' && (
+            <div className="space-y-6">
             <ProfileTab
               profile={profile}
               onUpdateProfile={handleUpdateProfile}
@@ -514,6 +525,8 @@ export default function App() {
               reminderError={reminderError}
               onReminderError={setReminderError}
             />
+            <PremiumGarden showToast={showToast} />
+            </div>
           )}
         </main>
 
