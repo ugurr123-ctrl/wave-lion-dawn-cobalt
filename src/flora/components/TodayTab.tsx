@@ -224,8 +224,124 @@ export const TodayTab: React.FC<TodayTabProps> = ({
 
   return (
     <div className="floria-today-grid floria-tab-grid space-y-4 pb-40 pt-2 select-none text-[#1f1a1c]">
+      {/* Cycle day stays first so it is visible immediately on opening Today. */}
+      <section className="relative w-full rounded-3xl bg-white p-6 shadow-[0_16px_36px_rgba(216,27,96,0.1)] border border-pink-100/70 flex flex-col items-center text-center overflow-hidden">
+        <div className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-[#ffd9de] text-[#b0004a] text-xs font-bold mb-3 shadow-xs">
+          <Sparkles className="w-3.5 h-3.5 text-[#d81b60]" />
+          <span>{lastPeriodDate ? `${phaseName} · ${currentDayInfo.cycleDay}. gün` : 'Son adet tarihi kaydedilmedi'}</span>
+        </div>
+
+        {lastPeriodDate && <>
+        {/* Meditative Breathing Cycle Ring with Orbiting Particles */}
+        <div
+          onClick={onOpenSymptomModal}
+          className="relative w-48 h-48 flex items-center justify-center my-1 cursor-pointer active:scale-95 transition-transform select-none group"
+        >
+          {/* Luminous Pulsing Outer Aura */}
+          <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-rose-500/25 via-fuchsia-400/25 to-amber-300/20 blur-2xl animate-pulse pointer-events-none opacity-90" />
+          <div className="absolute -inset-1 rounded-full border border-pink-200/60 pointer-events-none" />
+
+          {/* Clockwise Orbit Ring with Glowing Particles */}
+          <div className="absolute inset-0 pointer-events-none z-20 overflow-visible animate-spin-slow">
+            <span className="absolute -top-3 left-6 text-amber-400 text-sm filter drop-shadow-[0_0_8px_#facc15]">🌸</span>
+            <span className="absolute top-3 right-0 text-emerald-400 text-xs filter drop-shadow-[0_0_8px_#10b981]">🌿</span>
+            <span className="absolute top-12 -right-3 text-pink-500 text-xs filter drop-shadow-[0_0_8px_#ec4899]">✨</span>
+            <span className="absolute bottom-3 right-1 text-cyan-400 text-xs filter drop-shadow-[0_0_8px_#22d3ee]">🌼</span>
+            <span className="absolute -bottom-3 right-10 text-purple-400 text-xs filter drop-shadow-[0_0_8px_#c084fc]">🌺</span>
+            <span className="absolute -bottom-3 left-9 text-rose-400 text-xs filter drop-shadow-[0_0_8px_#fb7185]">🍃</span>
+            <span className="absolute bottom-5 -left-2 text-amber-400 text-xs filter drop-shadow-[0_0_8px_#facc15]">✨</span>
+            <span className="absolute top-5 left-0 text-emerald-400 text-xs filter drop-shadow-[0_0_8px_#10b981]">🌿</span>
+          </div>
+
+          {/* Circular Frame with SVG Progress */}
+          <div className="relative w-44 h-44 rounded-full bg-gradient-to-br from-pink-50 via-white to-pink-100 flex items-center justify-center p-3 shadow-[0_12px_32px_rgba(216,27,96,0.18),inset_0_2px_4px_rgba(255,255,255,0.9)]">
+            <svg className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" fill="none" opacity="0.55" r="50" stroke="#ffd9de" strokeLinecap="round" strokeWidth="7" />
+              <circle
+                className="drop-shadow-[0_2px_8px_rgba(216,27,96,0.45)]"
+                cx="60"
+                cy="60"
+                fill="none"
+                r="50"
+                stroke="url(#progressGlowGradient)"
+                strokeDasharray="314"
+                strokeDashoffset={314 * (1 - cycleProgress)}
+                strokeLinecap="round"
+                strokeWidth="8"
+              />
+              <defs>
+                <linearGradient id="progressGlowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#ec4899" />
+                  <stop offset="50%" stopColor="#d81b60" />
+                  <stop offset="100%" stopColor="#b0004a" />
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="10" fill="#ffffff" r="4.5" stroke="#b0004a" strokeWidth="2.5" style={{ filter: 'drop-shadow(0 0 6px #d81b60)' }} />
+            </svg>
+
+            {/* Inner Hub */}
+            <div className="w-32 h-32 rounded-full bg-white flex flex-col items-center justify-center shadow-[inset_0_3px_8px_rgba(176,0,74,0.06),0_4px_14px_rgba(128,80,98,0.08)] border border-pink-100 relative overflow-hidden select-none">
+              <span className="text-[11px] font-black text-[#805062] leading-none tracking-normal text-center">
+                Döngünün
+              </span>
+              <div className="flex items-baseline justify-center gap-0.5 leading-none my-0.5">
+                <span className="text-4xl font-black text-[#b0004a] tracking-tight">{currentDayInfo.cycleDay}</span>
+                <span className="text-lg font-black text-[#d81b60]">.</span>
+              </div>
+              <span className="text-[11px] font-bold text-[#1f1a1c] leading-tight">Gün</span>
+              <div className="mt-1 px-2.5 py-0.5 rounded-full bg-pink-100/70 text-[#b0004a] border border-pink-200 shadow-xs flex items-center gap-1">
+                <span className="text-[10px]">🌸</span>
+                <span className="text-[9.5px] font-black tracking-tight">{conceptionInfo.status} Doğurganlık</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Scientific Conception Rate & Next Period Strip */}
+        <div className="grid grid-cols-2 gap-2.5 w-full mt-4">
+          <div className="p-3 rounded-2xl bg-pink-50/60 border border-pink-100 flex flex-col items-center text-center">
+            <span className="text-[11px] font-semibold text-[#805062]">Gelecek Adet</span>
+            <span className="text-base font-black text-[#1f1a1c] mt-0.5">
+              {Math.max(1, cycleLength - currentDayInfo.cycleDay)} Gün
+            </span>
+          </div>
+          <div className="p-3 rounded-2xl bg-[#ffd9e4]/70 border border-pink-200/70 flex flex-col items-center text-center">
+            <span className="text-[11px] font-semibold text-[#805062]">Tahmini doğurganlık</span>
+            <span className="text-base font-black text-[#b0004a] mt-0.5">
+              {conceptionInfo.label}
+            </span>
+          </div>
+        </div>
+
+        <p className="text-[11px] text-[#805062] mt-3 leading-relaxed text-center px-2">
+          {conceptionInfo.explanation} Takvim tahminini gebelikten korunmak için kullanmayın.
+        </p>
+
+        </>}
+
+        {/* Button to Record Symptoms */}
+        <button
+          onClick={onOpenSymptomModal}
+          className="w-full mt-4 py-3.5 px-4 rounded-full bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-[0_8px_20px_rgba(216,27,96,0.3)] active:scale-98 transition-transform cursor-pointer"
+        >
+          <span>Belirti kaydet</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            if (!onPeriodStarted) return;
+            soundEngine.playDropletSound();
+            onPeriodStarted();
+          }}
+          disabled={lastPeriodDate === toLocalISO(new Date())}
+          className="w-full mt-2 py-3 px-4 rounded-full border border-pink-200 bg-white text-[#b0004a] text-xs font-bold cursor-pointer disabled:opacity-60 disabled:cursor-default"
+        >
+          {lastPeriodDate === toLocalISO(new Date()) ? 'Bugün periyodumun birinci günü' : 'Periyodumun birinci günü'}
+        </button>
+      </section>
+
       {/* GREETING & PHASE BADGES */}
-      <section className="flex flex-col gap-2 pt-1">
+      <section className="floria-tab-heading flex flex-col gap-2 pt-1">
         <div className="flex items-center justify-between">
           <div>
             <span className="text-xs font-semibold text-[#805062] block">
@@ -252,7 +368,7 @@ export const TodayTab: React.FC<TodayTabProps> = ({
       </section>
 
       {/* RUH HALİ & ÖFKE ÖNCESİ ŞEFKATLİ RAHATLAMA ALANI */}
-      <div className={`p-5 rounded-3xl bg-gradient-to-br ${moodAdvice.colorTheme} border shadow-[0_8px_24px_rgba(216,27,96,0.08)] space-y-3.5 transition-all`}>
+      <div className={`floria-mood-card p-5 rounded-3xl bg-gradient-to-br ${moodAdvice.colorTheme} border shadow-[0_8px_24px_rgba(216,27,96,0.08)] space-y-3.5 transition-all`}>
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <div className={`w-9 h-9 rounded-2xl flex items-center justify-center text-lg shadow-xs ${
@@ -446,122 +562,6 @@ export const TodayTab: React.FC<TodayTabProps> = ({
           ))}
         </div>
       </div>
-
-      {/* HERO 14TH DAY CARD WITH BREATHING CYCLE RING & ACCURATE CONCEPTION RATE */}
-      <section className="relative w-full rounded-3xl bg-white p-6 shadow-[0_16px_36px_rgba(216,27,96,0.1)] border border-pink-100/70 flex flex-col items-center text-center overflow-hidden">
-        <div className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-[#ffd9de] text-[#b0004a] text-xs font-bold mb-3 shadow-xs">
-          <Sparkles className="w-3.5 h-3.5 text-[#d81b60]" />
-          <span>{lastPeriodDate ? `${phaseName} · ${currentDayInfo.cycleDay}. gün` : 'Son adet tarihi kaydedilmedi'}</span>
-        </div>
-
-        {lastPeriodDate && <>
-        {/* Meditative Breathing Cycle Ring with Orbiting Particles */}
-        <div
-          onClick={onOpenSymptomModal}
-          className="relative w-48 h-48 flex items-center justify-center my-1 cursor-pointer active:scale-95 transition-transform select-none group"
-        >
-          {/* Luminous Pulsing Outer Aura */}
-          <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-rose-500/25 via-fuchsia-400/25 to-amber-300/20 blur-2xl animate-pulse pointer-events-none opacity-90" />
-          <div className="absolute -inset-1 rounded-full border border-pink-200/60 pointer-events-none" />
-
-          {/* Clockwise Orbit Ring with Glowing Particles */}
-          <div className="absolute inset-0 pointer-events-none z-20 overflow-visible animate-spin-slow">
-            <span className="absolute -top-3 left-6 text-amber-400 text-sm filter drop-shadow-[0_0_8px_#facc15]">🌸</span>
-            <span className="absolute top-3 right-0 text-emerald-400 text-xs filter drop-shadow-[0_0_8px_#10b981]">🌿</span>
-            <span className="absolute top-12 -right-3 text-pink-500 text-xs filter drop-shadow-[0_0_8px_#ec4899]">✨</span>
-            <span className="absolute bottom-3 right-1 text-cyan-400 text-xs filter drop-shadow-[0_0_8px_#22d3ee]">🌼</span>
-            <span className="absolute -bottom-3 right-10 text-purple-400 text-xs filter drop-shadow-[0_0_8px_#c084fc]">🌺</span>
-            <span className="absolute -bottom-3 left-9 text-rose-400 text-xs filter drop-shadow-[0_0_8px_#fb7185]">🍃</span>
-            <span className="absolute bottom-5 -left-2 text-amber-400 text-xs filter drop-shadow-[0_0_8px_#facc15]">✨</span>
-            <span className="absolute top-5 left-0 text-emerald-400 text-xs filter drop-shadow-[0_0_8px_#10b981]">🌿</span>
-          </div>
-
-          {/* Circular Frame with SVG Progress */}
-          <div className="relative w-44 h-44 rounded-full bg-gradient-to-br from-pink-50 via-white to-pink-100 flex items-center justify-center p-3 shadow-[0_12px_32px_rgba(216,27,96,0.18),inset_0_2px_4px_rgba(255,255,255,0.9)]">
-            <svg className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 120 120">
-              <circle cx="60" cy="60" fill="none" opacity="0.55" r="50" stroke="#ffd9de" strokeLinecap="round" strokeWidth="7" />
-              <circle
-                className="drop-shadow-[0_2px_8px_rgba(216,27,96,0.45)]"
-                cx="60"
-                cy="60"
-                fill="none"
-                r="50"
-                stroke="url(#progressGlowGradient)"
-                strokeDasharray="314"
-                strokeDashoffset={314 * (1 - cycleProgress)}
-                strokeLinecap="round"
-                strokeWidth="8"
-              />
-              <defs>
-                <linearGradient id="progressGlowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#ec4899" />
-                  <stop offset="50%" stopColor="#d81b60" />
-                  <stop offset="100%" stopColor="#b0004a" />
-                </linearGradient>
-              </defs>
-              <circle cx="60" cy="10" fill="#ffffff" r="4.5" stroke="#b0004a" strokeWidth="2.5" style={{ filter: 'drop-shadow(0 0 6px #d81b60)' }} />
-            </svg>
-
-            {/* Inner Hub */}
-            <div className="w-32 h-32 rounded-full bg-white flex flex-col items-center justify-center shadow-[inset_0_3px_8px_rgba(176,0,74,0.06),0_4px_14px_rgba(128,80,98,0.08)] border border-pink-100 relative overflow-hidden select-none">
-              <span className="text-[11px] font-black text-[#805062] leading-none tracking-normal text-center">
-                Döngünün
-              </span>
-              <div className="flex items-baseline justify-center gap-0.5 leading-none my-0.5">
-                <span className="text-4xl font-black text-[#b0004a] tracking-tight">{currentDayInfo.cycleDay}</span>
-                <span className="text-lg font-black text-[#d81b60]">.</span>
-              </div>
-              <span className="text-[11px] font-bold text-[#1f1a1c] leading-tight">Gün</span>
-              <div className="mt-1 px-2.5 py-0.5 rounded-full bg-pink-100/70 text-[#b0004a] border border-pink-200 shadow-xs flex items-center gap-1">
-                <span className="text-[10px]">🌸</span>
-                <span className="text-[9.5px] font-black tracking-tight">{conceptionInfo.status} Doğurganlık</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Scientific Conception Rate & Next Period Strip */}
-        <div className="grid grid-cols-2 gap-2.5 w-full mt-4">
-          <div className="p-3 rounded-2xl bg-pink-50/60 border border-pink-100 flex flex-col items-center text-center">
-            <span className="text-[11px] font-semibold text-[#805062]">Gelecek Adet</span>
-            <span className="text-base font-black text-[#1f1a1c] mt-0.5">
-              {Math.max(1, cycleLength - currentDayInfo.cycleDay)} Gün
-            </span>
-          </div>
-          <div className="p-3 rounded-2xl bg-[#ffd9e4]/70 border border-pink-200/70 flex flex-col items-center text-center">
-            <span className="text-[11px] font-semibold text-[#805062]">Tahmini doğurganlık</span>
-            <span className="text-base font-black text-[#b0004a] mt-0.5">
-              {conceptionInfo.label}
-            </span>
-          </div>
-        </div>
-
-        <p className="text-[11px] text-[#805062] mt-3 leading-relaxed text-center px-2">
-          {conceptionInfo.explanation} Takvim tahminini gebelikten korunmak için kullanmayın.
-        </p>
-
-        </>}
-
-        {/* Button to Record Symptoms */}
-        <button
-          onClick={onOpenSymptomModal}
-          className="w-full mt-4 py-3.5 px-4 rounded-full bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-[0_8px_20px_rgba(216,27,96,0.3)] active:scale-98 transition-transform cursor-pointer"
-        >
-          <span>Belirti kaydet</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            if (!onPeriodStarted) return;
-            soundEngine.playDropletSound();
-            onPeriodStarted();
-          }}
-          disabled={lastPeriodDate === toLocalISO(new Date())}
-          className="w-full mt-2 py-3 px-4 rounded-full border border-pink-200 bg-white text-[#b0004a] text-xs font-bold cursor-pointer disabled:opacity-60 disabled:cursor-default"
-        >
-          {lastPeriodDate === toLocalISO(new Date()) ? 'Bugün periyodumun birinci günü' : 'Periyodumun birinci günü'}
-        </button>
-      </section>
 
       {/* 5-DAY MINI CALENDAR STRIP */}
       <div className="bg-white rounded-3xl p-4 shadow-sm border border-pink-100 space-y-3">
