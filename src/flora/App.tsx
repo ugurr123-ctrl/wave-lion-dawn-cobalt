@@ -1,3 +1,6 @@
+import { useLanguage } from './i18n';
+import { getLocale } from './i18n';
+import { translateDisplay } from './i18n';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -49,7 +52,7 @@ function blankDay(day: number, profile: UserProfile): DayInfo {
   return {
     date,
     dayNumber: day,
-    dayName: new Date(`${date}T00:00:00`).toLocaleDateString('tr-TR', { weekday: 'long' }),
+    dayName: new Date(`${date}T00:00:00`).toLocaleDateString(getLocale(), { weekday: 'long' }),
     cycleDay,
     phase,
     isToday: date === toLocalISO(new Date()),
@@ -107,6 +110,8 @@ const emptyProfile = (): UserProfile => ({
 });
 
 export default function App() {
+  const language = useLanguage();
+  useEffect(() => { document.documentElement.lang = language; }, [language]);
   const [activeTab, setActiveTab] = useState<TabType>('bugun');
   const [menuLabel, setMenuLabel] = useState('Bugün');
   const [selectedDay, setSelectedDay] = useState<number>(() => new Date().getDate());
@@ -227,7 +232,7 @@ export default function App() {
       current = false;
       document.removeEventListener('visibilitychange', refresh);
     };
-  }, [ready, supplements, profile.quietHoursStart, profile.quietHoursEnd, profile.reminderIntervalMin]);
+  }, [language, ready, supplements, profile.quietHoursStart, profile.quietHoursEnd, profile.reminderIntervalMin]);
 
   // Toast Notification Helper
   const showToast = (title: string, message: string, type: 'success' | 'info' | 'water' = 'info') => {
@@ -369,7 +374,7 @@ export default function App() {
   const currentDayInfo: DayInfo = {
     date: toLocalISO(today),
     dayNumber: todayNumber,
-    dayName: today.toLocaleDateString('tr-TR', { weekday: 'long' }),
+    dayName: today.toLocaleDateString(getLocale(), { weekday: 'long' }),
     cycleDay,
     phase,
     isToday: true,
@@ -408,7 +413,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fff8f8] text-[#1f1a1c] relative selection:bg-pink-200">
+    <div key={language} lang={language} className="min-h-screen bg-[#fff8f8] text-[#1f1a1c] relative selection:bg-pink-200">
       {/* Topographic organic background pattern */}
       <div className="fixed inset-0 topographic-pattern pointer-events-none" />
 
@@ -427,8 +432,8 @@ export default function App() {
 
         {/* Dynamic Tab Views */}
         <main className="flex-1">
-          {storageError && <p role="alert" className="my-3 rounded-xl bg-rose-100 p-3 text-sm text-rose-950">Değişiklikler cihazınıza kaydedilemedi. Sayfayı kapatmadan önce depolama alanını ve tarayıcı ayarlarını kontrol edin.</p>}
-          {activeTab === 'bugun' && (
+          {translateDisplay(storageError && <p role="alert" className="my-3 rounded-xl bg-rose-100 p-3 text-sm text-rose-950">{translateDisplay("Değişiklikler cihazınıza kaydedilemedi. Sayfayı kapatmadan önce depolama alanını ve tarayıcı ayarlarını kontrol edin.")}</p>)}
+          {translateDisplay(activeTab === 'bugun' && (
             <TodayTab
               currentDayInfo={currentDayInfo}
               waterCurrentMl={profile.waterCurrentMl}
@@ -453,9 +458,9 @@ export default function App() {
               lastPeriodDate={profile.lastPeriodDate}
               onPeriodStarted={handlePeriodStarted}
             />
-          )}
+          ))}
 
-          {activeTab === 'dongu' && (
+          {translateDisplay(activeTab === 'dongu' && (
             <CycleTab
               selectedDay={selectedDay}
               onSelectDay={(day) => setSelectedDay(day)}
@@ -465,9 +470,9 @@ export default function App() {
               periodLength={profile.periodLength}
               lastPeriodDate={profile.lastPeriodDate}
             />
-          )}
+          ))}
 
-          {activeTab === 'rehber' && (
+          {translateDisplay(activeTab === 'rehber' && (
             premiumSalesEnabled() && !isPremiumActive() ? <PremiumGarden /> : <RehberTab
               phase={phase}
               cycleDay={cycleDay}
@@ -484,9 +489,9 @@ export default function App() {
                 supplementsTotal: supplements.length,
               }}
             />
-          )}
+          ))}
 
-          {activeTab === 'raporlar' && (
+          {translateDisplay(activeTab === 'raporlar' && (
             <ReportsTab
               onOpenDoctorReport={() => premiumSalesEnabled() && !isPremiumActive() ? setActiveTab('profil') : setShowDoctorReportModal(true)}
               cycleLength={profile.cycleLength}
@@ -496,9 +501,9 @@ export default function App() {
               loggedDays={Object.values(dayDataMap)}
               cycles={cycles}
             />
-          )}
+          ))}
 
-          {PARTNER_ENABLED && activeTab === 'partner' && profile.partnerMode && (
+          {translateDisplay(PARTNER_ENABLED && activeTab === 'partner' && profile.partnerMode && (
             <PartnerTab
               profile={profile}
               phase={phase}
@@ -510,9 +515,9 @@ export default function App() {
                 setShowSymptomModal(true);
               }}
             />
-          )}
+          ))}
 
-          {activeTab === 'profil' && (
+          {translateDisplay(activeTab === 'profil' && (
             <div className="space-y-6">
             <ProfileTab
               profile={profile}
@@ -527,7 +532,7 @@ export default function App() {
             />
             <PremiumGarden showToast={showToast} />
             </div>
-          )}
+          ))}
         </main>
 
         {/* Bottom Floating Navigation */}
@@ -581,7 +586,7 @@ export default function App() {
 
       {/* Toast Notification Container */}
       <div className="fixed top-20 left-0 right-0 z-50 flex flex-col items-center pointer-events-none px-4 space-y-2">
-        {toasts.map((toast) => (
+        {translateDisplay(toasts.map((toast) => (
           <div
             key={toast.id}
             className="pointer-events-auto max-w-sm w-full bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-pink-100 p-3.5 flex items-start gap-3 animate-in fade-in slide-in-from-top-3 duration-200"
@@ -595,14 +600,14 @@ export default function App() {
                   : 'bg-pink-100 text-[#d81b60]'
               }`}
             >
-              {toast.type === 'water' ? '💧' : toast.type === 'success' ? '✓' : '🌸'}
+              {translateDisplay(toast.type === 'water' ? '💧' : toast.type === 'success' ? '✓' : '🌸')}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-bold text-[#1f1a1c]">{toast.title}</p>
-              <p className="text-[11px] text-[#5a4044] mt-0.5 leading-snug">{toast.message}</p>
+              <p className="text-xs font-bold text-[#1f1a1c]">{translateDisplay(toast.title)}</p>
+              <p className="text-[11px] text-[#5a4044] mt-0.5 leading-snug">{translateDisplay(toast.message)}</p>
             </div>
           </div>
-        ))}
+        )))}
       </div>
     </div>
   );

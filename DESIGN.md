@@ -10,3 +10,5 @@ Native schedules are owned by notifications.ts and the pure reminderPlan.ts plan
 
 Tablet layout: at 768 CSS pixels the shared content shell expands to 72rem and primary tab cards use two equal columns. The greeting spans both; phone layouts remain stacked. Navigation stays bounded at 48rem. Fixed dialogs scroll independently within dynamic viewport/safe-area bounds; sticky header must not establish a containing block for fixed dialogs.
 Profile photos: permission purpose strings are declared natively. Selected images are cropped/resized to at most 512px before local storage; loading, decoding/storage errors, and retry must preserve the previous photo.
+
+Language: Turkish devices use Turkish; other device languages fall back to English. Profile exposes a persistent Turkish/English selector. Display text is localized from the bundled English catalog; internal phase IDs, saved journal keys, user names, free-text notes and supplement names/doses stay unchanged. No runtime translation service receives user data. Dates follow the selected language. Language changes re-register future native reminders in the selected language.

@@ -1,3 +1,5 @@
+import { getLocale } from '../i18n';
+import { translateDisplay } from '../i18n';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Droplet,
@@ -100,14 +102,14 @@ export const TodayTab: React.FC<TodayTabProps> = ({
       document.removeEventListener('visibilitychange', refresh);
     };
   }, []);
-  const todayFormatted = now.toLocaleDateString('tr-TR', {
+  const todayFormatted = now.toLocaleDateString(getLocale(), {
     day: 'numeric',
     month: 'long',
   });
-  const todayWeekday = now.toLocaleDateString('tr-TR', {
+  const todayWeekday = now.toLocaleDateString(getLocale(), {
     weekday: 'long',
   });
-  const currentMonthYear = now.toLocaleDateString('tr-TR', {
+  const currentMonthYear = now.toLocaleDateString(getLocale(), {
     month: 'long',
     year: 'numeric',
   });
@@ -122,7 +124,7 @@ export const TodayTab: React.FC<TodayTabProps> = ({
     luteal: 'Luteal faz',
     pms: 'Adet öncesi',
   };
-  const phaseName = phaseNames[currentDayInfo.phase] || 'Döngü';
+  const phaseName = translateDisplay(phaseNames[currentDayInfo.phase] || 'Döngü');
   const cycleProgress = Math.max(0, Math.min(1, currentDayInfo.cycleDay / cycleLength));
 
   // Dynamic Mood & PMS Pre-anger comfort advice
@@ -218,7 +220,7 @@ export const TodayTab: React.FC<TodayTabProps> = ({
   const miniDays = Array.from({ length: 5 }, (_, index) => {
     const date = new Date(now);
     date.setDate(now.getDate() - 2 + index);
-    const name = date.toLocaleDateString('tr-TR', { weekday: 'short' }).replace('.', '');
+    const name = date.toLocaleDateString(getLocale(), { weekday: 'short' }).replace('.', '');
     return { dayNumber: date.getDate(), name, isCurrent: index === 2 };
   });
 
@@ -228,10 +230,10 @@ export const TodayTab: React.FC<TodayTabProps> = ({
       <section className="relative w-full rounded-3xl bg-white p-6 shadow-[0_16px_36px_rgba(216,27,96,0.1)] border border-pink-100/70 flex flex-col items-center text-center overflow-hidden">
         <div className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-[#ffd9de] text-[#b0004a] text-xs font-bold mb-3 shadow-xs">
           <Sparkles className="w-3.5 h-3.5 text-[#d81b60]" />
-          <span>{lastPeriodDate ? `${phaseName} · ${currentDayInfo.cycleDay}. gün` : 'Son adet tarihi kaydedilmedi'}</span>
+          <span>{translateDisplay(lastPeriodDate ? `${phaseName} · ${currentDayInfo.cycleDay}. gün` : 'Son adet tarihi kaydedilmedi')}</span>
         </div>
 
-        {lastPeriodDate && <>
+        {translateDisplay(lastPeriodDate && <>
         {/* Meditative Breathing Cycle Ring with Orbiting Particles */}
         <div
           onClick={onOpenSymptomModal}
@@ -281,17 +283,15 @@ export const TodayTab: React.FC<TodayTabProps> = ({
 
             {/* Inner Hub */}
             <div className="w-32 h-32 rounded-full bg-white flex flex-col items-center justify-center shadow-[inset_0_3px_8px_rgba(176,0,74,0.06),0_4px_14px_rgba(128,80,98,0.08)] border border-pink-100 relative overflow-hidden select-none">
-              <span className="text-[11px] font-black text-[#805062] leading-none tracking-normal text-center">
-                Döngünün
-              </span>
+              <span className="text-[11px] font-black text-[#805062] leading-none tracking-normal text-center">{translateDisplay("Döngünün")}</span>
               <div className="flex items-baseline justify-center gap-0.5 leading-none my-0.5">
-                <span className="text-4xl font-black text-[#b0004a] tracking-tight">{currentDayInfo.cycleDay}</span>
+                <span className="text-4xl font-black text-[#b0004a] tracking-tight">{translateDisplay(currentDayInfo.cycleDay)}</span>
                 <span className="text-lg font-black text-[#d81b60]">.</span>
               </div>
-              <span className="text-[11px] font-bold text-[#1f1a1c] leading-tight">Gün</span>
+              <span className="text-[11px] font-bold text-[#1f1a1c] leading-tight">{translateDisplay("Gün")}</span>
               <div className="mt-1 px-2.5 py-0.5 rounded-full bg-pink-100/70 text-[#b0004a] border border-pink-200 shadow-xs flex items-center gap-1">
                 <span className="text-[10px]">🌸</span>
-                <span className="text-[9.5px] font-black tracking-tight">{conceptionInfo.status} Doğurganlık</span>
+                <span className="text-[9.5px] font-black tracking-tight">{translateDisplay(conceptionInfo.status)}{translateDisplay(" Doğurganlık")}</span>
               </div>
             </div>
           </div>
@@ -300,31 +300,29 @@ export const TodayTab: React.FC<TodayTabProps> = ({
         {/* Scientific Conception Rate & Next Period Strip */}
         <div className="grid grid-cols-2 gap-2.5 w-full mt-4">
           <div className="p-3 rounded-2xl bg-pink-50/60 border border-pink-100 flex flex-col items-center text-center">
-            <span className="text-[11px] font-semibold text-[#805062]">Gelecek Adet</span>
+            <span className="text-[11px] font-semibold text-[#805062]">{translateDisplay("Gelecek Adet")}</span>
             <span className="text-base font-black text-[#1f1a1c] mt-0.5">
-              {Math.max(1, cycleLength - currentDayInfo.cycleDay)} Gün
-            </span>
+              {translateDisplay(`${Math.max(1, cycleLength - currentDayInfo.cycleDay)} Gün`)}</span>
           </div>
           <div className="p-3 rounded-2xl bg-[#ffd9e4]/70 border border-pink-200/70 flex flex-col items-center text-center">
-            <span className="text-[11px] font-semibold text-[#805062]">Tahmini doğurganlık</span>
+            <span className="text-[11px] font-semibold text-[#805062]">{translateDisplay("Tahmini doğurganlık")}</span>
             <span className="text-base font-black text-[#b0004a] mt-0.5">
-              {conceptionInfo.label}
+              {translateDisplay(conceptionInfo.label)}
             </span>
           </div>
         </div>
 
         <p className="text-[11px] text-[#805062] mt-3 leading-relaxed text-center px-2">
-          {conceptionInfo.explanation} Takvim tahminini gebelikten korunmak için kullanmayın.
-        </p>
+          {translateDisplay(conceptionInfo.explanation)} {translateDisplay("Takvim tahminini gebelikten korunmak için kullanmayın.")}</p>
 
-        </>}
+        </>)}
 
         {/* Button to Record Symptoms */}
         <button
           onClick={onOpenSymptomModal}
           className="w-full mt-4 py-3.5 px-4 rounded-full bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-[0_8px_20px_rgba(216,27,96,0.3)] active:scale-98 transition-transform cursor-pointer"
         >
-          <span>Belirti kaydet</span>
+          <span>{translateDisplay("Belirti kaydet")}</span>
         </button>
         <button
           type="button"
@@ -336,35 +334,14 @@ export const TodayTab: React.FC<TodayTabProps> = ({
           disabled={lastPeriodDate === toLocalISO(new Date())}
           className="w-full mt-2 py-3 px-4 rounded-full border border-pink-200 bg-white text-[#b0004a] text-xs font-bold cursor-pointer disabled:opacity-60 disabled:cursor-default"
         >
-          {lastPeriodDate === toLocalISO(new Date()) ? 'Bugün periyodumun birinci günü' : 'Periyodumun birinci günü'}
+          {translateDisplay(lastPeriodDate === toLocalISO(new Date()) ? 'Bugün periyodumun birinci günü' : 'Periyodumun birinci günü')}
         </button>
       </section>
 
-      {/* GREETING & PHASE BADGES */}
-      <section className="floria-tab-heading flex flex-col gap-2 pt-1">
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-xs font-semibold text-[#805062] block">
-              {todayFormatted}, {todayWeekday}
-            </span>
-            <h2 className="text-2xl font-black text-[#1f1a1c] tracking-tight">
-              Merhaba{userName ? ` ${userName}` : ''}
-            </h2>
-          </div>
-        </div>
-
-        {lastPeriodDate && (
-        <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-          <span className="px-3 py-1 rounded-full bg-white text-[#b0004a] text-xs font-bold shadow-xs flex items-center gap-1.5 border border-pink-100">
-            <span className="w-2 h-2 rounded-full bg-[#d81b60] animate-ping" />
-            {phaseName} · Gün {currentDayInfo.cycleDay}
-          </span>
-          <span className={`px-3 py-1 rounded-full text-xs font-bold shadow-xs flex items-center gap-1 border ${conceptionInfo.tagColor}`}>
-            <Zap className="w-3.5 h-3.5 fill-current" />
-            Tahmini doğurganlık: {conceptionInfo.label}
-          </span>
-        </div>
-        )}
+      <section className="floria-tab-heading pt-1">
+        <span className="text-xs font-semibold text-[#805062] block">
+          {todayFormatted}, {todayWeekday}
+        </span>
       </section>
 
       {/* RUH HALİ & ÖFKE ÖNCESİ ŞEFKATLİ RAHATLAMA ALANI */}
@@ -374,19 +351,19 @@ export const TodayTab: React.FC<TodayTabProps> = ({
             <div className={`w-9 h-9 rounded-2xl flex items-center justify-center text-lg shadow-xs ${
               moodAdvice.isHighAlert ? 'bg-rose-500 text-white animate-pulse' : 'bg-white text-[#b0004a]'
             }`}>
-              {moodAdvice.isHighAlert ? '🕊️' : '🌸'}
+              {translateDisplay(moodAdvice.isHighAlert ? '🕊️' : '🌸')}
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <h4 className="font-extrabold text-sm text-[#1f1a1c]">{lastPeriodDate ? moodAdvice.title : 'Günlük ruh hali'}</h4>
+                <h4 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay(lastPeriodDate ? moodAdvice.title : 'Günlük ruh hali')}</h4>
                 <span className={`text-[9.5px] font-black px-2 py-0.2 rounded-full ${
                   moodAdvice.isHighAlert ? 'bg-rose-100 text-rose-800' : 'bg-pink-100 text-[#b0004a]'
                 }`}>
-                  {lastPeriodDate && moodAdvice.tag}
+                  {translateDisplay(lastPeriodDate && moodAdvice.tag)}
                 </span>
               </div>
               <p className="text-[11px] text-[#805062] font-medium leading-snug mt-0.5">
-                {lastPeriodDate && moodAdvice.subtitle}
+                {translateDisplay(lastPeriodDate && moodAdvice.subtitle)}
               </p>
             </div>
           </div>
@@ -394,11 +371,9 @@ export const TodayTab: React.FC<TodayTabProps> = ({
 
         {/* Quick Mood Switcher Buttons */}
         <div className="space-y-1.5 pt-1">
-          <span className="text-[10.5px] font-bold text-[#805062] block">
-            Bugün nasıl hissediyorsun?
-          </span>
+          <span className="text-[10.5px] font-bold text-[#805062] block">{translateDisplay("Bugün nasıl hissediyorsun?")}</span>
           <div className="grid grid-cols-5 gap-1.5">
-            {[
+            {translateDisplay([
               { id: 'Canlı & Pozitif', icon: '🥰', label: 'Canlı' },
               { id: 'Sakin', icon: '🕊️', label: 'Sakin' },
               { id: 'Hassas', icon: '🥺', label: 'Hassas' },
@@ -416,11 +391,11 @@ export const TodayTab: React.FC<TodayTabProps> = ({
                       : 'bg-white text-[#5a4044] border-pink-100 hover:bg-pink-50 text-[11px]'
                   }`}
                 >
-                  <span className="text-base">{m.icon}</span>
-                  <span className="text-[10px] font-bold truncate w-full">{m.label}</span>
+                  <span className="text-base">{translateDisplay(m.icon)}</span>
+                  <span className="text-[10px] font-bold truncate w-full">{translateDisplay(m.label)}</span>
                 </button>
               );
-            })}
+            }))}
           </div>
         </div>
 
@@ -429,9 +404,7 @@ export const TodayTab: React.FC<TodayTabProps> = ({
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-2">
               <Wind className="w-4 h-4 text-[#d81b60]" />
-              <span className="text-xs font-bold text-[#1f1a1c]">
-                4-7-8 Öfke & Gerginlik Yatıştırıcı Nefes
-              </span>
+              <span className="text-xs font-bold text-[#1f1a1c]">{translateDisplay("4-7-8 Öfke & Gerginlik Yatıştırıcı Nefes")}</span>
             </div>
 
             <button
@@ -445,43 +418,41 @@ export const TodayTab: React.FC<TodayTabProps> = ({
                   : 'bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white hover:brightness-105'
               }`}
             >
-              {isBreathingActive ? (
+              {translateDisplay(isBreathingActive ? (
                 <>
                   <Square className="w-3 h-3 fill-current" />
-                  <span>Durdur</span>
+                  <span>{translateDisplay("Durdur")}</span>
                 </>
               ) : (
                 <>
                   <Play className="w-3 h-3 fill-current" />
-                  <span>Nefes Başlat</span>
+                  <span>{translateDisplay("Nefes Başlat")}</span>
                 </>
-              )}
+              ))}
             </button>
           </div>
 
-          {isBreathingActive ? (
+          {translateDisplay(isBreathingActive ? (
             <div className="py-3 flex flex-col items-center justify-center text-center space-y-2 animate-in fade-in">
               <div className="relative w-20 h-20 flex items-center justify-center">
                 <div className={`absolute inset-0 rounded-full bg-pink-300/40 blur-md transition-all duration-1000 ${
                   breathPhase.startsWith('Nefes Al') ? 'scale-125 bg-rose-400/50' : breathPhase.startsWith('Tut') ? 'scale-110 bg-amber-400/50' : 'scale-90 bg-indigo-300/40'
                 }`} />
                 <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#b0004a] to-rose-400 text-white flex flex-col items-center justify-center shadow-md relative z-10">
-                  <span className="text-xl font-black">{breathTimer}</span>
-                  <span className="text-[9px] font-bold uppercase">sn</span>
+                  <span className="text-xl font-black">{translateDisplay(breathTimer)}</span>
+                  <span className="text-[9px] font-bold uppercase">{translateDisplay("sn")}</span>
                 </div>
               </div>
               <div>
-                <p className="text-xs font-black text-[#b0004a]">{breathPhase}</p>
-                <p className="text-[10px] text-[#805062] mt-0.5">
-                  Burundan al, göğüste tut, dudaklarını büzerek yavaşça üfle
-                </p>
+                <p className="text-xs font-black text-[#b0004a]">{translateDisplay(breathPhase)}</p>
+                <p className="text-[10px] text-[#805062] mt-0.5">{translateDisplay("Burundan al, göğüste tut, dudaklarını büzerek yavaşça üfle")}</p>
               </div>
             </div>
           ) : (
             <p className="text-[11px] text-[#5a4044] leading-relaxed">
-              {todayTip.move} {todayTip.line}
+              {translateDisplay(todayTip.move)} {translateDisplay(todayTip.line)}
             </p>
-          )}
+          ))}
         </div>
 
         {/* Botanik Çay & Magnezyum Tavsiyesi */}
@@ -489,25 +460,23 @@ export const TodayTab: React.FC<TodayTabProps> = ({
           <div className="p-3 rounded-2xl bg-white/90 border border-pink-100/80 flex flex-col justify-between">
             <div>
               <span className="text-[10px] font-bold text-[#b0004a] flex items-center gap-1 mb-0.5">
-                <Coffee className="w-3 h-3" /> Botanik Çay Molası
-              </span>
+                <Coffee className="w-3 h-3" />{translateDisplay("Botanik Çay Molası")}</span>
               <p className="text-[11px] font-semibold text-[#1f1a1c] leading-tight">
-                {todayTip.tea}
+                {translateDisplay(todayTip.tea)}
               </p>
             </div>
-            <span className="text-[9.5px] text-[#805062] mt-1.5 block">{todayTip.month} · {todayTip.day}</span>
+            <span className="text-[9.5px] text-[#805062] mt-1.5 block">{translateDisplay(todayTip.month)} · {translateDisplay(todayTip.day)}</span>
           </div>
 
           <div className="p-3 rounded-2xl bg-white/90 border border-pink-100/80 flex flex-col justify-between">
             <div>
               <span className="text-[10px] font-bold text-amber-700 flex items-center gap-1 mb-0.5">
-                <Zap className="w-3 h-3" /> Biyolojik Denge
-              </span>
+                <Zap className="w-3 h-3" />{translateDisplay("Biyolojik Denge")}</span>
               <p className="text-[11px] font-semibold text-[#1f1a1c] leading-tight">
-                {todayTip.food}
+                {translateDisplay(todayTip.food)}
               </p>
             </div>
-            <span className="text-[9.5px] text-[#805062] mt-1.5 block">{todayTip.focus}</span>
+            <span className="text-[9.5px] text-[#805062] mt-1.5 block">{translateDisplay(todayTip.focus)}</span>
           </div>
         </div>
 
@@ -515,7 +484,7 @@ export const TodayTab: React.FC<TodayTabProps> = ({
         <div className="p-2.5 rounded-2xl bg-white/80 border border-pink-100 flex items-center gap-2">
           <span className="text-sm">🕊️</span>
           <p className="text-[11px] italic font-semibold text-[#805062] leading-snug">
-            {todayTip.line}
+            {translateDisplay(todayTip.line)}
           </p>
         </div>
       </div>
@@ -529,37 +498,36 @@ export const TodayTab: React.FC<TodayTabProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <h4 className="text-xs font-black text-emerald-950">{todayTip.month} önerisi</h4>
+                <h4 className="text-xs font-black text-emerald-950">{translateDisplay(todayTip.month)}{translateDisplay(" önerisi")}</h4>
                 <span className="text-[9px] font-extrabold bg-emerald-200/70 text-emerald-900 px-2 py-0.2 rounded-full">
-                  {todayTip.day}. gün
-                </span>
+                  {translateDisplay(todayTip.day)}{translateDisplay(". gün")}</span>
               </div>
               <p className="text-[10px] text-emerald-800 font-medium">
-                {todayTip.seasonLead}
+                {translateDisplay(todayTip.seasonLead)}
               </p>
             </div>
           </div>
 
           <div className="px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-800 text-[10px] font-bold border border-emerald-200 flex items-center gap-1 shadow-xs">
             <span>🌱</span>
-            <span>Bugün</span>
+            <span>{translateDisplay("Bugün")}</span>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-2 text-xs">
-          {[
+          {translateDisplay([
             { icon: '🕯️', title: 'Akşam', desc: todayTip.seasonA },
             { icon: '🍂', title: 'Bu ay', desc: todayTip.seasonB },
           ].map((item) => (
             <div key={item.title} className="p-2.5 rounded-2xl bg-white/90 border border-emerald-100 shadow-xs space-y-0.5">
               <span className="text-[10.5px] font-extrabold text-emerald-900 flex items-center gap-1">
-                <span>{item.icon}</span> {item.title}
+                <span>{translateDisplay(item.icon)}</span> {translateDisplay(item.title)}
               </span>
               <p className="text-[10px] text-[#5a4044] leading-relaxed">
-                {item.desc}
+                {translateDisplay(item.desc)}
               </p>
             </div>
-          ))}
+          )))}
         </div>
       </div>
 
@@ -568,18 +536,17 @@ export const TodayTab: React.FC<TodayTabProps> = ({
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-[#1f1a1c] flex items-center gap-1.5">
             <CalendarDays className="w-4 h-4 text-[#d81b60]" />
-            {currentMonthYear}
+            {translateDisplay(currentMonthYear)}
           </span>
           <button
             onClick={() => onSelectDay(new Date().getDate())}
             className="text-xs font-bold text-[#b0004a] hover:underline flex items-center gap-0.5 cursor-pointer"
-          >
-            Tüm Takvim <ChevronRight className="w-3.5 h-3.5" />
+          >{translateDisplay("Tüm Takvim")}<ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
         <div className="flex items-center justify-between gap-1.5">
-          {miniDays.map((d) => (
+          {translateDisplay(miniDays.map((d) => (
             <button
               key={d.dayNumber}
               onClick={() => onSelectDay(d.dayNumber)}
@@ -589,8 +556,8 @@ export const TodayTab: React.FC<TodayTabProps> = ({
                   : 'bg-pink-50/50 hover:bg-pink-100 text-[#805062] border border-pink-100'
               }`}
             >
-              <span className="text-[10px] uppercase font-bold opacity-80">{d.name}</span>
-              <span className="text-base font-black mt-0.5">{d.dayNumber}</span>
+              <span className="text-[10px] uppercase font-bold opacity-80">{translateDisplay(d.name)}</span>
+              <span className="text-base font-black mt-0.5">{translateDisplay(d.dayNumber)}</span>
               <div className="flex items-center gap-1 mt-1">
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
@@ -599,7 +566,7 @@ export const TodayTab: React.FC<TodayTabProps> = ({
                 />
               </div>
             </button>
-          ))}
+          )))}
         </div>
       </div>
 
@@ -615,10 +582,8 @@ export const TodayTab: React.FC<TodayTabProps> = ({
               <Droplet className="w-5 h-5 fill-cyan-500 text-cyan-500" />
             </div>
             <div>
-              <h4 className="font-extrabold text-sm text-[#1f1a1c]">Su Tüketimi</h4>
-              <p className="text-[11px] text-[#805062]">
-                Hedef: {(waterGoalMl / 1000).toFixed(2)} L • Kalan: {Math.max(0, (waterGoalMl - waterCurrentMl) / 1000).toFixed(2)} L
-              </p>
+              <h4 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay("Su Tüketimi")}</h4>
+              <p className="text-[11px] text-[#805062]">{translateDisplay("Hedef:")}{translateDisplay((waterGoalMl / 1000).toFixed(2))}{translateDisplay(" L • Kalan: ")}{translateDisplay(Math.max(0, (waterGoalMl - waterCurrentMl) / 1000).toFixed(2))}{translateDisplay("L")}</p>
             </div>
           </div>
 
@@ -631,20 +596,19 @@ export const TodayTab: React.FC<TodayTabProps> = ({
             }`}
           >
             <Clock className="w-3 h-3" />
-            <span>00:00 {autoResetAtMidnight ? 'Otomatik' : 'Pasif'}</span>
+            <span>00:00 {translateDisplay(autoResetAtMidnight ? 'Otomatik' : 'Pasif')}</span>
           </button>
         </div>
 
         <div className="space-y-1.5">
           <div className="flex items-baseline justify-between">
             <span className="text-2xl font-black text-[#1f1a1c]">
-              {(waterCurrentMl / 1000).toFixed(2)}{' '}
+              {translateDisplay((waterCurrentMl / 1000).toFixed(2))}{translateDisplay(' ')}
               <span className="text-xs font-semibold text-[#805062]">
-                / {(waterGoalMl / 1000).toFixed(2)} L
-              </span>
+                / {translateDisplay((waterGoalMl / 1000).toFixed(2))}{translateDisplay("L")}</span>
             </span>
             <span className="text-xs font-black text-cyan-700 bg-cyan-50 px-2.5 py-0.5 rounded-full border border-cyan-200">
-              %{waterPercent}
+              %{translateDisplay(waterPercent)}
             </span>
           </div>
 
@@ -662,7 +626,7 @@ export const TodayTab: React.FC<TodayTabProps> = ({
             className="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-sky-600 hover:brightness-105 active:scale-98 text-white font-bold text-xs shadow-md flex items-center justify-center gap-1.5 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4 stroke-[3]" />
-            <span>+250 ml Ekle</span>
+            <span>{translateDisplay("+250 ml Ekle")}</span>
           </button>
 
           <div className="relative">
@@ -672,10 +636,10 @@ export const TodayTab: React.FC<TodayTabProps> = ({
               onMouseLeave={cancelLongPress}
               onTouchStart={startLongPress}
               onTouchEnd={cancelLongPress}
-              title="Sıfırlamak için 1.2 saniye basılı tutun"
+              title={translateDisplay("Sıfırlamak için 1.2 saniye basılı tutun")}
               className="relative w-12 h-12 rounded-2xl bg-pink-50 hover:bg-pink-100 active:scale-95 text-[#805062] flex items-center justify-center transition-all cursor-pointer select-none border border-pink-200 shadow-xs"
             >
-              {isPressing && (
+              {translateDisplay(isPressing && (
                 <svg className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none p-1">
                   <circle
                     cx="20"
@@ -688,7 +652,7 @@ export const TodayTab: React.FC<TodayTabProps> = ({
                     strokeDashoffset={`${100 - pressProgress}`}
                   />
                 </svg>
-              )}
+              ))}
               <RotateCcw className={`w-5 h-5 ${isPressing ? 'text-[#d81b60] scale-110' : ''}`} />
             </button>
           </div>
@@ -703,22 +667,17 @@ export const TodayTab: React.FC<TodayTabProps> = ({
               <Heart className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="font-extrabold text-sm text-[#1f1a1c]">
-                Bugün Alınacak Günlük Takviyeler
-              </h4>
+              <h4 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay("Bugün Alınacak Günlük Takviyeler")}</h4>
               <p className="text-[11px] text-[#805062]">
-                {supplements.filter((s) => s.taken).length} / {supplements.length} alındı
-              </p>
+                {translateDisplay(supplements.filter((s) => s.taken).length)} / {translateDisplay(supplements.length)}{translateDisplay("alındı")}</p>
             </div>
           </div>
 
-          <span className="text-[10px] font-bold text-[#b0004a] bg-pink-50 px-2.5 py-1 rounded-full border border-pink-100">
-            ✓ Günlük Takip
-          </span>
+          <span className="text-[10px] font-bold text-[#b0004a] bg-pink-50 px-2.5 py-1 rounded-full border border-pink-100">{translateDisplay("✓ Günlük Takip")}</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {supplements.map((item) => (
+          {translateDisplay(supplements.map((item) => (
             <div
               key={item.id}
               onClick={() => handleToggleDailySupplement(item.id)}
@@ -739,21 +698,21 @@ export const TodayTab: React.FC<TodayTabProps> = ({
                     {item.name}
                   </p>
                   <p className="text-[10px] text-[#805062] font-medium mt-0.5">
-                    {item.dose} • Saat: {item.time}
+                    {item.dose}{translateDisplay(" • Saat: ")}{translateDisplay(item.time)}
                   </p>
                 </div>
               </div>
 
-              {item.reminderEnabled && (
+              {translateDisplay(item.reminderEnabled && (
                 <span
-                  title={`Hatırlatıcı: ${item.time}`}
+                  title={translateDisplay(`Hatırlatıcı: ${item.time}`)}
                   className="p-1 rounded-full bg-pink-50 text-[#b0004a] text-[10px] shrink-0"
                 >
                   <Bell className="w-3 h-3" />
                 </span>
-              )}
+              ))}
             </div>
-          ))}
+          )))}
         </div>
       </div>
     </div>

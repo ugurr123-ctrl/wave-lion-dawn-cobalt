@@ -1,3 +1,6 @@
+import { getLanguage } from '../i18n';
+import { getLocale } from '../i18n';
+import { translateDisplay } from '../i18n';
 import React, { useState } from 'react';
 import { X, Download, Share2, Printer, CheckCircle, FileText, Check } from 'lucide-react';
 import { FloraLogo } from './FloraLogo';
@@ -79,7 +82,7 @@ export const DoctorReportModal: React.FC<DoctorReportModalProps> = ({
   const [copiedSuccess, setCopiedSuccess] = useState(false);
 
   // Current Date
-  const reportDate = new Date().toLocaleDateString('tr-TR', {
+  const reportDate = new Date().toLocaleDateString(getLocale(), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -93,7 +96,19 @@ export const DoctorReportModal: React.FC<DoctorReportModalProps> = ({
     const symptomSummary = symptomLines.length
       ? [...new Set(symptomLines)].join(', ')
       : 'Belirti kaydı yok';
-    const reportContent = `FLORA CYCLE KİŞİSEL DÖNGÜ ÖZETİ
+    const reportContent = getLanguage() === 'en' ? `FLORIA PERSONAL CYCLE SUMMARY
+Date: ${reportDate}
+
+- Name: ${userName || 'Not provided'}
+- Goal: ${translateDisplay(goal) || 'Not provided'}
+- Last period start: ${lastPeriodDate ? formatTrDate(lastPeriodDate) : 'No records'}
+- Cycle length: ${cycleLength} days
+- Period length: ${periodLength} days
+- Current cycle day: ${lastPeriodDate ? cycleDay : '—'}
+- Logged symptoms: ${[...new Set(symptomLines)].map(item => translateDisplay(item)).join(', ') || 'No symptoms logged'}
+
+This summary reflects only the records entered in the app. It is not a medical diagnosis.
+` : `FLORA CYCLE KİŞİSEL DÖNGÜ ÖZETİ
 Tarih: ${reportDate}
 
 - İsim: ${userName || 'Belirtilmedi'}
@@ -107,7 +122,7 @@ Tarih: ${reportDate}
 Bu özet yalnızca uygulamaya girilen kayıtlardan üretilir. Tıbbi teşhis değildir.
 `;
 
-    const blob = new Blob([makePdf(reportContent.split('\n'))], { type: 'application/pdf' });
+    const blob = new Blob([makePdf(reportContent.split('\n').map(line => translateDisplay(line)))], { type: 'application/pdf' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -128,7 +143,7 @@ Bu özet yalnızca uygulamaya girilen kayıtlardan üretilir. Tıbbi teşhis de�
 
   const handleShare = async () => {
     soundEngine.playDropletSound();
-    const shareText = `Floria özeti — ${userName || 'İsimsiz'} | Başlangıç: ${lastPeriodDate ? formatTrDate(lastPeriodDate) : 'yok'} | Döngü: ${cycleLength} gün | Bugün: ${lastPeriodDate ? `${cycleDay}. gün` : 'kayıt yok'}`;
+    const shareText = getLanguage() === 'en' ? `Floria summary — ${userName || 'Unnamed'} | Last period: ${lastPeriodDate ? formatTrDate(lastPeriodDate) : 'none'} | Cycle: ${cycleLength} days | Today: ${lastPeriodDate ? `Day ${cycleDay}` : 'no records'}` : `Floria özeti — ${userName || 'İsimsiz'} | Başlangıç: ${lastPeriodDate ? formatTrDate(lastPeriodDate) : 'yok'} | Döngü: ${cycleLength} gün | Bugün: ${lastPeriodDate ? `${cycleDay}. gün` : 'kayıt yok'}`;
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(shareText);
       setCopiedSuccess(true);
@@ -146,12 +161,8 @@ Bu özet yalnızca uygulamaya girilen kayıtlardan üretilir. Tıbbi teşhis de�
           <div className="flex items-center gap-2">
             <FileText className="w-5 h-5 text-[#d81b60]" />
             <div>
-              <h3 className="font-extrabold text-sm text-[#1f1a1c]">
-                Kişisel döngü özeti
-              </h3>
-              <p className="text-[11px] text-[#805062]">
-                Kişisel döngü özeti
-              </p>
+              <h3 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay("Kişisel döngü özeti")}</h3>
+              <p className="text-[11px] text-[#805062]">{translateDisplay("Kişisel döngü özeti")}</p>
             </div>
           </div>
           <button
@@ -169,56 +180,45 @@ Bu özet yalnızca uygulamaya girilen kayıtlardan üretilir. Tıbbi teşhis de�
             <div className="flex items-center gap-3">
               <FloraLogo size="lg" />
               <div>
-                <h4 className="font-black text-sm text-[#b0004a] tracking-tight">
-                  FLORA CLINICAL HEALTH PROTOCOL
-                </h4>
-                <p className="text-[11px] text-gray-500">
-                  Kadın Sağlığı & Biyo-Ritmik Veri Entegrasyonu
-                </p>
-                <p className="text-[10px] text-gray-400">Rapor Tarihi: {reportDate}</p>
+                <h4 className="font-black text-sm text-[#b0004a] tracking-tight">{translateDisplay("FLORA CLINICAL HEALTH PROTOCOL")}</h4>
+                <p className="text-[11px] text-gray-500">{translateDisplay("Kadın Sağlığı & Biyo-Ritmik Veri Entegrasyonu")}</p>
+                <p className="text-[10px] text-gray-400">{translateDisplay("Rapor Tarihi: ")}{translateDisplay(reportDate)}</p>
               </div>
             </div>
             <div className="text-right">
-              <span className="px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">
-                Kişisel özet
-              </span>
-              <p className="text-[10px] text-gray-400 mt-1">ID: #FL-{new Date().toISOString().slice(0, 10)}</p>
+              <span className="px-2 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">{translateDisplay("Kişisel özet")}</span>
+              <p className="text-[10px] text-gray-400 mt-1">{translateDisplay("ID: #FL-")}{translateDisplay(new Date().toISOString().slice(0, 10))}</p>
             </div>
           </div>
 
           {/* Patient Info */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             <div className="p-2.5 bg-white rounded-xl border border-gray-100">
-              <p className="text-[10px] text-gray-400 font-medium">Hasta Adı</p>
+              <p className="text-[10px] text-gray-400 font-medium">{translateDisplay("Hasta Adı")}</p>
               <p className="font-bold text-[#1f1a1c] mt-0.5">{userName}</p>
             </div>
             <div className="p-2.5 bg-white rounded-xl border border-gray-100">
-              <p className="text-[10px] text-gray-400 font-medium">Son başlangıç</p>
-              <p className="font-bold text-[#1f1a1c] mt-0.5">{lastPeriodDate ? formatTrDate(lastPeriodDate) : 'Kayıt yok'}</p>
+              <p className="text-[10px] text-gray-400 font-medium">{translateDisplay("Son başlangıç")}</p>
+              <p className="font-bold text-[#1f1a1c] mt-0.5">{translateDisplay(lastPeriodDate ? formatTrDate(lastPeriodDate) : 'Kayıt yok')}</p>
             </div>
             <div className="p-2.5 bg-white rounded-xl border border-gray-100">
-              <p className="text-[10px] text-gray-400 font-medium">Döngü</p>
-              <p className="font-bold text-[#1f1a1c] mt-0.5">{cycleLength} gün / {periodLength} gün kanama</p>
+              <p className="text-[10px] text-gray-400 font-medium">{translateDisplay("Döngü")}</p>
+              <p className="font-bold text-[#1f1a1c] mt-0.5">{translateDisplay(cycleLength)}{translateDisplay(" gün / ")}{translateDisplay(periodLength)}{translateDisplay(" gün kanama")}</p>
             </div>
             <div className="p-2.5 bg-white rounded-xl border border-gray-100">
-              <p className="text-[10px] text-gray-400 font-medium">Bugün</p>
-              <p className="font-bold text-[#b0004a] mt-0.5">{lastPeriodDate ? `${cycleDay}. gün` : '—'}</p>
+              <p className="text-[10px] text-gray-400 font-medium">{translateDisplay("Bugün")}</p>
+              <p className="font-bold text-[#b0004a] mt-0.5">{translateDisplay(lastPeriodDate ? `${cycleDay}. gün` : '—')}</p>
             </div>
           </div>
 
           {/* Summary Findings */}
           <div className="p-4 bg-white rounded-2xl border border-gray-200/80 shadow-xs space-y-3">
             <h5 className="font-extrabold text-xs text-[#1f1a1c] uppercase tracking-wider flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#d81b60]" />
-              Kayıtlı bilgiler
-            </h5>
+              <span className="w-2 h-2 rounded-full bg-[#d81b60]" />{translateDisplay("Kayıtlı bilgiler")}</h5>
 
             <div className="space-y-2 text-xs leading-relaxed text-[#5a4044]">
-              <p>
-                Hedef: {goal || 'Belirtilmedi'}. Eski döngü kaydı olmadığı için karşılaştırma veya tıbbi yorum yok.
-              </p>
-              <p>
-                Belirtiler: {symptomLines.length ? [...new Set(symptomLines)].join(', ') : 'Henüz belirti kaydı yok.'}
+              <p>{translateDisplay("Hedef:")}{translateDisplay(goal || 'Belirtilmedi')}{translateDisplay(". Eski döngü kaydı olmadığı için karşılaştırma veya tıbbi yorum yok.")}</p>
+              <p>{translateDisplay("Belirtiler:")}{translateDisplay(symptomLines.length ? [...new Set(symptomLines)].join(', ') : 'Henüz belirti kaydı yok.')}
               </p>
             </div>
           </div>
@@ -226,19 +226,19 @@ Bu özet yalnızca uygulamaya girilen kayıtlardan üretilir. Tıbbi teşhis de�
 
         {/* Modal Actions */}
         <div className="p-4 border-t border-gray-200 bg-white flex flex-col gap-2">
-          {downloadSuccess && (
+          {translateDisplay(downloadSuccess && (
             <div className="w-full py-1.5 px-3 bg-emerald-50 text-emerald-700 rounded-lg text-xs font-semibold flex items-center gap-2 animate-in fade-in">
               <CheckCircle className="w-4 h-4" />
-              <span>Özet cihazına indirildi.</span>
+              <span>{translateDisplay("Özet cihazına indirildi.")}</span>
             </div>
-          )}
+          ))}
 
-          {copiedSuccess && (
+          {translateDisplay(copiedSuccess && (
             <div className="w-full py-1.5 px-3 bg-pink-50 text-[#b0004a] rounded-lg text-xs font-semibold flex items-center gap-2 animate-in fade-in">
               <Check className="w-4 h-4" />
-              <span>Rapor özeti panoya kopyalandı!</span>
+              <span>{translateDisplay("Rapor özeti panoya kopyalandı!")}</span>
             </div>
-          )}
+          ))}
 
           <div className="flex gap-2 w-full">
             <button
@@ -246,21 +246,21 @@ Bu özet yalnızca uygulamaya girilen kayıtlardan üretilir. Tıbbi teşhis de�
               className="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white text-xs font-bold shadow-md hover:brightness-105 active:scale-98 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Download className="w-4 h-4" />
-              <span>PDF İndir</span>
+              <span>{translateDisplay("PDF İndir")}</span>
             </button>
             <button
               onClick={handlePrint}
               className="py-2.5 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Printer className="w-4 h-4" />
-              <span>Yazdır</span>
+              <span>{translateDisplay("Yazdır")}</span>
             </button>
             <button
               onClick={handleShare}
               className="py-2.5 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Share2 className="w-4 h-4" />
-              <span>Paylaş</span>
+              <span>{translateDisplay("Paylaş")}</span>
             </button>
           </div>
         </div>

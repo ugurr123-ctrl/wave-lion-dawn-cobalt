@@ -1,3 +1,4 @@
+import { getLocale } from '../i18n';
 import { ConceptionInfo, MoodAdvice, CyclePhase } from '../types';
 
 /**
@@ -242,7 +243,7 @@ export function parseLocalISO(iso: string): Date | null {
 export function formatTrDate(iso: string): string {
   const date = parseLocalISO(iso);
   if (!date) return 'Seçilmedi';
-  return date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+  return date.toLocaleDateString(getLocale(), { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 export function cycleDayFromLastPeriod(lastPeriodDate: string, cycleLength: number): number {

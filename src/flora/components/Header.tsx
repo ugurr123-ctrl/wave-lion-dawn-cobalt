@@ -1,3 +1,4 @@
+import { translateDisplay } from '../i18n';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Bell, X } from 'lucide-react';
 import { FloraLogo } from './FloraLogo';
@@ -74,13 +75,12 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-2.5">
           <FloraLogo size="md" />
           <div className="flex flex-col select-none">
-            <h1 className="font-black text-base tracking-tight text-[#1f1a1c] leading-tight">
-              Flor<span className="text-[#d81b60]">ia</span>
+            <h1 className="font-black text-base tracking-tight text-[#1f1a1c] leading-tight">{translateDisplay("Flor")}<span className="text-[#d81b60]">{translateDisplay("ia")}</span>
             </h1>
-            <span className="text-[11px] font-semibold text-[#805062] flex items-center gap-1" title={currentPhaseName}>
+            <span className="text-[11px] font-semibold text-[#805062] flex items-center gap-1" title={translateDisplay(currentPhaseName)}>
               <span className="w-1.5 h-1.5 rounded-full bg-[#d81b60]" />
-              {menuLabel}
-              {premium ? ' · Kraliçe' : ''}
+              {translateDisplay(menuLabel)}
+              {translateDisplay(premium ? ' · Kraliçe' : '')}
             </span>
           </div>
         </div>
@@ -95,14 +95,14 @@ export const Header: React.FC<HeaderProps> = ({
                 setShowNotifications(!showNotifications);
               }}
               className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#805062] hover:text-[#b0004a] hover:bg-pink-50 active:scale-95 transition-all relative cursor-pointer border border-pink-100 shadow-xs"
-              aria-label="Bildirimler"
+              aria-label={translateDisplay("Bildirimler")}
             >
               <Bell className="w-4 h-4" />
-              {unreadCount > 0 && (
+              {translateDisplay(unreadCount > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#d81b60] text-white text-[9px] font-black flex items-center justify-center ring-2 ring-white">
-                  {unreadCount}
+                  {translateDisplay(unreadCount)}
                 </span>
-              )}
+              ))}
             </button>
           </div>
 
@@ -111,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* FULL RESPONSIVE NOTIFICATIONS PANEL */}
-      {showNotifications && (
+      {translateDisplay(showNotifications && (
         <div className="fixed inset-0 z-50 flex items-start justify-center p-3 pt-16 bg-black/45 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-pink-100 overflow-hidden flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-150">
             {/* Header */}
@@ -119,8 +119,8 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="flex items-center gap-2">
                 <FloraLogo size="sm" />
                 <div>
-                  <h3 className="font-black text-sm text-[#1f1a1c]">Sana notlar</h3>
-                  <p className="text-[10px] text-[#805062] font-semibold">Tatlı ve kısa hatırlatmalar</p>
+                  <h3 className="font-black text-sm text-[#1f1a1c]">{translateDisplay("Sana notlar")}</h3>
+                  <p className="text-[10px] text-[#805062] font-semibold">{translateDisplay("Tatlı ve kısa hatırlatmalar")}</p>
                 </div>
               </div>
               <button
@@ -134,20 +134,18 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Notifications List */}
             <div className="p-3.5 overflow-y-auto space-y-2.5 flex-1">
               <div className="flex items-center justify-between px-1">
-                <span className="text-[11px] font-bold text-[#805062]">Son Güncellemeler ({unreadCount} Okunmamış)</span>
-                {unreadCount > 0 ? (
+                <span className="text-[11px] font-bold text-[#805062]">{translateDisplay("Son Güncellemeler (")}{translateDisplay(unreadCount)}{translateDisplay(" Okunmamış)")}</span>
+                {translateDisplay(unreadCount > 0 ? (
                   <button
                     onClick={markAllAsRead}
                     className="text-[11px] font-bold text-[#d81b60] hover:underline cursor-pointer"
-                  >
-                    Tümünü Okundu Say
-                  </button>
+                  >{translateDisplay("Tümünü Okundu Say")}</button>
                 ) : (
-                  <span className="text-[10px] text-gray-400">Hepsi okundu ✓</span>
-                )}
+                  <span className="text-[10px] text-gray-400">{translateDisplay("Hepsi okundu ✓")}</span>
+                ))}
               </div>
 
-              {notifications.map((item) => (
+              {translateDisplay(notifications.map((item) => (
                 <div
                   key={item.id}
                   className={`p-3 rounded-2xl transition-all border ${
@@ -158,18 +156,18 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <div className="flex items-start gap-2.5">
                     <div className="w-7 h-7 rounded-full bg-white shadow-xs flex items-center justify-center shrink-0 mt-0.5 text-base">
-                      {item.type === 'pms_calm' ? '🕊️' : item.type === 'follicular' ? '🌱' : item.type === 'ovulation' ? '🌸' : item.type === 'water' ? '💧' : '💊'}
+                      {translateDisplay(item.type === 'pms_calm' ? '🕊️' : item.type === 'follicular' ? '🌱' : item.type === 'ovulation' ? '🌸' : item.type === 'water' ? '💧' : '💊')}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <p className="text-xs font-bold text-[#1f1a1c] truncate">{item.title}</p>
-                        <span className="text-[10px] text-gray-400 shrink-0">{item.time}</span>
+                        <p className="text-xs font-bold text-[#1f1a1c] truncate">{translateDisplay(item.title)}</p>
+                        <span className="text-[10px] text-gray-400 shrink-0">{translateDisplay(item.time)}</span>
                       </div>
-                      <p className="text-[11px] text-[#5a4044] mt-0.5 leading-snug">{item.desc}</p>
+                      <p className="text-[11px] text-[#5a4044] mt-0.5 leading-snug">{translateDisplay(item.desc)}</p>
                     </div>
                   </div>
                 </div>
-              ))}
+              )))}
             </div>
 
             {/* Footer */}
@@ -177,13 +175,11 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 onClick={() => setShowNotifications(false)}
                 className="px-4 py-1.5 text-xs font-bold text-white bg-[#b0004a] hover:bg-[#d81b60] rounded-full shadow-xs cursor-pointer transition-all"
-              >
-                Kapat
-              </button>
+              >{translateDisplay("Kapat")}</button>
             </div>
           </div>
         </div>
-      )}
+      ))}
     </header>
   );
 };

@@ -1,3 +1,4 @@
+import { translateDisplay } from '../i18n';
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Check, ArrowRight, ArrowLeft, Calendar, Droplet } from 'lucide-react';
 import { FloraLogo } from './FloraLogo';
@@ -155,9 +156,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   ? 'bg-[#b0004a] text-white shadow-xs'
                   : 'bg-white text-[#805062] hover:text-[#b0004a]'
               }`}
-            >
-              ✨ Karşılama
-            </button>
+            >{translateDisplay("✨ Karşılama")}</button>
             <button
               onClick={() => { soundEngine.playDropletSound(); setStep(1); }}
               className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all ${
@@ -165,9 +164,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   ? 'bg-[#b0004a] text-white shadow-xs'
                   : 'bg-white text-[#805062] hover:text-[#b0004a]'
               }`}
-            >
-              1. Hedef
-            </button>
+            >{translateDisplay("1. Hedef")}</button>
             <button
               onClick={() => { soundEngine.playDropletSound(); setStep(2); }}
               className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all ${
@@ -175,9 +172,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   ? 'bg-[#b0004a] text-white shadow-xs'
                   : 'bg-white text-[#805062] hover:text-[#b0004a]'
               }`}
-            >
-              2. Parametre
-            </button>
+            >{translateDisplay("2. Parametre")}</button>
             <button
               onClick={() => { soundEngine.playDropletSound(); setStep(3); }}
               className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all ${
@@ -185,9 +180,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   ? 'bg-[#b0004a] text-white shadow-xs'
                   : 'bg-white text-[#805062] hover:text-[#b0004a]'
               }`}
-            >
-              3. Kişisel
-            </button>
+            >{translateDisplay("3. Kişisel")}</button>
             <button
               onClick={() => { soundEngine.playDropletSound(); setStep(4); }}
               className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all ${
@@ -195,33 +188,27 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   ? 'bg-[#b0004a] text-white shadow-xs'
                   : 'bg-pink-100/80 text-[#b0004a] hover:bg-pink-200'
               }`}
-            >
-              🌸 Kalibrasyon
-            </button>
+            >{translateDisplay("🌸 Kalibrasyon")}</button>
           </div>
 
-          {step !== 0 && (
+          {translateDisplay(step !== 0 && (
           <button
             onClick={onClose}
             className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-gray-500 hover:text-black cursor-pointer shadow-xs shrink-0 ml-1"
           >
             <X className="w-4 h-4" />
           </button>
-          )}
+          ))}
         </div>
 
         {/* STEP 0: WELCOME / SPLASH SCREEN (screen__10__26cec8e0.png & code__7__a5681148.html) */}
-        {step === 0 && (
+        {translateDisplay(step === 0 && (
           <div className="p-6 overflow-y-auto flex-1 flex flex-col items-center text-center animate-in fade-in duration-300">
             {/* Top Badges */}
             <div className="w-full flex items-center justify-between mb-4">
               <span className="px-3 py-1 rounded-full bg-pink-100/70 text-[#b0004a] text-xs font-bold flex items-center gap-1.5 shadow-xs">
-                <span className="w-2 h-2 rounded-full bg-[#d81b60] animate-pulse"></span>
-                DÖNGÜ FAZI: DOĞAL DENGE
-              </span>
-              <span className="px-3 py-1 rounded-full bg-pink-100/60 text-[#805062] text-xs font-bold flex items-center gap-1">
-                🌸 Floria
-              </span>
+                <span className="w-2 h-2 rounded-full bg-[#d81b60] animate-pulse"></span>{translateDisplay("DÖNGÜ FAZI: DOĞAL DENGE")}</span>
+              <span className="px-3 py-1 rounded-full bg-pink-100/60 text-[#805062] text-xs font-bold flex items-center gap-1">{translateDisplay("🌸 Floria")}</span>
             </div>
 
             <div className="relative w-52 h-52 flex items-center justify-center my-2">
@@ -243,7 +230,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               <div className="w-40 h-40 rounded-full overflow-hidden bg-white shadow-[0_12px_32px_rgba(216,27,96,0.18)] relative">
                 <img
                   src="/logo.png"
-                  alt="Floria"
+                  alt={translateDisplay("Floria")}
                   className="h-full w-full rounded-full object-cover"
                 />
               </div>
@@ -251,52 +238,46 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
 
             {/* Canlı Ritim Pill */}
             <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white shadow-xs border border-pink-200 text-[#b0004a] text-[11px] font-bold mt-1 mb-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#b0004a] animate-ping" />
-              Canlı Ritim
-            </div>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#b0004a] animate-ping" />{translateDisplay("Canlı Ritim")}</div>
 
             {/* Brand Title & Tag */}
-            <span className="px-3 py-1 rounded-full bg-pink-100 text-[#b0004a] text-xs font-extrabold uppercase tracking-widest flex items-center gap-1 mb-1">
-              🌸 Botanik Akıllı Sağlık
-            </span>
+            <span className="px-3 py-1 rounded-full bg-pink-100 text-[#b0004a] text-xs font-extrabold uppercase tracking-widest flex items-center gap-1 mb-1">{translateDisplay("🌸 Botanik Akıllı Sağlık")}</span>
             <div className="flex items-center justify-center gap-2.5 my-1">
               <FloraLogo size="md" />
-              <h1 className="text-3xl font-black text-[#1f1a1c] tracking-tight">Floria</h1>
+              <h1 className="text-3xl font-black text-[#1f1a1c] tracking-tight">{translateDisplay("Floria")}</h1>
             </div>
-            <p className="text-xs text-[#805062] max-w-xs mt-1.5 leading-relaxed">
-              Biyo-ritmik döngü, doğurganlık takvimi ve hormonal esenliğiniz için nazik bir sığınak.
-            </p>
+            <p className="text-xs text-[#805062] max-w-xs mt-1.5 leading-relaxed">{translateDisplay("Biyo-ritmik döngü, doğurganlık takvimi ve hormonal esenliğiniz için nazik bir sığınak.")}</p>
 
-            {PARTNER_ENABLED && (
+            {translateDisplay(PARTNER_ENABLED && (
             <div className="w-full text-left mt-4 space-y-2">
-              <p className="text-xs font-bold text-[#1f1a1c]">Kimi takip etmek istiyorsun?</p>
+              <p className="text-xs font-bold text-[#1f1a1c]">{translateDisplay("Kimi takip etmek istiyorsun?")}</p>
               <button
                 type="button"
                 onClick={() => { soundEngine.playDropletSound(); setPartnerMode(false); }}
                 className={`w-full rounded-2xl border px-3 py-3 text-left cursor-pointer ${partnerMode ? 'bg-white border-pink-100' : 'bg-pink-50 border-[#d81b60]'}`}
               >
-                <span className="block text-sm font-bold">Kendim için</span>
-                <span className="block text-[11px] text-[#805062]">Döngü, belirti ve gün notları senin.</span>
+                <span className="block text-sm font-bold">{translateDisplay("Kendim için")}</span>
+                <span className="block text-[11px] text-[#805062]">{translateDisplay("Döngü, belirti ve gün notları senin.")}</span>
               </button>
               <button
                 type="button"
                 onClick={() => { soundEngine.playDropletSound(); setPartnerMode(true); }}
                 className={`w-full rounded-2xl border px-3 py-3 text-left cursor-pointer ${partnerMode ? 'bg-pink-50 border-[#d81b60]' : 'bg-white border-pink-100'}`}
               >
-                <span className="block text-sm font-bold">Partnerimi takip etmek</span>
-                <span className="block text-[11px] text-[#805062]">Onun döngüsü, bugünkü hali ve ilişki kaydı ayrı bir ekranda durur.</span>
+                <span className="block text-sm font-bold">{translateDisplay("Partnerimi takip etmek")}</span>
+                <span className="block text-[11px] text-[#805062]">{translateDisplay("Onun döngüsü, bugünkü hali ve ilişki kaydı ayrı bir ekranda durur.")}</span>
               </button>
-              {partnerMode && (
+              {translateDisplay(partnerMode && (
                 <input
                   value={partnerName}
                   onChange={(event) => setPartnerName(event.target.value)}
-                  placeholder="Partnerinin adı"
+                  placeholder={translateDisplay("Partnerinin adı")}
                   maxLength={40}
                   className="w-full rounded-2xl border border-pink-200 bg-white px-3 py-3 text-sm outline-none"
                 />
-              )}
+              ))}
             </div>
-            )}
+            ))}
 
             {/* 3 Claymorphic Feature Cards */}
             <div className="w-full space-y-2.5 my-5 text-left">
@@ -306,12 +287,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold text-[#1f1a1c]">Akıllı Ovülasyon & Faz Takibi</h4>
-                    <span className="text-[10px] font-bold text-[#b0004a]">Takvim</span>
+                    <h4 className="text-xs font-bold text-[#1f1a1c]">{translateDisplay("Akıllı Ovülasyon & Faz Takibi")}</h4>
+                    <span className="text-[10px] font-bold text-[#b0004a]">{translateDisplay("Takvim")}</span>
                   </div>
-                  <p className="text-[11px] text-[#805062] truncate mt-0.5">
-                    Hormonal evrelerinizle senkronize öngörüler ve takvim.
-                  </p>
+                  <p className="text-[11px] text-[#805062] truncate mt-0.5">{translateDisplay("Hormonal evrelerinizle senkronize öngörüler ve takvim.")}</p>
                 </div>
               </div>
 
@@ -321,12 +300,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold text-[#1f1a1c]">Biyo-Denge & Holistik Semptom</h4>
-                    <span className="text-[10px] font-bold text-[#b0004a]">Nazik Rapor</span>
+                    <h4 className="text-xs font-bold text-[#1f1a1c]">{translateDisplay("Biyo-Denge & Holistik Semptom")}</h4>
+                    <span className="text-[10px] font-bold text-[#b0004a]">{translateDisplay("Nazik Rapor")}</span>
                   </div>
-                  <p className="text-[11px] text-[#805062] truncate mt-0.5">
-                    Ruh hali, uyku ve bedensel duyarlılık günlüğü.
-                  </p>
+                  <p className="text-[11px] text-[#805062] truncate mt-0.5">{translateDisplay("Ruh hali, uyku ve bedensel duyarlılık günlüğü.")}</p>
                 </div>
               </div>
             </div>
@@ -335,16 +312,16 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               onClick={() => { soundEngine.playDropletSound(); void askNotifyPermission(); setStep(1); }}
               className="w-full py-4 px-6 rounded-full bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white font-extrabold text-sm shadow-[0_8px_24px_rgba(216,27,96,0.35)] active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>Döngünü Keşfetmeye Başla</span>
+              <span>{translateDisplay("Döngünü Keşfetmeye Başla")}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
-            <p className="text-[10px] text-[#805062]/80 mt-4">Kayıtlar bu cihazda kalır. Tıbbi teşhis değildir.</p>
+            <p className="text-[10px] text-[#805062]/80 mt-4">{translateDisplay("Kayıtlar bu cihazda kalır. Tıbbi teşhis değildir.")}</p>
           </div>
-        )}
+        ))}
 
         {/* STEP 1: GOAL SELECTION (Exact match to screen__2__e1dd1a73.png) */}
-        {step === 1 && (
+        {translateDisplay(step === 1 && (
           <div className="p-5 overflow-y-auto flex-1 flex flex-col justify-between animate-in fade-in duration-300">
             <div>
               {/* App Header & Step Counter */}
@@ -352,25 +329,18 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 <div className="flex items-center gap-2.5">
                   <FloraLogo size="md" />
                   <div className="flex flex-col">
-                    <span className="text-base text-[#1f1a1c] font-black tracking-tight leading-tight">
-                      Floria
-                    </span>
-                    <span className="text-[11px] text-[#805062] font-semibold -mt-0.5">
-                      Biyolojik Ritim Alanı
-                    </span>
+                    <span className="text-base text-[#1f1a1c] font-black tracking-tight leading-tight">{translateDisplay("Floria")}</span>
+                    <span className="text-[11px] text-[#805062] font-semibold -mt-0.5">{translateDisplay("Biyolojik Ritim Alanı")}</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="px-3 py-1 rounded-full bg-[#ffd9e4]/70 text-[#330f1f] text-xs font-bold shadow-xs">
-                    Adım <span className="text-[#b0004a] font-black">1</span> / 3
+                  <div className="px-3 py-1 rounded-full bg-[#ffd9e4]/70 text-[#330f1f] text-xs font-bold shadow-xs">{translateDisplay("Adım")}<span className="text-[#b0004a] font-black">1</span> / 3
                   </div>
                   <button
                     onClick={() => { soundEngine.playDropletSound(); setStep(2); }}
                     className="text-[#805062] text-xs font-bold px-2 py-1 rounded-full hover:bg-pink-100 transition"
-                  >
-                    Atla
-                  </button>
+                  >{translateDisplay("Atla")}</button>
                 </div>
               </div>
 
@@ -387,19 +357,15 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               <div className="space-y-1 mb-4">
                 <div className="inline-flex items-center gap-1.5 text-[#b0004a]">
                   <span className="text-sm">🌷</span>
-                  <span className="text-xs uppercase tracking-wider font-extrabold">Kişiselleştirme</span>
+                  <span className="text-xs uppercase tracking-wider font-extrabold">{translateDisplay("Kişiselleştirme")}</span>
                 </div>
-                <h2 className="text-2xl font-black text-[#1f1a1c] tracking-tight">
-                  Senin için ne yapabiliriz?
-                </h2>
-                <p className="text-xs text-[#805062] leading-relaxed">
-                  Floria, kadın biyolojisinin eşsiz döngüsüne saygıyla uyum sağlar. Takip hedefini seçerek başla.
-                </p>
+                <h2 className="text-2xl font-black text-[#1f1a1c] tracking-tight">{translateDisplay("Senin için ne yapabiliriz?")}</h2>
+                <p className="text-xs text-[#805062] leading-relaxed">{translateDisplay("Floria, kadın biyolojisinin eşsiz döngüsüne saygıyla uyum sağlar. Takip hedefini seçerek başla.")}</p>
               </div>
 
               {/* 4 Goal Cards (Exact match to screen__2__e1dd1a73.png) */}
               <div className="space-y-3 pt-1">
-                {goalOptions.map((item) => {
+                {translateDisplay(goalOptions.map((item) => {
                   const isSelected = goal === item.id;
                   return (
                     <div
@@ -415,30 +381,30 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                       }`}
                     >
                       <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 ${item.iconBg}`}>
-                        {item.icon}
+                        {translateDisplay(item.icon)}
                       </div>
 
                       <div className="flex-1 min-w-0">
                         <h4 className="text-sm font-bold text-[#1f1a1c] leading-snug">
-                          {item.title}
+                          {translateDisplay(item.title)}
                         </h4>
                         <p className="text-xs text-[#805062] mt-0.5 leading-snug">
-                          {item.desc}
+                          {translateDisplay(item.desc)}
                         </p>
                       </div>
 
                       <div className="shrink-0">
-                        {isSelected ? (
+                        {translateDisplay(isSelected ? (
                           <div className="w-6 h-6 rounded-full bg-[#d81b60] flex items-center justify-center text-white shadow-xs">
                             <Check className="w-3.5 h-3.5 stroke-[3]" />
                           </div>
                         ) : (
                           <div className="w-6 h-6 rounded-full border-2 border-gray-200 bg-gray-100/60" />
-                        )}
+                        ))}
                       </div>
                     </div>
                   );
-                })}
+                }))}
               </div>
             </div>
 
@@ -448,15 +414,15 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 onClick={handleNext}
                 className="w-full py-4 rounded-full bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white font-extrabold text-sm shadow-[0_8px_24px_rgba(216,27,96,0.35)] active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Devam Et</span>
+                <span>{translateDisplay("Devam Et")}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
-        )}
+        ))}
 
         {/* STEP 2: BIOLOGICAL PARAMETERS & 3D WHEEL PICKERS (code__5__47d97f22.html) */}
-        {step === 2 && (
+        {translateDisplay(step === 2 && (
           <div className="p-5 overflow-y-auto flex-1 flex flex-col justify-between animate-in fade-in duration-300">
             <div>
               {/* App Header & Step Counter */}
@@ -464,25 +430,18 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 <div className="flex items-center gap-2.5">
                   <FloraLogo size="md" />
                   <div className="flex flex-col">
-                    <span className="text-base text-[#1f1a1c] font-black tracking-tight leading-tight">
-                      Floria
-                    </span>
-                    <span className="text-[11px] text-[#805062] font-semibold -mt-0.5">
-                      Biyolojik Ritim Alanı
-                    </span>
+                    <span className="text-base text-[#1f1a1c] font-black tracking-tight leading-tight">{translateDisplay("Floria")}</span>
+                    <span className="text-[11px] text-[#805062] font-semibold -mt-0.5">{translateDisplay("Biyolojik Ritim Alanı")}</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="px-3 py-1 rounded-full bg-[#ffd9e4]/70 text-[#330f1f] text-xs font-bold shadow-xs">
-                    Adım <span className="text-[#b0004a] font-black">2</span> / 3
+                  <div className="px-3 py-1 rounded-full bg-[#ffd9e4]/70 text-[#330f1f] text-xs font-bold shadow-xs">{translateDisplay("Adım")}<span className="text-[#b0004a] font-black">2</span> / 3
                   </div>
                   <button
                     onClick={() => { soundEngine.playDropletSound(); setStep(3); }}
                     className="text-[#805062] text-xs font-bold px-2 py-1 rounded-full hover:bg-pink-100 transition"
-                  >
-                    Atla
-                  </button>
+                  >{translateDisplay("Atla")}</button>
                 </div>
               </div>
 
@@ -499,23 +458,18 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               <div className="space-y-1 mb-4">
                 <div className="inline-flex items-center gap-1.5 text-[#b0004a]">
                   <span className="text-sm">🌸</span>
-                  <span className="text-xs uppercase tracking-wider font-extrabold">Biyo-Ritim Parametreleri</span>
+                  <span className="text-xs uppercase tracking-wider font-extrabold">{translateDisplay("Biyo-Ritim Parametreleri")}</span>
                 </div>
-                <h2 className="text-2xl font-black text-[#1f1a1c] tracking-tight">
-                  Döngü temellerini belirle
-                </h2>
-                <p className="text-xs text-[#805062] leading-relaxed">
-                  Ortalama süreyi seç. Tahmin bu kayda göre yapılır, kesin değildir.
-                </p>
+                <h2 className="text-2xl font-black text-[#1f1a1c] tracking-tight">{translateDisplay("Döngü temellerini belirle")}</h2>
+                <p className="text-xs text-[#805062] leading-relaxed">{translateDisplay("Ortalama süreyi seç. Tahmin bu kayda göre yapılır, kesin değildir.")}</p>
               </div>
 
               {/* 3D Wheel: Döngü Süresi (21 - 42 Gün) */}
               <div className="p-4 rounded-3xl bg-white border border-pink-100 shadow-sm mb-3">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-[#1f1a1c]">Ortalama Döngü Süresi</span>
+                  <span className="text-xs font-bold text-[#1f1a1c]">{translateDisplay("Ortalama Döngü Süresi")}</span>
                   <span className="text-xs font-black text-[#d81b60] bg-pink-50 px-3 py-1 rounded-full border border-pink-200">
-                    {cycleLength} Gün
-                  </span>
+                    {translateDisplay(cycleLength)}{translateDisplay("Gün")}</span>
                 </div>
 
                 <div className="flex items-center justify-center gap-2">
@@ -532,7 +486,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   </button>
 
                   <div className="flex-1 flex justify-center items-center gap-1.5 py-1">
-                    {[-2, -1, 0, 1, 2].map((offset) => {
+                    {translateDisplay([-2, -1, 0, 1, 2].map((offset) => {
                       const val = cycleLength + offset;
                       if (val < 21 || val > 42) return null;
                       const isCenter = offset === 0;
@@ -549,10 +503,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                               : 'bg-pink-50/50 text-[#805062] text-xs hover:bg-pink-100'
                           }`}
                         >
-                          {val}
+                          {translateDisplay(val)}
                         </div>
                       );
-                    })}
+                    }))}
                   </div>
 
                   <button
@@ -572,10 +526,9 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               {/* 3D Wheel: Kanama Süresi (2 - 10 Gün) */}
               <div className="p-4 rounded-3xl bg-white border border-pink-100 shadow-sm mb-3">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-[#1f1a1c]">Ortalama Kanama Süresi</span>
+                  <span className="text-xs font-bold text-[#1f1a1c]">{translateDisplay("Ortalama Kanama Süresi")}</span>
                   <span className="text-xs font-black text-[#d81b60] bg-pink-50 px-3 py-1 rounded-full border border-pink-200">
-                    {periodLength} Gün
-                  </span>
+                    {translateDisplay(periodLength)}{translateDisplay("Gün")}</span>
                 </div>
 
                 <div className="flex items-center justify-center gap-2">
@@ -592,7 +545,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   </button>
 
                   <div className="flex-1 flex justify-center items-center gap-1.5 py-1">
-                    {[-2, -1, 0, 1, 2].map((offset) => {
+                    {translateDisplay([-2, -1, 0, 1, 2].map((offset) => {
                       const val = periodLength + offset;
                       if (val < 2 || val > 10) return null;
                       const isCenter = offset === 0;
@@ -609,10 +562,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                               : 'bg-pink-50/50 text-[#805062] text-xs hover:bg-pink-100'
                           }`}
                         >
-                          {val}
+                          {translateDisplay(val)}
                         </div>
                       );
-                    })}
+                    }))}
                   </div>
 
                   <button
@@ -631,8 +584,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
 
               <div className="p-3.5 bg-white rounded-2xl border border-pink-100 shadow-sm mb-3">
                 <label className="text-xs font-bold text-[#1f1a1c] flex items-center gap-1 mb-2">
-                  <Calendar className="w-3.5 h-3.5 text-[#d81b60]" /> Son döngü başlangıcı
-                </label>
+                  <Calendar className="w-3.5 h-3.5 text-[#d81b60]" />{translateDisplay("Son döngü başlangıcı")}</label>
                 <input
                   type="date"
                   value={lastPeriodDate}
@@ -642,14 +594,14 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   }}
                   className="w-full px-3 py-2.5 rounded-xl bg-pink-50/40 border border-pink-200 text-sm font-bold text-[#1f1a1c]"
                 />
-                <p className="text-[11px] text-[#805062] mt-2">{formatTrDate(lastPeriodDate)}</p>
+                <p className="text-[11px] text-[#805062] mt-2">{translateDisplay(formatTrDate(lastPeriodDate))}</p>
               </div>
 
               {/* Contraception */}
               <div className="p-3.5 bg-white rounded-2xl border border-pink-100 shadow-sm">
-                <span className="text-xs font-bold text-[#1f1a1c] block mb-2">Korunma Metodu</span>
+                <span className="text-xs font-bold text-[#1f1a1c] block mb-2">{translateDisplay("Korunma Metodu")}</span>
                 <div className="grid grid-cols-4 gap-1.5">
-                  {['Doğal Yöntem', 'Doğum Kontrol', 'Spiral (RİA)', 'Bariyer'].map((c) => (
+                  {translateDisplay(['Doğal Yöntem', 'Doğum Kontrol', 'Spiral (RİA)', 'Bariyer'].map((c) => (
                     <button
                       key={c}
                       onClick={() => { soundEngine.playDropletSound(); setContraception(c); }}
@@ -659,9 +611,9 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                           : 'bg-pink-50/30 text-[#805062] border-pink-100'
                       }`}
                     >
-                      {c}
+                      {translateDisplay(c)}
                     </button>
-                  ))}
+                  )))}
                 </div>
               </div>
             </div>
@@ -673,21 +625,21 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 className="py-4 px-5 rounded-full bg-white text-[#805062] font-bold text-sm border border-pink-200 active:scale-95 transition-all flex items-center gap-1 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Geri</span>
+                <span>{translateDisplay("Geri")}</span>
               </button>
               <button
                 onClick={handleNext}
                 className="flex-1 py-4 rounded-full bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white font-extrabold text-sm shadow-[0_8px_24px_rgba(216,27,96,0.35)] active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Devam Et</span>
+                <span>{translateDisplay("Devam Et")}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
-        )}
+        ))}
 
         {/* STEP 3: HABITS & BIO-PROTECTION */}
-        {step === 3 && (
+        {translateDisplay(step === 3 && (
           <div className="p-5 overflow-y-auto flex-1 flex flex-col justify-between animate-in fade-in duration-300">
             <div>
               {/* App Header & Step Counter */}
@@ -695,25 +647,18 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 <div className="flex items-center gap-2.5">
                   <FloraLogo size="md" />
                   <div className="flex flex-col">
-                    <span className="text-base text-[#1f1a1c] font-black tracking-tight leading-tight">
-                      Floria
-                    </span>
-                    <span className="text-[11px] text-[#805062] font-semibold -mt-0.5">
-                      Biyolojik Ritim Alanı
-                    </span>
+                    <span className="text-base text-[#1f1a1c] font-black tracking-tight leading-tight">{translateDisplay("Floria")}</span>
+                    <span className="text-[11px] text-[#805062] font-semibold -mt-0.5">{translateDisplay("Biyolojik Ritim Alanı")}</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="px-3 py-1 rounded-full bg-[#ffd9e4]/70 text-[#330f1f] text-xs font-bold shadow-xs">
-                    Adım <span className="text-[#b0004a] font-black">3</span> / 3
+                  <div className="px-3 py-1 rounded-full bg-[#ffd9e4]/70 text-[#330f1f] text-xs font-bold shadow-xs">{translateDisplay("Adım")}<span className="text-[#b0004a] font-black">3</span> / 3
                   </div>
                   <button
                     onClick={() => { soundEngine.playDropletSound(); setStep(4); }}
                     className="text-[#805062] text-xs font-bold px-2 py-1 rounded-full hover:bg-pink-100 transition"
-                  >
-                    Atla
-                  </button>
+                  >{translateDisplay("Atla")}</button>
                 </div>
               </div>
 
@@ -730,19 +675,15 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               <div className="space-y-1 mb-4">
                 <div className="inline-flex items-center gap-1.5 text-[#b0004a]">
                   <span className="text-sm">✨</span>
-                  <span className="text-xs uppercase tracking-wider font-extrabold">Alışkanlıklar</span>
+                  <span className="text-xs uppercase tracking-wider font-extrabold">{translateDisplay("Alışkanlıklar")}</span>
                 </div>
-                <h2 className="text-2xl font-black text-[#1f1a1c] tracking-tight">
-                  Odaklanmak istediğin detaylar
-                </h2>
-                <p className="text-xs text-[#805062] leading-relaxed">
-                  Sizin için en değerli olan biyo-parametreleri ve koruma kalkanlarını aktifleştirin.
-                </p>
+                <h2 className="text-2xl font-black text-[#1f1a1c] tracking-tight">{translateDisplay("Odaklanmak istediğin detaylar")}</h2>
+                <p className="text-xs text-[#805062] leading-relaxed">{translateDisplay("Sizin için en değerli olan biyo-parametreleri ve koruma kalkanlarını aktifleştirin.")}</p>
               </div>
 
               {/* Habits Cards */}
               <div className="space-y-2.5">
-                {[
+                {translateDisplay([
                   {
                     id: 'Su Takibi',
                     title: 'Akıllı Su Takibi (2.5L)',
@@ -769,18 +710,18 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <h4 className="text-xs font-bold text-[#1f1a1c]">{item.title}</h4>
-                        <p className="text-[11px] text-[#805062] mt-0.5 leading-snug">{item.desc}</p>
+                        <h4 className="text-xs font-bold text-[#1f1a1c]">{translateDisplay(item.title)}</h4>
+                        <p className="text-[11px] text-[#805062] mt-0.5 leading-snug">{translateDisplay(item.desc)}</p>
                       </div>
 
                       <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
                         isChecked ? 'bg-[#d81b60] border-[#d81b60] text-white' : 'border-gray-300'
                       }`}>
-                        {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
+                        {translateDisplay(isChecked && <Check className="w-3 h-3 stroke-[3]" />)}
                       </div>
                     </div>
                   );
-                })}
+                }))}
               </div>
             </div>
 
@@ -791,21 +732,21 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                 className="py-4 px-5 rounded-full bg-white text-[#805062] font-bold text-sm border border-pink-200 active:scale-95 transition-all flex items-center gap-1 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Geri</span>
+                <span>{translateDisplay("Geri")}</span>
               </button>
               <button
                 onClick={handleNext}
                 className="flex-1 py-4 rounded-full bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white font-extrabold text-sm shadow-[0_8px_24px_rgba(216,27,96,0.35)] active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Döngümü Kalibre Et</span>
+                <span>{translateDisplay("Döngümü Kalibre Et")}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
-        )}
+        ))}
 
         {/* STEP 4: SACRED LOTUS CALIBRATION TRANSITION SCREEN */}
-        {step === 4 && (
+        {translateDisplay(step === 4 && (
           <div className="p-8 overflow-y-auto flex-1 flex flex-col items-center justify-center text-center animate-in fade-in duration-300">
             {/* Luminous Pulsing Lotus Emblem */}
             <div className="relative w-44 h-44 flex items-center justify-center mb-6">
@@ -815,27 +756,22 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               <div className="w-36 h-36 rounded-full bg-white shadow-[0_16px_36px_rgba(216,27,96,0.25)] flex items-center justify-center p-3 relative">
                 <img
                   src="/logo.png"
-                  alt="Floria"
+                  alt={translateDisplay("Floria")}
                   className="w-24 h-24 object-contain animate-bounce drop-shadow-[0_8px_16px_rgba(216,27,96,0.3)]"
                 />
               </div>
             </div>
 
-            <span className="px-3 py-1 rounded-full bg-pink-100 text-[#b0004a] text-xs font-extrabold uppercase tracking-wider mb-2">
-              🌸 Floria kalibrasyonu
-            </span>
-            <h3 className="text-2xl font-black text-[#1f1a1c] tracking-tight">
-              Biyo-Ritminiz Senkronize Ediliyor
-            </h3>
+            <span className="px-3 py-1 rounded-full bg-pink-100 text-[#b0004a] text-xs font-extrabold uppercase tracking-wider mb-2">{translateDisplay("🌸 Floria kalibrasyonu")}</span>
+            <h3 className="text-2xl font-black text-[#1f1a1c] tracking-tight">{translateDisplay("Biyo-Ritminiz Senkronize Ediliyor")}</h3>
             <p className="text-xs text-[#805062] max-w-xs mt-1 leading-relaxed">
-              {goal} hedefi ve {cycleLength} günlük ritim bu cihaza kaydediliyor.
-            </p>
+              {translateDisplay(goal)}{translateDisplay(" hedefi ve ")}{translateDisplay(cycleLength)}{translateDisplay("günlük ritim bu cihaza kaydediliyor.")}</p>
 
             {/* Progress Bar & Percentage */}
             <div className="w-full max-w-xs mt-6 mb-2">
               <div className="flex items-center justify-between text-xs font-bold text-[#805062] mb-1.5">
-                <span>Algoritmik Eşleşme</span>
-                <span className="text-[#b0004a] font-black">%{calibrationProgress}</span>
+                <span>{translateDisplay("Algoritmik Eşleşme")}</span>
+                <span className="text-[#b0004a] font-black">%{translateDisplay(calibrationProgress)}</span>
               </div>
               <div className="w-full h-3 rounded-full bg-pink-100 overflow-hidden shadow-inner p-0.5">
                 <div
@@ -846,14 +782,14 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             </div>
 
             <p className="text-[11px] text-[#805062] mt-3">
-              {calibrationProgress < 50
+              {translateDisplay(calibrationProgress < 50
                 ? 'Hormonal evreler analiz ediliyor...'
                 : calibrationProgress < 85
                 ? 'Yumurtlama ve doğurganlık pencereleri oluşturuluyor...'
-                : 'Botanik Bahçe hazırlanıyor! ✨'}
+                : 'Botanik Bahçe hazırlanıyor! ✨')}
             </p>
           </div>
-        )}
+        ))}
       </div>
     </div>
   );

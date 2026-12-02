@@ -1,3 +1,4 @@
+import { translateDisplay } from '../i18n';
 import React from 'react';
 import { Heart, CalendarDays, Leaf, BarChart2, User, Users } from 'lucide-react';
 import { TabType, PARTNER_ENABLED } from '../types';
@@ -47,7 +48,7 @@ export const Navigation: React.FC<NavigationProps> = ({ activeTab, setActiveTab,
       <div className="floria-nav-content mx-auto px-4 pb-3">
         <AdBanner premium={premium} onRemove={() => setActiveTab('profil')} />
         <div className="pointer-events-auto bg-white/95 backdrop-blur-xl rounded-full py-2 px-3 shadow-[0_12px_36px_rgba(216,27,96,0.18)] border border-pink-100 flex items-center justify-around">
-          {tabs.map((tab) => {
+          {translateDisplay(tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
 
@@ -61,11 +62,11 @@ export const Navigation: React.FC<NavigationProps> = ({ activeTab, setActiveTab,
                     : 'text-[#805062] hover:text-[#b0004a]'
                 }`}
               >
-                {isActive ? (
+                {translateDisplay(isActive ? (
                   <div className="flex flex-col items-center">
                     <div className="relative w-10 h-10">
                       <div className="pointer-events-none absolute inset-0">
-                        {CYCLE_RING.map((bit, index) => (
+                        {translateDisplay(CYCLE_RING.map((bit, index) => (
                           <span
                             key={`${bit.flower}-${index}`}
                             className="absolute left-1/2 top-1/2 h-0 w-0"
@@ -79,30 +80,30 @@ export const Navigation: React.FC<NavigationProps> = ({ activeTab, setActiveTab,
                               className="absolute left-0 top-0 text-[11px] leading-none"
                               style={{ transform: `translate(-50%, -${bit.radius}px) rotate(${index * 18}deg)` }}
                             >
-                              {bit.flower}
+                              {translateDisplay(bit.flower)}
                             </span>
                           </span>
-                        ))}
+                        )))}
                       </div>
                       <div className="relative w-10 h-10 rounded-full bg-gradient-to-tr from-[#b0004a] to-[#d81b60] flex items-center justify-center text-white shadow-[0_4px_16px_rgba(216,27,96,0.4)]">
                         <Icon className="w-4 h-4 stroke-[2.5]" />
                       </div>
                     </div>
                     <span className="text-[9px] font-extrabold text-[#b0004a] mt-1">
-                      {tab.label}
+                      {translateDisplay(tab.label)}
                     </span>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center py-1 px-1">
                     <Icon className="w-4 h-4 text-[#805062]" />
                     <span className="text-[9px] font-semibold text-[#805062] mt-1">
-                      {tab.label}
+                      {translateDisplay(tab.label)}
                     </span>
                   </div>
-                )}
+                ))}
               </button>
             );
-          })}
+          }))}
         </div>
       </div>
     </nav>

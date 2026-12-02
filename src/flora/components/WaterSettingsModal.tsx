@@ -1,3 +1,4 @@
+import { translateDisplay } from '../i18n';
 import React from 'react';
 import { X, Clock, Droplet, ShieldCheck, Moon } from 'lucide-react';
 import { FloraLogo } from './FloraLogo';
@@ -33,8 +34,8 @@ export const WaterSettingsModal: React.FC<WaterSettingsModalProps> = ({
           <div className="flex items-center gap-2.5">
             <FloraLogo size="sm" />
             <div>
-              <h3 className="font-extrabold text-sm text-[#1f1a1c]">00:00 Gece Sıfırlama</h3>
-              <p className="text-[11px] text-[#805062]">Floria su</p>
+              <h3 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay("00:00 Gece Sıfırlama")}</h3>
+              <p className="text-[11px] text-[#805062]">{translateDisplay("Floria su")}</p>
             </div>
           </div>
           <button
@@ -50,10 +51,8 @@ export const WaterSettingsModal: React.FC<WaterSettingsModalProps> = ({
           {/* Main 3D Toggle */}
           <div className="p-3.5 rounded-2xl bg-[#fcf1f3] border border-[#ffd9de] flex items-center justify-between">
             <div>
-              <p className="font-extrabold text-xs text-[#1f1a1c]">Gece Otomatik Sıfırla</p>
-              <p className="text-[11px] text-[#805062] mt-0.5">
-                Her gece 00:00'da su sayacı sıfırlanır ve geçmişe arşivlenir.
-              </p>
+              <p className="font-extrabold text-xs text-[#1f1a1c]">{translateDisplay("Gece Otomatik Sıfırla")}</p>
+              <p className="text-[11px] text-[#805062] mt-0.5">{translateDisplay("Her gece 00:00'da su sayacı sıfırlanır ve geçmişe arşivlenir.")}</p>
             </div>
 
             {/* 3D Tactile Switch */}
@@ -76,30 +75,24 @@ export const WaterSettingsModal: React.FC<WaterSettingsModalProps> = ({
             <div className="flex items-start gap-2.5">
               <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-[#1f1a1c]">Doğru Biyo-Ritm İstatistikleri</p>
-                <p className="text-[11px] text-[#805062]">
-                  Gece yarısı su sayacı sıfırlanır. Eski günün suyu saklanmaz.
-                </p>
+                <p className="font-bold text-[#1f1a1c]">{translateDisplay("Doğru Biyo-Ritm İstatistikleri")}</p>
+                <p className="text-[11px] text-[#805062]">{translateDisplay("Gece yarısı su sayacı sıfırlanır. Eski günün suyu saklanmaz.")}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-2.5">
               <Moon className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-[#1f1a1c]">Uyku Koruması ile Uyumlu</p>
-                <p className="text-[11px] text-[#805062]">
-                  22:30 - 08:30 sessiz saatlerinde bildirim göndermez, uykunuzu bölmeden sessizce sıfırlanır.
-                </p>
+                <p className="font-bold text-[#1f1a1c]">{translateDisplay("Uyku Koruması ile Uyumlu")}</p>
+                <p className="text-[11px] text-[#805062]">{translateDisplay("22:30 - 08:30 sessiz saatlerinde bildirim göndermez, uykunuzu bölmeden sessizce sıfırlanır.")}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-2.5">
               <Droplet className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-[#1f1a1c]">Mevcut Hedef: {waterGoalMl} ml</p>
-                <p className="text-[11px] text-[#805062]">
-                  Günlük hedefinizi Profil sekmesindeki 3D Organik Sıvı Kaydırıcısından dilediğiniz zaman değiştirebilirsiniz.
-                </p>
+                <p className="font-bold text-[#1f1a1c]">{translateDisplay("Mevcut Hedef: ")}{translateDisplay(waterGoalMl)}{translateDisplay(" ml")}</p>
+                <p className="text-[11px] text-[#805062]">{translateDisplay("Günlük hedefinizi Profil sekmesindeki 3D Organik Sıvı Kaydırıcısından dilediğiniz zaman değiştirebilirsiniz.")}</p>
               </div>
             </div>
           </div>
@@ -110,9 +103,7 @@ export const WaterSettingsModal: React.FC<WaterSettingsModalProps> = ({
           <button
             onClick={onClose}
             className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white text-xs font-bold shadow-sm hover:brightness-105 active:scale-98 transition-all cursor-pointer"
-          >
-            Tamam
-          </button>
+          >{translateDisplay("Tamam")}</button>
         </div>
       </div>
     </div>

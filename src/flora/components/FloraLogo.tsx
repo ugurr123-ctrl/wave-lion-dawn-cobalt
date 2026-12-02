@@ -1,3 +1,4 @@
+import { translateDisplay } from '../i18n';
 import React, { useState } from 'react';
 
 interface FloraLogoProps {
@@ -27,10 +28,10 @@ export const FloraLogo: React.FC<FloraLogoProps> = ({
     <div className={`inline-flex items-center gap-2.5 ${className}`}>
       {/* 3D Sacred Lotus Emblem with Golden Pearl */}
       <div className={`relative flex items-center justify-center shrink-0 ${sizeMap[size]}`}>
-        {!imageFailed ? (
+        {translateDisplay(!imageFailed ? (
           <img
             src="/logo.png"
-            alt="Floria"
+            alt={translateDisplay("Floria")}
             className={`w-full h-full object-cover shadow-sm ${
               variant === 'circle' ? 'rounded-full' : 'rounded-2xl'
             }`}
@@ -40,19 +41,15 @@ export const FloraLogo: React.FC<FloraLogoProps> = ({
           <div className="w-full h-full rounded-2xl bg-gradient-to-tr from-[#b0004a] via-[#d81b60] to-[#ffb300] flex items-center justify-center text-white shadow-sm">
             <span className="text-base">🌸</span>
           </div>
-        )}
+        ))}
       </div>
 
-      {showText && (
+      {translateDisplay(showText && (
         <div className="flex flex-col select-none">
-          <span className="text-base font-extrabold tracking-tight bg-gradient-to-r from-[#b0004a] via-[#d81b60] to-[#ad1457] bg-clip-text text-transparent">
-            Floria
-          </span>
-          <span className="text-[10px] font-semibold text-[#805062] tracking-wider uppercase">
-            Biyolojik Ritim Alanı
-          </span>
+          <span className="text-base font-extrabold tracking-tight bg-gradient-to-r from-[#b0004a] via-[#d81b60] to-[#ad1457] bg-clip-text text-transparent">{translateDisplay("Floria")}</span>
+          <span className="text-[10px] font-semibold text-[#805062] tracking-wider uppercase">{translateDisplay("Biyolojik Ritim Alanı")}</span>
         </div>
-      )}
+      ))}
     </div>
   );
 };

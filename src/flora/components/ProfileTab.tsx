@@ -1,3 +1,6 @@
+import { getLanguage, setLanguage } from '../i18n';
+import { getLocale } from '../i18n';
+import { translateDisplay } from '../i18n';
 import React, { useState, useRef } from 'react';
 import {
   Sparkles,
@@ -157,6 +160,13 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
 
   return (
     <div className="floria-tab-grid space-y-5 pb-40 pt-2 select-none text-[#1f1a1c]">
+      <label className="floria-tab-heading flex items-center justify-between gap-4 rounded-3xl border border-pink-100 bg-white p-4">
+        <span className="font-bold">{translateDisplay('Uygulama dili')}</span>
+        <select aria-label={translateDisplay('Uygulama dili')} value={getLanguage()} onChange={event => setLanguage(event.target.value === 'tr' ? 'tr' : 'en')} className="rounded-xl border border-pink-200 bg-white px-3 py-2 text-sm">
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+        </select>
+      </label>
       <input
         type="file"
         ref={fileInputRef}
@@ -166,8 +176,8 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
         className="hidden"
       />
 
-      {photoError && <p role="alert" className="rounded-xl bg-rose-100 p-3 text-sm text-rose-950">{photoError}</p>}
-      {photoBusy && <p role="status" className="text-sm">Fotoğraf hazırlanıyor…</p>}
+      {translateDisplay(photoError && <p role="alert" className="rounded-xl bg-rose-100 p-3 text-sm text-rose-950">{translateDisplay(photoError)}</p>)}
+      {translateDisplay(photoBusy && <p role="status" className="text-sm">{translateDisplay("Fotoğraf hazırlanıyor…")}</p>)}
       {/* HERO PROFILE CLAY CARD */}
       <div className="w-full bg-white rounded-3xl p-5 clay-card shadow-[0_12px_32px_rgba(216,27,96,0.08)] border border-white relative overflow-hidden">
         <div className="flex items-center gap-4 mb-4 relative z-10">
@@ -192,7 +202,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                 soundEngine.playDropletSound();
                 setShowAvatarModal(true);
               }}
-              title="Profil Fotoğrafını Değiştir"
+              title={translateDisplay("Profil Fotoğrafını Değiştir")}
               className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-gradient-to-tr from-[#b0004a] to-amber-500 flex items-center justify-center shadow-md border-2 border-white text-white cursor-pointer active:scale-90 hover:scale-105 transition-transform"
             >
               <Camera className="w-3.5 h-3.5 text-white" />
@@ -201,23 +211,23 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
 
           {/* User Info */}
           <div className="flex-1 min-w-0">
-            <label className="text-[10px] font-bold text-[#805062] block mb-1">Adın</label>
+            <label className="text-[10px] font-bold text-[#805062] block mb-1">{translateDisplay("Adın")}</label>
             <input
               type="text"
               value={profile.name}
               maxLength={40}
-              placeholder="Adını yaz"
+              placeholder={translateDisplay("Adını yaz")}
               onChange={(e) => onUpdateProfile({ name: e.target.value })}
               className="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2 text-base font-black text-[#1f1a1c] tracking-tight outline-none focus:border-[#d81b60] placeholder:text-[#c4a8b0] placeholder:font-semibold select-text"
             />
             <p className="text-xs font-semibold text-[#805062] mt-1.5">
-              {profile.lastPeriodDate
-                ? `Son başlangıç: ${new Date(`${profile.lastPeriodDate}T00:00:00`).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}`
-                : 'Başlangıç tarihi yok'}
+              {translateDisplay(profile.lastPeriodDate
+                ? `Son başlangıç: ${new Date(`${profile.lastPeriodDate}T00:00:00`).toLocaleDateString(getLocale(), { day: 'numeric', month: 'long', year: 'numeric' })}`
+                : 'Başlangıç tarihi yok')}
             </p>
             <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-pink-50 to-amber-50 text-[#b0004a] text-xs font-bold border border-pink-200/60 shadow-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{profile.goal || 'Hedef seçilmedi'}</span>
+              <span>{translateDisplay(profile.goal || 'Hedef seçilmedi')}</span>
             </div>
           </div>
         </div>
@@ -229,12 +239,11 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             className="p-3 rounded-2xl bg-gradient-to-b from-white to-pink-50/50 border border-pink-100/80 text-center shadow-xs cursor-pointer hover:border-pink-300 transition-all"
           >
             <span className="text-[11px] font-bold text-[#805062] flex items-center justify-center gap-1">
-              <span>🌿</span> Döngü
-            </span>
+              <span>🌿</span>{translateDisplay("Döngü")}</span>
             <span className="block text-xl font-black text-[#b0004a] my-0.5">
-              {profile.cycleLength}
+              {translateDisplay(profile.cycleLength)}
             </span>
-            <span className="text-[10px] text-[#805062] font-semibold">Gün Ritmi ✎</span>
+            <span className="text-[10px] text-[#805062] font-semibold">{translateDisplay("Gün Ritmi ✎")}</span>
           </div>
 
           <div
@@ -242,32 +251,30 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             className="p-3 rounded-2xl bg-gradient-to-b from-white to-pink-50/50 border border-pink-100/80 text-center shadow-xs cursor-pointer hover:border-pink-300 transition-all"
           >
             <span className="text-[11px] font-bold text-[#805062] flex items-center justify-center gap-1">
-              <span>🌸</span> Akış
-            </span>
+              <span>🌸</span>{translateDisplay("Akış")}</span>
             <span className="block text-xl font-black text-[#b0004a] my-0.5">
-              {profile.periodLength}
+              {translateDisplay(profile.periodLength)}
             </span>
-            <span className="text-[10px] text-[#805062] font-semibold">Gün Akış ✎</span>
+            <span className="text-[10px] text-[#805062] font-semibold">{translateDisplay("Gün Akış ✎")}</span>
           </div>
 
           <div className="p-3 rounded-2xl bg-gradient-to-b from-white to-pink-50/50 border border-pink-100/80 text-center shadow-xs">
             <span className="text-[11px] font-bold text-[#805062] flex items-center justify-center gap-1">
-              <span>✨</span> Luteal
-            </span>
+              <span>✨</span>{translateDisplay("Luteal")}</span>
             <span className="block text-xl font-black text-amber-600 my-0.5">
               14
             </span>
-            <span className="text-[10px] text-[#805062] font-semibold">Altın Faz</span>
+            <span className="text-[10px] text-[#805062] font-semibold">{translateDisplay("Altın Faz")}</span>
           </div>
         </div>
       </div>
 
-      {PARTNER_ENABLED && (
+      {translateDisplay(PARTNER_ENABLED && (
       <div className="bg-white rounded-3xl p-5 border border-pink-100 shadow-sm space-y-3">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-bold">Partner</p>
-            <p className="text-[11px] text-[#805062]">Açıksa alt menüde kod ekranı durur.</p>
+            <p className="text-sm font-bold">{translateDisplay("Partner")}</p>
+            <p className="text-[11px] text-[#805062]">{translateDisplay("Açıksa alt menüde kod ekranı durur.")}</p>
           </div>
           <button
             type="button"
@@ -284,30 +291,28 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             }}
             className={`rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer ${profile.partnerMode ? 'bg-[#1f1a1c] text-white' : 'bg-pink-50 text-[#b0004a]'}`}
           >
-            {profile.partnerMode ? 'Açık' : 'Kapalı'}
+            {translateDisplay(profile.partnerMode ? 'Açık' : 'Kapalı')}
           </button>
         </div>
-        {profile.partnerMode && (
+        {translateDisplay(profile.partnerMode && (
           <div className="space-y-2">
             <input
               value={profile.partnerName || ''}
               onChange={(event) => onUpdateProfile({ partnerName: event.target.value })}
-              placeholder="Partnerinin adı"
+              placeholder={translateDisplay("Partnerinin adı")}
               maxLength={40}
               className="w-full rounded-xl border border-pink-100 px-3 py-2 text-sm outline-none"
             />
             <div className="flex items-center justify-between">
-              <p className="text-lg font-semibold tracking-[0.28em]">{profile.partnerCode || '------'}</p>
+              <p className="text-lg font-semibold tracking-[0.28em]">{translateDisplay(profile.partnerCode || '------')}</p>
               <button
                 type="button"
                 onClick={() => onUpdateProfile({ partnerCode: String(Math.floor(100000 + Math.random() * 900000)) })}
                 className="text-[11px] font-bold text-[#b0004a] cursor-pointer"
-              >
-                Yeni kod
-              </button>
+              >{translateDisplay("Yeni kod")}</button>
             </div>
-            <p className="text-[11px] text-[#805062]">Bu kodu giren kişi yalnız “Görür” dediklerini okur. Kayıt ekleyemez.</p>
-            {(
+            <p className="text-[11px] text-[#805062]">{translateDisplay("Bu kodu giren kişi yalnız “Görür” dediklerini okur. Kayıt ekleyemez.")}</p>
+            {translateDisplay((
               [
                 ['phase', 'Faz ve gün'],
                 ['mood', 'Ruh hali'],
@@ -327,15 +332,15 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                   onClick={() => onUpdateProfile({ partnerShare: { ...share, [key]: !on } })}
                   className="w-full flex items-center justify-between rounded-xl bg-pink-50/50 px-3 py-2 text-xs cursor-pointer"
                 >
-                  <span>{label}</span>
-                  <span className={on ? 'text-[#b0004a] font-bold' : 'text-[#805062]'}>{on ? 'Görür' : 'Gizli'}</span>
+                  <span>{translateDisplay(label)}</span>
+                  <span className={on ? 'text-[#b0004a] font-bold' : 'text-[#805062]'}>{translateDisplay(on ? 'Görür' : 'Gizli')}</span>
                 </button>
               );
-            })}
+            }))}
           </div>
-        )}
+        ))}
       </div>
-      )}
+      ))}
 
       {/* GÜNLÜK TAKVİYE YÖNETİMİ & TAKVİYE EKLEME (PROFİLDE) */}
       <div className="bg-white rounded-3xl p-5 border border-pink-100 shadow-sm space-y-3.5">
@@ -345,12 +350,9 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
               <Pill className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-black text-[#1f1a1c]">
-                Günlük Takviyeler & Öz-Bakım
-              </h3>
+              <h3 className="text-base font-black text-[#1f1a1c]">{translateDisplay("Günlük Takviyeler & Öz-Bakım")}</h3>
               <p className="text-[11px] text-[#805062]">
-                {supplements.length} aktif takviye listenizde
-              </p>
+                {translateDisplay(supplements.length)}{translateDisplay("aktif takviye listenizde")}</p>
             </div>
           </div>
 
@@ -362,13 +364,13 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white text-xs font-bold flex items-center gap-1 shadow-sm hover:brightness-105 active:scale-95 transition-all cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Yeni Takviye Ekle</span>
+            <span>{translateDisplay("Yeni Takviye Ekle")}</span>
           </button>
         </div>
 
         {/* Supplements list in Profile */}
         <div className="space-y-2">
-          {supplements.map((item) => (
+          {translateDisplay(supplements.map((item) => (
             <div
               key={item.id}
               className="p-3 rounded-2xl bg-pink-50/30 border border-pink-100 flex items-center justify-between gap-2"
@@ -379,17 +381,16 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-[#1f1a1c] truncate">{item.name}</p>
-                  <p className="text-[10.5px] text-[#805062]">
-                    Doz: {item.dose} • Saat: {item.time}
+                  <p className="text-[10.5px] text-[#805062]">{translateDisplay("Doz:")} {item.dose}{translateDisplay(" • Saat: ")}{translateDisplay(item.time)}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                  {item.reminderEnabled ? 'Hatırlatma açık' : 'Hatırlatma yok'}
+                  {translateDisplay(item.reminderEnabled ? 'Hatırlatma açık' : 'Hatırlatma yok')}
                 </span>
-                {supplements.length > 1 && (
+                {translateDisplay(supplements.length > 1 && (
                   <button
                     onClick={() => {
                       soundEngine.playDropletSound();
@@ -397,26 +398,22 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                       showToast('Takviye Silindi', `${item.name} listenizden çıkarıldı.`, 'info');
                     }}
                     className="p-1 rounded-full text-gray-400 hover:text-red-500 hover:bg-red-50 cursor-pointer transition"
-                    title="Sil"
+                    title={translateDisplay("Sil")}
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
-                )}
+                ))}
               </div>
             </div>
-          ))}
+          )))}
         </div>
       </div>
 
       {/* ORGANİK BİYO-RİTİM & SIVI */}
       <div className="bg-white rounded-3xl p-5 border border-pink-100 shadow-sm space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-black text-[#1f1a1c]">
-            Organik Biyo-Ritim & Sıvı
-          </h3>
-          <span className="px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-800 text-[11px] font-bold border border-cyan-200/60 flex items-center gap-1 shadow-xs">
-            💧 Floria
-          </span>
+          <h3 className="text-base font-black text-[#1f1a1c]">{translateDisplay("Organik Biyo-Ritim & Sıvı")}</h3>
+          <span className="px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-800 text-[11px] font-bold border border-cyan-200/60 flex items-center gap-1 shadow-xs">{translateDisplay("💧 Floria")}</span>
         </div>
 
         <div className="p-4 rounded-2xl bg-gradient-to-b from-pink-50/40 to-rose-50/20 border border-pink-100 space-y-3">
@@ -424,13 +421,12 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             <div className="flex items-center gap-2">
               <span className="text-lg">🚰</span>
               <div>
-                <span className="text-xs font-bold text-[#1f1a1c] block">Günlük Canlı Su & Hidrasyon</span>
+                <span className="text-xs font-bold text-[#1f1a1c] block">{translateDisplay("Günlük Canlı Su & Hidrasyon")}</span>
               </div>
             </div>
 
             <div className="px-3 py-1 rounded-full bg-cyan-100/70 text-cyan-900 font-black text-xs shadow-xs">
-              {sliderLiters.toFixed(1)} Litre ({Math.round(sliderLiters / 0.3)} Bardak)
-            </div>
+              {translateDisplay(sliderLiters.toFixed(1))}{translateDisplay(" Litre (")}{translateDisplay(Math.round(sliderLiters / 0.3))}{translateDisplay("Bardak)")}</div>
           </div>
 
           <div className="relative pt-2 pb-1">
@@ -445,9 +441,9 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             />
 
             <div className="flex items-center justify-between text-[10px] font-bold text-[#805062] mt-1.5 px-1">
-              <span>1.0 L (Hafif)</span>
-              <span className="text-[#b0004a]">🌸 Doğurganlık için +0.5 L Önerilir</span>
-              <span>4.0 L (Yüksek)</span>
+              <span>{translateDisplay("1.0 L (Hafif)")}</span>
+              <span className="text-[#b0004a]">{translateDisplay("🌸 Doğurganlık için +0.5 L Önerilir")}</span>
+              <span>{translateDisplay("4.0 L (Yüksek)")}</span>
             </div>
           </div>
         </div>
@@ -459,11 +455,9 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
               🌙
             </div>
             <div>
-              <span className="text-xs font-bold text-[#1f1a1c] block">
-                Melatonin & Gece Koruma Saati
-              </span>
+              <span className="text-xs font-bold text-[#1f1a1c] block">{translateDisplay("Melatonin & Gece Koruma Saati")}</span>
               <span className="text-[11px] text-[#805062]">
-                {profile.quietHoursStart || '23:00'} - {profile.quietHoursEnd || '07:30'}
+                {translateDisplay(profile.quietHoursStart || '23:00')} - {translateDisplay(profile.quietHoursEnd || '07:30')}
               </span>
             </div>
           </div>
@@ -474,19 +468,17 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
               setShowSleepModal(true);
             }}
             className="px-3 py-1.5 rounded-full bg-white text-xs font-bold text-[#b0004a] border border-pink-200 hover:bg-pink-50 shadow-xs cursor-pointer active:scale-95 transition-transform"
-          >
-            Düzenle
-          </button>
+          >{translateDisplay("Düzenle")}</button>
         </div>
         <div className="p-3.5 rounded-2xl bg-white border border-pink-100 flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-bold text-[#1f1a1c]">Bildirim izni</p>
+            <p className="text-xs font-bold text-[#1f1a1c]">{translateDisplay("Bildirim izni")}</p>
             <p className="text-[11px] text-[#805062]">
-              {notify === 'granted' ? 'İzin açık. Su molaları, günlük tatlı notlar ve seçtiğin takviye saatlerinde hatırlatılır. Su ve günlük notlar sessiz saatlerde gelmez.' : notify === 'denied' ? 'Kapalı. Telefon ayarından açabilirsin.' : notify === 'unsupported' ? 'Kurulu Floria uygulamasında sorulur. Tarayıcıda gelmez.' : 'Henüz sorulmadı.'}
+              {translateDisplay(notify === 'granted' ? 'İzin açık. Su molaları, günlük tatlı notlar ve seçtiğin takviye saatlerinde hatırlatılır. Su ve günlük notlar sessiz saatlerde gelmez.' : notify === 'denied' ? 'Kapalı. Telefon ayarından açabilirsin.' : notify === 'unsupported' ? 'Kurulu Floria uygulamasında sorulur. Tarayıcıda gelmez.' : 'Henüz sorulmadı.')}
             </p>
           </div>
-          {reminderError && <p role="alert" className="text-xs text-rose-800">Hatırlatıcı kurulamadı. Tekrar dene.</p>}
-          {notify !== 'unsupported' && (
+          {translateDisplay(reminderError && <p role="alert" className="text-xs text-rose-800">{translateDisplay("Hatırlatıcı kurulamadı. Tekrar dene.")}</p>)}
+          {translateDisplay(notify !== 'unsupported' && (
             <button
               type="button"
               onClick={() => {
@@ -495,16 +487,16 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
               }}
               className="shrink-0 px-3 py-1.5 rounded-full bg-[#1f1a1c] text-white text-xs font-bold cursor-pointer"
             >
-              {notify === 'granted' ? 'Hatırlatıcıları kur' : 'İzin ver'}
+              {translateDisplay(notify === 'granted' ? 'Hatırlatıcıları kur' : 'İzin ver')}
             </button>
-          )}
+          ))}
         </div>
       </div>
 
       <details className="rounded-2xl border border-pink-100 bg-white p-4 text-sm">
-        <summary className="cursor-pointer font-semibold">Gizlilik ve cihazdaki veriler</summary>
-        <p className="mt-2">Döngü, belirti, profil ve takviye kayıtların bu cihazda saklanır. Profil ayarlarından uygulama kayıtlarını silebilirsin.</p>
-        <p className="mt-2">İndirdiğin raporlar ayrı dosyalardır. Bu dosyaları cihazının dosya yöneticisinden silebilirsin.</p>
+        <summary className="cursor-pointer font-semibold">{translateDisplay("Gizlilik ve cihazdaki veriler")}</summary>
+        <p className="mt-2">{translateDisplay("Döngü, belirti, profil ve takviye kayıtların bu cihazda saklanır. Profil ayarlarından uygulama kayıtlarını silebilirsin.")}</p>
+        <p className="mt-2">{translateDisplay("İndirdiğin raporlar ayrı dosyalardır. Bu dosyaları cihazının dosya yöneticisinden silebilirsin.")}</p>
       </details>
 
       {/* FOOTER ACTIONS */}
@@ -518,7 +510,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
         >
           <div className="flex items-center gap-2 text-[#805062]">
             <HelpCircle className="w-4 h-4 text-[#d81b60]" />
-            <span>Yardım</span>
+            <span>{translateDisplay("Yardım")}</span>
           </div>
           <ChevronRight className="w-4 h-4 text-[#805062]" />
         </button>
@@ -531,24 +523,20 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
           className="w-full py-3 text-center text-xs font-bold text-[#b0004a] flex items-center justify-center gap-1.5 cursor-pointer hover:underline"
         >
           <RefreshCw className="w-3.5 h-3.5" />
-          <span>Verileri Sıfırla</span>
+          <span>{translateDisplay("Verileri Sıfırla")}</span>
         </button>
 
-        <p className="text-[10px] text-center text-[#805062]/80 pt-1">
-          Kayıtlar bu cihazda kalır. Tıbbi teşhis değildir.
-        </p>
+        <p className="text-[10px] text-center text-[#805062]/80 pt-1">{translateDisplay("Kayıtlar bu cihazda kalır. Tıbbi teşhis değildir.")}</p>
       </div>
 
       {/* MODAL: YENİ TAKVİYE EKLE */}
-      {showAddSupplementModal && (
+      {translateDisplay(showAddSupplementModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
           <div className="w-full max-w-sm bg-white rounded-3xl p-5 border border-pink-100 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-pink-50 pb-2.5">
               <div className="flex items-center gap-2">
                 <Pill className="w-5 h-5 text-[#d81b60]" />
-                <h3 className="font-extrabold text-sm text-[#1f1a1c]">
-                  Yeni Takviye Ekle
-                </h3>
+                <h3 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay("Yeni Takviye Ekle")}</h3>
               </div>
               <button
                 onClick={() => setShowAddSupplementModal(false)}
@@ -560,12 +548,10 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
 
             <form onSubmit={handleCreateSupplement} className="space-y-3.5">
               <div>
-                <label className="text-xs font-bold text-[#1f1a1c] block mb-1">
-                  Takviye Adı
-                </label>
+                <label className="text-xs font-bold text-[#1f1a1c] block mb-1">{translateDisplay("Takviye Adı")}</label>
                 <input
                   type="text"
-                  placeholder="örn: B12 Vitamini, Demir, Kolajen, İnositol"
+                  placeholder={translateDisplay("örn: B12 Vitamini, Demir, Kolajen, İnositol")}
                   value={newSuppName}
                   onChange={(e) => setNewSuppName(e.target.value)}
                   required
@@ -575,12 +561,10 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-xs font-bold text-[#1f1a1c] block mb-1">
-                    Doz / Miktar
-                  </label>
+                  <label className="text-xs font-bold text-[#1f1a1c] block mb-1">{translateDisplay("Doz / Miktar")}</label>
                   <input
                     type="text"
-                    placeholder="örn: 1 Tablet, 500 mg"
+                    placeholder={translateDisplay("örn: 1 Tablet, 500 mg")}
                     value={newSuppDose}
                     onChange={(e) => setNewSuppDose(e.target.value)}
                     className="w-full px-3.5 py-2 text-xs rounded-xl bg-pink-50/40 border border-pink-200 focus:outline-hidden focus:ring-2 focus:ring-[#d81b60]"
@@ -588,9 +572,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-[#1f1a1c] block mb-1">
-                    Saat
-                  </label>
+                  <label className="text-xs font-bold text-[#1f1a1c] block mb-1">{translateDisplay("Saat")}</label>
                   <input
                     type="time"
                     value={newSuppTime}
@@ -603,7 +585,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
               <div className="p-3 rounded-2xl bg-pink-50/50 border border-pink-100 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Bell className="w-4 h-4 text-[#d81b60]" />
-                  <span className="text-xs font-bold text-[#1f1a1c]">Günlük Hatırlatıcı Aç</span>
+                  <span className="text-xs font-bold text-[#1f1a1c]">{translateDisplay("Günlük Hatırlatıcı Aç")}</span>
                 </div>
                 <input
                   type="checkbox"
@@ -618,31 +600,25 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                   type="button"
                   onClick={() => setShowAddSupplementModal(false)}
                   className="flex-1 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-600 cursor-pointer"
-                >
-                  Vazgeç
-                </button>
+                >{translateDisplay("Vazgeç")}</button>
                 <button
                   type="submit"
                   className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white text-xs font-bold shadow-md cursor-pointer hover:brightness-105 active:scale-98"
-                >
-                  Takviyeyi Kaydet
-                </button>
+                >{translateDisplay("Takviyeyi Kaydet")}</button>
               </div>
             </form>
           </div>
         </div>
-      )}
+      ))}
 
       {/* MODAL: AVATAR FOTOĞRAFI DEĞİŞTİR */}
-      {showAvatarModal && (
+      {translateDisplay(showAvatarModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
           <div className="w-full max-w-sm bg-white rounded-3xl p-5 border border-pink-100 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-pink-50 pb-2.5">
               <div className="flex items-center gap-2">
                 <FloraLogo size="sm" />
-                <h3 className="font-extrabold text-sm text-[#1f1a1c]">
-                  Profil Fotoğrafını Güncelle
-                </h3>
+                <h3 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay("Profil Fotoğrafını Güncelle")}</h3>
               </div>
               <button
                 onClick={() => setShowAvatarModal(false)}
@@ -656,7 +632,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
               <div className="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-amber-400 via-[#d81b60] to-rose-400 shadow-lg">
                 <img
                   src={currentAvatar}
-                  alt="Önizleme"
+                  alt={translateDisplay("Önizleme")}
                   className="w-full h-full object-cover rounded-full"
                 />
               </div>
@@ -669,31 +645,27 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
               className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 active:scale-98 transition-all cursor-pointer"
             >
               <Camera className="w-4 h-4" />
-              <span>{photoBusy ? 'Fotoğraf hazırlanıyor…' : 'Fotoğraf çek veya cihazdan seç'}</span>
+              <span>{translateDisplay(photoBusy ? 'Fotoğraf hazırlanıyor…' : 'Fotoğraf çek veya cihazdan seç')}</span>
             </button>
-            {photoError && <p role="alert" className="text-sm text-rose-800">{photoError}</p>}
+            {translateDisplay(photoError && <p role="alert" className="text-sm text-rose-800">{translateDisplay(photoError)}</p>)}
 
 
             <button
               onClick={() => setShowAvatarModal(false)}
               className="w-full py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-600 hover:bg-gray-50 cursor-pointer"
-            >
-              Kapat
-            </button>
+            >{translateDisplay("Kapat")}</button>
           </div>
         </div>
-      )}
+      ))}
 
       {/* MODAL: MELATONİN & UYKU SAATİ */}
-      {showSleepModal && (
+      {translateDisplay(showSleepModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
           <div className="w-full max-w-sm bg-white rounded-3xl p-5 border border-pink-100 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-pink-50 pb-2.5">
               <div className="flex items-center gap-2">
                 <Moon className="w-5 h-5 text-indigo-600" />
-                <h3 className="font-extrabold text-sm text-[#1f1a1c]">
-                  Sessiz Botanik Uyku Saatleri
-                </h3>
+                <h3 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay("Sessiz Botanik Uyku Saatleri")}</h3>
               </div>
               <button
                 onClick={() => setShowSleepModal(false)}
@@ -706,9 +678,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             <form onSubmit={handleSaveSleep} className="space-y-3.5">
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-3 rounded-2xl bg-pink-50/40 border border-pink-100">
-                  <label className="text-[11px] font-bold text-[#805062] block mb-1">
-                    Yatış Saati
-                  </label>
+                  <label className="text-[11px] font-bold text-[#805062] block mb-1">{translateDisplay("Yatış Saati")}</label>
                   <input
                     type="time"
                     value={bedtime}
@@ -719,9 +689,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                 </div>
 
                 <div className="p-3 rounded-2xl bg-pink-50/40 border border-pink-100">
-                  <label className="text-[11px] font-bold text-[#805062] block mb-1">
-                    Uyanış Saati
-                  </label>
+                  <label className="text-[11px] font-bold text-[#805062] block mb-1">{translateDisplay("Uyanış Saati")}</label>
                   <input
                     type="time"
                     value={waketime}
@@ -737,31 +705,25 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                   type="button"
                   onClick={() => setShowSleepModal(false)}
                   className="flex-1 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-600 cursor-pointer"
-                >
-                  İptal
-                </button>
+                >{translateDisplay("İptal")}</button>
                 <button
                   type="submit"
                   className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white text-xs font-bold shadow-md cursor-pointer hover:brightness-105 active:scale-98"
-                >
-                  Saatleri Kaydet
-                </button>
+                >{translateDisplay("Saatleri Kaydet")}</button>
               </div>
             </form>
           </div>
         </div>
-      )}
+      ))}
 
       {/* MODAL: DÖNGÜ PARAMETRELERİ */}
-      {showCycleParamModal && (
+      {translateDisplay(showCycleParamModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
           <div className="w-full max-w-sm bg-white rounded-3xl p-5 border border-pink-100 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-pink-50 pb-2.5">
               <div className="flex items-center gap-2">
                 <RefreshCw className="w-4 h-4 text-[#d81b60]" />
-                <h3 className="font-extrabold text-sm text-[#1f1a1c]">
-                  Döngü Parametreleri
-                </h3>
+                <h3 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay("Döngü Parametreleri")}</h3>
               </div>
               <button
                 onClick={() => setShowCycleParamModal(false)}
@@ -774,10 +736,9 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             <form onSubmit={handleSaveCycleParams} className="space-y-4">
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-bold text-[#1f1a1c]">
-                    Döngü Uzunluğu: <span className="text-[#b0004a]">{editCycleLen} Gün</span>
+                  <label className="text-xs font-bold text-[#1f1a1c]">{translateDisplay("Döngü Uzunluğu:")}<span className="text-[#b0004a]">{translateDisplay(editCycleLen)}{translateDisplay(" Gün")}</span>
                   </label>
-                  <span className="text-[10px] text-[#805062] font-semibold">21 - 45 Gün</span>
+                  <span className="text-[10px] text-[#805062] font-semibold">{translateDisplay("21 - 45 Gün")}</span>
                 </div>
                 <input
                   type="range"
@@ -791,10 +752,9 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-bold text-[#1f1a1c]">
-                    Kanama süresi: <span className="text-[#b0004a]">{editPeriodLen} gün</span>
+                  <label className="text-xs font-bold text-[#1f1a1c]">{translateDisplay("Kanama süresi:")}<span className="text-[#b0004a]">{translateDisplay(editPeriodLen)}{translateDisplay(" gün")}</span>
                   </label>
-                  <span className="text-[10px] text-[#805062] font-semibold">2 - 10 Gün</span>
+                  <span className="text-[10px] text-[#805062] font-semibold">{translateDisplay("2 - 10 Gün")}</span>
                 </div>
                 <input
                   type="range"
@@ -811,31 +771,25 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                   type="button"
                   onClick={() => setShowCycleParamModal(false)}
                   className="flex-1 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-600 cursor-pointer"
-                >
-                  Vazgeç
-                </button>
+                >{translateDisplay("Vazgeç")}</button>
                 <button
                   type="submit"
                   className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white text-xs font-bold shadow-md cursor-pointer hover:brightness-105 active:scale-98"
-                >
-                  Parametreleri Kaydet
-                </button>
+                >{translateDisplay("Parametreleri Kaydet")}</button>
               </div>
             </form>
           </div>
         </div>
-      )}
+      ))}
 
       {/* MODAL: YARDIM & REHBER */}
-      {showHelpModal && (
+      {translateDisplay(showHelpModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
           <div className="w-full max-w-md bg-white rounded-3xl p-5 border border-pink-100 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-pink-50 pb-2.5">
               <div className="flex items-center gap-2">
                 <FloraLogo size="sm" />
-                <h3 className="font-extrabold text-sm text-[#1f1a1c]">
-                  Yardım
-                </h3>
+                <h3 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay("Yardım")}</h3>
               </div>
               <button
                 onClick={() => setShowHelpModal(false)}
@@ -847,57 +801,45 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
 
             <div className="space-y-3 text-xs leading-relaxed text-[#5a4044]">
               <div className="p-3 rounded-2xl bg-pink-50/50 border border-pink-100">
-                <h5 className="font-bold text-[#b0004a] mb-1">🌸 Zirve Doğurganlık Nasıl Hesaplanır?</h5>
-                <p>
-                  Pencere, döngü uzunluğundan tahmin edilir. Yüzde verilmez. Test, teşhis veya gebelik güvencesi değildir.
-                </p>
+                <h5 className="font-bold text-[#b0004a] mb-1">{translateDisplay("🌸 Zirve Doğurganlık Nasıl Hesaplanır?")}</h5>
+                <p>{translateDisplay("Pencere, döngü uzunluğundan tahmin edilir. Yüzde verilmez. Test, teşhis veya gebelik güvencesi değildir.")}</p>
               </div>
 
               <div className="p-3 rounded-2xl bg-pink-50/50 border border-pink-100">
-                <h5 className="font-bold text-[#b0004a] mb-1">🕊️ Öfke ve PMS Öncesi Yatıştırma Nedir?</h5>
-                <p>
-                  Adet öncesi gerginlikte 4-7-8 nefesi bir pratiktir. Öfkeyi veya hastalığı tedavi etmez.
-                </p>
+                <h5 className="font-bold text-[#b0004a] mb-1">{translateDisplay("🕊️ Öfke ve PMS Öncesi Yatıştırma Nedir?")}</h5>
+                <p>{translateDisplay("Adet öncesi gerginlikte 4-7-8 nefesi bir pratiktir. Öfkeyi veya hastalığı tedavi etmez.")}</p>
               </div>
 
               <div className="p-3 rounded-2xl bg-pink-50/50 border border-pink-100">
-                <h5 className="font-bold text-[#b0004a] mb-1">🔒 Verilerim Nerede Saklanıyor?</h5>
-                <p>
-                  Kayıtlar yalnızca bu cihazda durur. Sunucuya gitmez. Hesap yoktur. Ayrı bir şifreli kasa yoktur.
-                </p>
+                <h5 className="font-bold text-[#b0004a] mb-1">{translateDisplay("🔒 Verilerim Nerede Saklanıyor?")}</h5>
+                <p>{translateDisplay("Kayıtlar yalnızca bu cihazda durur. Sunucuya gitmez. Hesap yoktur. Ayrı bir şifreli kasa yoktur.")}</p>
               </div>
             </div>
 
             <button
               onClick={() => setShowHelpModal(false)}
               className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white text-xs font-bold cursor-pointer"
-            >
-              Tamam
-            </button>
+            >{translateDisplay("Tamam")}</button>
           </div>
         </div>
-      )}
+      ))}
 
       {/* MODAL: ÇIKIŞ YAP */}
-      {showResetModal && (
+      {translateDisplay(showResetModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
           <div className="w-full max-w-sm bg-white rounded-3xl p-5 border border-pink-100 shadow-2xl space-y-4 text-center">
             <div className="w-12 h-12 rounded-full bg-rose-50 text-[#b0004a] flex items-center justify-center mx-auto">
               <RefreshCw className="w-6 h-6" />
             </div>
 
-            <h3 className="text-base font-black text-[#1f1a1c]">Veriler silinsin mi?</h3>
-            <p className="text-xs text-[#805062] leading-relaxed">
-              Adın, döngü tarihin, belirtilerin, su kaydın ve takviyelerin silinir. Bu işlem geri alınamaz.
-            </p>
+            <h3 className="text-base font-black text-[#1f1a1c]">{translateDisplay("Veriler silinsin mi?")}</h3>
+            <p className="text-xs text-[#805062] leading-relaxed">{translateDisplay("Adın, döngü tarihin, belirtilerin, su kaydın ve takviyelerin silinir. Bu işlem geri alınamaz.")}</p>
 
             <div className="flex gap-2 pt-2">
               <button
                 onClick={() => setShowResetModal(false)}
                 className="flex-1 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-600 hover:bg-gray-50 cursor-pointer"
-              >
-                Vazgeç
-              </button>
+              >{translateDisplay("Vazgeç")}</button>
               <button
                 onClick={() => {
                   soundEngine.playDropletSound();
@@ -905,13 +847,11 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                   onResetData();
                 }}
                 className="flex-1 py-2.5 rounded-xl bg-[#b0004a] text-white text-xs font-bold shadow-md cursor-pointer hover:bg-[#d81b60]"
-              >
-                Sıfırla
-              </button>
+              >{translateDisplay("Sıfırla")}</button>
             </div>
           </div>
         </div>
-      )}
+      ))}
     </div>
   );
 };

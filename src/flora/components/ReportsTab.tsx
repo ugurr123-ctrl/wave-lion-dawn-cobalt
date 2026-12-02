@@ -1,3 +1,5 @@
+import { getLocale } from '../i18n';
+import { translateDisplay } from '../i18n';
 import React, { useState } from 'react';
 import {
   FileText,
@@ -100,7 +102,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
       ? `${filterTitles[activeFilter]} içinde ${shown.length} döngü kaydı var. Son başlangıç ${formatTrDate(lastPeriodDate)}. Bugün ${cycleDay}. gün${goal ? ` (${goal})` : ''}.`
       : 'Rapor, döngü başlangıcını kaydettikten sonra bu döngüye göre oluşur.',
     history: shown.map((item) => ({
-      month: parseLocalISO(item.start)?.toLocaleDateString('tr-TR', { month: 'short' }) || item.start,
+      month: parseLocalISO(item.start)?.toLocaleDateString(getLocale(), { month: 'short' }) || item.start,
       days: item.cycleLength,
       active: item.start === lastPeriodDate,
     })),
@@ -126,22 +128,18 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
         <div className="flex items-center gap-3">
           <div>
             <div className="flex items-center gap-2 mb-0.5">
-              <span className="text-xs font-black uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#b0004a] to-amber-600">
-                Biyometrik Özet
-              </span>
-              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold border border-amber-200 shadow-xs flex items-center gap-0.5">
-                🌸 Canlı
-              </span>
+              <span className="text-xs font-black uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#b0004a] to-amber-600">{translateDisplay("Biyometrik Özet")}</span>
+              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold border border-amber-200 shadow-xs flex items-center gap-0.5">{translateDisplay("🌸 Canlı")}</span>
             </div>
             <h2 className="text-xl font-black text-[#1f1a1c]">
-              {current.title}
+              {translateDisplay(current.title)}
             </h2>
           </div>
         </div>
 
         <button
           onClick={handlePdfClick}
-          aria-label="PDF Paylaş veya İndir"
+          aria-label={translateDisplay("PDF Paylaş veya İndir")}
           className="w-12 h-12 rounded-full bg-gradient-to-tr from-white to-pink-50 text-[#b0004a] shadow-[0_10px_24px_-4px_rgba(216,27,96,0.22)] hover:shadow-lg active:scale-90 transition-all flex items-center justify-center relative border border-pink-100 cursor-pointer"
         >
           <FileText className="w-5 h-5 text-[#d81b60]" />
@@ -160,9 +158,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
               ? 'bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white shadow-md'
               : 'text-[#805062] hover:text-[#b0004a]'
           }`}
-        >
-          Son 3 Döngü
-        </button>
+        >{translateDisplay("Son 3 Döngü")}</button>
 
         <button
           onClick={(e) => handleFilterClick('6months', e)}
@@ -172,7 +168,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
               : 'text-[#805062] hover:text-[#b0004a]'
           }`}
         >
-          <span>Son 6 Ay</span>
+          <span>{translateDisplay("Son 6 Ay")}</span>
           <span className="text-[12px] animate-pulse">🌿</span>
         </button>
 
@@ -183,9 +179,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
               ? 'bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white shadow-md'
               : 'text-[#805062] hover:text-[#b0004a]'
           }`}
-        >
-          Tüm Yıl
-        </button>
+        >{translateDisplay("Tüm Yıl")}</button>
       </div>
 
       {/* HERO CARD: CYCLE HEALTH SCORE */}
@@ -197,14 +191,12 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
         <div className="flex items-center justify-between mb-4 relative z-10">
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-gradient-to-r from-[#b0004a] to-amber-400 animate-pulse shadow-[0_0_10px_#d81b60]" />
-            <span className="text-xs font-black uppercase tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-[#805062] to-[#b0004a] flex items-center gap-1.5">
-              Döngü günü
-              <span className="text-amber-500 animate-spin-slow text-sm">🌿</span>
+            <span className="text-xs font-black uppercase tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-[#805062] to-[#b0004a] flex items-center gap-1.5">{translateDisplay("Döngü günü")}<span className="text-amber-500 animate-spin-slow text-sm">🌿</span>
             </span>
           </div>
 
           <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-extrabold flex items-center gap-1 border border-emerald-200/70 shadow-xs">
-            <span className="text-emerald-600 font-bold">✔</span> {current.regularity} 🌸
+            <span className="text-emerald-600 font-bold">✔</span> {translateDisplay(current.regularity)} 🌸
           </span>
         </div>
 
@@ -235,11 +227,10 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-b from-[#b0004a] via-[#d81b60] to-amber-600 tracking-tight">
-                {current.score}
+                {translateDisplay(current.score)}
               </span>
               <span className="text-[10px] font-bold text-[#805062] flex items-center">
-                / {hasCycle ? cycleLength : '—'} gün
-              </span>
+                / {translateDisplay(hasCycle ? cycleLength : '—')}{translateDisplay("gün")}</span>
             </div>
           </div>
 
@@ -247,23 +238,23 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
           <div className="flex-1 space-y-2">
             <div className="p-2.5 rounded-2xl bg-pink-50/40 border border-pink-100/60">
               <div className="flex items-center justify-between">
-                <p className="text-[11px] font-medium text-[#805062]">Döngü uzunluğu</p>
+                <p className="text-[11px] font-medium text-[#805062]">{translateDisplay("Döngü uzunluğu")}</p>
                 <span className="text-xs">🌿</span>
               </div>
               <div className="flex items-baseline gap-1 mt-0.5">
                 <span className="text-base font-black text-transparent bg-clip-text bg-gradient-to-r from-[#b0004a] to-fuchsia-600">
-                  {current.avgLength}
+                  {translateDisplay(current.avgLength)}
                 </span>
                 <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.2 rounded">
-                  ({current.deviation})
+                  ({translateDisplay(current.deviation)})
                 </span>
               </div>
             </div>
 
             <div className="p-2.5 rounded-2xl bg-pink-50/40 border border-pink-100/60 flex items-center justify-between">
               <div>
-                <p className="text-[11px] font-medium text-[#805062]">Kanama Süresi</p>
-                <span className="text-base font-black text-[#1f1a1c]">{current.periodDays}</span>
+                <p className="text-[11px] font-medium text-[#805062]">{translateDisplay("Kanama Süresi")}</p>
+                <span className="text-base font-black text-[#1f1a1c]">{translateDisplay(current.periodDays)}</span>
               </div>
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-500 to-pink-400 flex items-center justify-center text-white shadow-md">
                 <span className="text-xs">💧</span>
@@ -274,10 +265,8 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
 
         {/* AI Insight Pill */}
         <div className="mt-4 p-3 rounded-2xl bg-gradient-to-r from-pink-50/80 to-amber-50/60 border border-pink-100 text-xs text-[#5a4044] leading-relaxed relative z-10">
-          <span className="font-extrabold text-[#b0004a] block mb-0.5">
-            Bu döngü
-          </span>
-          {current.diagnostic}
+          <span className="font-extrabold text-[#b0004a] block mb-0.5">{translateDisplay("Bu döngü")}</span>
+          {translateDisplay(current.diagnostic)}
         </div>
       </div>
 
@@ -285,15 +274,13 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
       <div className="bg-white rounded-3xl p-5 shadow-sm border border-pink-100 space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h4 className="font-extrabold text-sm text-[#1f1a1c]">
-              Döngü Uzunluğu Geçmişi ({current.history.length} Dönem)
-            </h4>
+            <h4 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay("Döngü Uzunluğu Geçmişi (")}{translateDisplay(current.history.length)}{translateDisplay("Dönem)")}</h4>
             <p className="text-[11px] text-[#805062]">
-              {hasCycle ? `Başlangıç: ${formatTrDate(lastPeriodDate)}` : 'Tarih yok'}
+              {translateDisplay(hasCycle ? `Başlangıç: ${formatTrDate(lastPeriodDate)}` : 'Tarih yok')}
             </p>
           </div>
           <span className="px-2.5 py-1 rounded-full bg-pink-50 text-[#b0004a] text-xs font-black border border-pink-200">
-            {current.regularity}
+            {translateDisplay(current.regularity)}
           </span>
         </div>
 
@@ -302,40 +289,36 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
           {/* 28-Day Dashed Guideline */}
           <div className="absolute top-11 left-0 right-0 border-b border-dashed border-amber-400 flex justify-end">
             <span className="text-[9px] font-extrabold text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200 shadow-xs -mt-2">
-              {cycleLength}G
-            </span>
+              {translateDisplay(cycleLength)}{translateDisplay("G")}</span>
           </div>
 
-          {current.history.length === 0 ? (
-            <p className="text-xs text-[#805062] py-6 text-center">Henüz döngü kaydı yok.</p>
+          {translateDisplay(current.history.length === 0 ? (
+            <p className="text-xs text-[#805062] py-6 text-center">{translateDisplay("Henüz döngü kaydı yok.")}</p>
           ) : (
           <div className="flex items-end justify-between gap-1.5 sm:gap-2.5 h-28 pt-4 overflow-x-auto no-scrollbar">
-            {current.history.map((item, idx) => (
+            {translateDisplay(current.history.map((item, idx) => (
               <div key={`${item.month}-${idx}`} className="flex-1 min-w-[28px] max-w-[72px] flex flex-col items-center gap-1.5 h-full justify-end">
                 <span className="text-[10px] font-black text-[#1f1a1c]">
-                  {item.days}g
-                </span>
+                  {translateDisplay(item.days)}{translateDisplay("g")}</span>
                 <div
                   className="w-full rounded-2xl transition-all duration-500 bg-gradient-to-t from-[#b0004a] to-[#d81b60] shadow-md ring-2 ring-pink-300"
                   style={{ height: `${(item.days / 40) * 100}%` }}
                 />
                 <span className="text-[10px] font-bold text-[#b0004a]">
-                  {item.month}
+                  {translateDisplay(item.month)}
                 </span>
               </div>
-            ))}
+            )))}
           </div>
-          )}
+          ))}
         </div>
       </div>
 
       {/* AVERAGE PHASE BREAKDOWN */}
       <div className="bg-white rounded-3xl p-5 shadow-sm border border-pink-100 space-y-3.5">
         <div className="flex items-center justify-between">
-          <h4 className="font-extrabold text-sm text-[#1f1a1c]">
-            Ortalama Faz Dağılımı ({cycleLength} gün)
-          </h4>
-          <span className="text-[11px] font-bold text-[#805062]">{hasCycle ? 'Bu döngü' : '—'}</span>
+          <h4 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay("Ortalama Faz Dağılımı (")}{translateDisplay(cycleLength)}{translateDisplay("gün)")}</h4>
+          <span className="text-[11px] font-bold text-[#805062]">{translateDisplay(hasCycle ? 'Bu döngü' : '—')}</span>
         </div>
 
         {/* Segmented Bar */}
@@ -349,45 +332,41 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
         {/* 4 Phase Cards */}
         <div className="grid grid-cols-2 gap-2 text-xs">
           <div className="p-3 rounded-2xl bg-pink-50/40 border border-pink-100">
-            <span className="text-[10.5px] font-extrabold text-[#d81b60] block">Kanama</span>
-            <p className="font-black text-[#1f1a1c] mt-0.5 text-sm">{reglDays} gün (%{pct(reglDays)})</p>
-            <p className="text-[10px] text-[#805062]">Kaydettiğin kanama süresi</p>
+            <span className="text-[10.5px] font-extrabold text-[#d81b60] block">{translateDisplay("Kanama")}</span>
+            <p className="font-black text-[#1f1a1c] mt-0.5 text-sm">{translateDisplay(reglDays)}{translateDisplay(" gün (%")}{translateDisplay(pct(reglDays))})</p>
+            <p className="text-[10px] text-[#805062]">{translateDisplay("Kaydettiğin kanama süresi")}</p>
           </div>
           <div className="p-3 rounded-2xl bg-pink-50/40 border border-pink-100">
-            <span className="text-[10.5px] font-extrabold text-[#805062] block">Foliküler Evre</span>
-            <p className="font-black text-[#1f1a1c] mt-0.5 text-sm">{follicularDays} gün (%{pct(follicularDays)})</p>
-            <p className="text-[10px] text-[#805062]">Kanama sonrası, doğurgan pencereden önce</p>
+            <span className="text-[10.5px] font-extrabold text-[#805062] block">{translateDisplay("Foliküler Evre")}</span>
+            <p className="font-black text-[#1f1a1c] mt-0.5 text-sm">{translateDisplay(follicularDays)}{translateDisplay(" gün (%")}{translateDisplay(pct(follicularDays))})</p>
+            <p className="text-[10px] text-[#805062]">{translateDisplay("Kanama sonrası, doğurgan pencereden önce")}</p>
           </div>
           <div className="p-3 rounded-2xl bg-emerald-50/50 border border-emerald-100">
-            <span className="text-[10.5px] font-extrabold text-emerald-700 block">Doğurgan Pencere</span>
-            <p className="font-black text-emerald-950 mt-0.5 text-sm">{fertileDays} gün (%{pct(fertileDays)})</p>
-            <p className="text-[10px] text-emerald-700">Yaklaşık {ovulationDay}. gün</p>
+            <span className="text-[10.5px] font-extrabold text-emerald-700 block">{translateDisplay("Doğurgan Pencere")}</span>
+            <p className="font-black text-emerald-950 mt-0.5 text-sm">{translateDisplay(fertileDays)}{translateDisplay(" gün (%")}{translateDisplay(pct(fertileDays))})</p>
+            <p className="text-[10px] text-emerald-700">{translateDisplay("Yaklaşık ")}{translateDisplay(ovulationDay)}{translateDisplay(". gün")}</p>
           </div>
           <div className="p-3 rounded-2xl bg-pink-50/40 border border-pink-100">
-            <span className="text-[10.5px] font-extrabold text-[#a35879] block">Luteal Evre</span>
-            <p className="font-black text-[#1f1a1c] mt-0.5 text-sm">{lutealDays} gün (%{pct(lutealDays)})</p>
-            <p className="text-[10px] text-[#805062]">Sonraki adete kadar</p>
+            <span className="text-[10.5px] font-extrabold text-[#a35879] block">{translateDisplay("Luteal Evre")}</span>
+            <p className="font-black text-[#1f1a1c] mt-0.5 text-sm">{translateDisplay(lutealDays)}{translateDisplay(" gün (%")}{translateDisplay(pct(lutealDays))})</p>
+            <p className="text-[10px] text-[#805062]">{translateDisplay("Sonraki adete kadar")}</p>
           </div>
         </div>
       </div>
 
       {/* SIK GÖRÜLEN BELİRTİLER & HORMON KORELASYONLARI */}
       <div className="bg-white rounded-3xl p-5 shadow-sm border border-pink-100 space-y-3.5">
-        <h4 className="font-extrabold text-sm text-[#1f1a1c]">
-          Sık Görülen Belirtiler & Biyo-Korelasyon
-        </h4>
+        <h4 className="font-extrabold text-sm text-[#1f1a1c]">{translateDisplay("Sık Görülen Belirtiler & Biyo-Korelasyon")}</h4>
 
-        {symptomRows.length === 0 ? (
-          <p className="text-xs text-[#805062] leading-relaxed">
-            Henüz belirti kaydı yok. Bugün ekranından eklediğin belirtiler burada görünür.
-          </p>
+        {translateDisplay(symptomRows.length === 0 ? (
+          <p className="text-xs text-[#805062] leading-relaxed">{translateDisplay("Henüz belirti kaydı yok. Bugün ekranından eklediğin belirtiler burada görünür.")}</p>
         ) : (
         <div className="space-y-3">
-          {symptomRows.map((item) => (
+          {translateDisplay(symptomRows.map((item) => (
             <div key={item.label} className="space-y-1">
               <div className="flex justify-between text-xs font-bold text-[#1f1a1c]">
-                <span>{item.label}</span>
-                <span className="text-[#b0004a] font-extrabold">{item.count} kayıt</span>
+                <span>{translateDisplay(item.label)}</span>
+                <span className="text-[#b0004a] font-extrabold">{translateDisplay(item.count)}{translateDisplay(" kayıt")}</span>
               </div>
               <div className="w-full h-2.5 bg-pink-50 rounded-full overflow-hidden p-0.5 border border-pink-100">
                 <div
@@ -396,29 +375,25 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
                 />
               </div>
             </div>
-          ))}
+          )))}
         </div>
-        )}
+        ))}
       </div>
 
       {/* JİNEKOLOG ZİYARET ÖZETİ CTA */}
       <div className="bg-gradient-to-r from-[#b0004a] to-[#d81b60] rounded-3xl p-5 text-white shadow-xl space-y-3">
         <div className="flex items-center gap-2">
           <FileText className="w-5 h-5 text-amber-300" />
-          <h4 className="font-extrabold text-sm">
-            Döngü özeti
-          </h4>
+          <h4 className="font-extrabold text-sm">{translateDisplay("Döngü özeti")}</h4>
         </div>
-        <p className="text-xs text-pink-100 leading-relaxed">
-          Kaydettiğin döngü ve belirtilerden oluşan özeti görüntüle. Eski döngü uydurulmaz.
-        </p>
+        <p className="text-xs text-pink-100 leading-relaxed">{translateDisplay("Kaydettiğin döngü ve belirtilerden oluşan özeti görüntüle. Eski döngü uydurulmaz.")}</p>
 
         <button
           onClick={handlePdfClick}
           className="w-full py-3.5 rounded-2xl bg-white text-[#b0004a] text-xs font-black shadow-lg hover:bg-pink-50 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <Download className="w-4 h-4 text-[#d81b60]" />
-          <span>Özeti görüntüle ve PDF indir</span>
+          <span>{translateDisplay("Özeti görüntüle ve PDF indir")}</span>
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>

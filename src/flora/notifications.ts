@@ -1,3 +1,4 @@
+import { translateDisplay } from './i18n';
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import type { SupplementItem } from './types';
@@ -23,7 +24,7 @@ async function ensureChannel() {
   await LocalNotifications.createChannel({
     id: CHANNEL,
     name: 'Floria',
-    description: 'Kapalıyken de gelen hatırlatma',
+    description: translateDisplay('Kapalıyken de gelen hatırlatma'),
     importance: 4,
     visibility: 1,
   });
@@ -46,7 +47,7 @@ async function scheduleReminders(supplements: SupplementItem[], preferences: Rem
   const ours = pending.notifications
     .filter((item) => (item.id >= 901 && item.id <= 920) || (item.id >= 1200 && item.id < 1800) || (item.id >= 2000 && item.id < 100000))
     .map((item) => ({ id: item.id }));
-  const notifications = buildReminderPlan(supplements, preferences);
+  const notifications = buildReminderPlan(supplements, preferences).map(item => ({ ...item, title: translateDisplay(item.title), body: translateDisplay(item.body) }));
   await LocalNotifications.schedule({ notifications });
   const expected = new Set(notifications.map(({ id }) => id));
   const stale = ours.filter(({ id }) => !expected.has(id) && id !== 902);

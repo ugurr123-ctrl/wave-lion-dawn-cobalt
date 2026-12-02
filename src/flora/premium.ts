@@ -1,3 +1,4 @@
+import { getLocale } from './i18n';
 import { Capacitor } from '@capacitor/core';
 import { Purchases, type CustomerInfo, type PurchasesPackage } from '@revenuecat/purchases-capacitor';
 
@@ -25,7 +26,7 @@ export function readReceipt(): PremiumReceipt | null { return isPremiumActive() 
 export function isPremiumActive(now = new Date()): boolean {
   return Boolean(receipt && new Date(receipt.until).getTime() > now.getTime());
 }
-export function formatUntil(iso: string): string { return new Date(iso).toLocaleDateString('tr-TR'); }
+export function formatUntil(iso: string): string { return new Date(iso).toLocaleDateString(getLocale()); }
 export function planName(id: PremiumPlanId): string { return { week: 'Haftalık', month: 'Aylık', year: 'Yıllık' }[id]; }
 function applyCustomer(info: CustomerInfo) {
   const active = info.entitlements.active.floria_premium;

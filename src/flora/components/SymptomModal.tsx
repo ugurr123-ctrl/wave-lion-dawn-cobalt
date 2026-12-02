@@ -1,3 +1,4 @@
+import { translateDisplay } from '../i18n';
 import React, { useState } from 'react';
 import { X, Check, Smile, Heart, Flame, Sparkles, Activity } from 'lucide-react';
 import { DayInfo } from '../types';
@@ -93,12 +94,9 @@ export const SymptomModal: React.FC<SymptomModalProps> = ({
           <div className="flex items-center gap-2.5">
             <FloraLogo size="sm" />
             <div>
-              <h3 className="font-extrabold text-base text-[#1f1a1c] flex items-center gap-1.5">
-                Günlük Belirti & Ruh Hali
-              </h3>
+              <h3 className="font-extrabold text-base text-[#1f1a1c] flex items-center gap-1.5">{translateDisplay("Günlük Belirti & Ruh Hali")}</h3>
               <p className="text-xs text-[#805062] font-medium">
-                {dayInfo.date} • Döngü {dayInfo.cycleDay}. Gün
-              </p>
+                {translateDisplay(dayInfo.date)}{translateDisplay(" • Döngü ")}{translateDisplay(dayInfo.cycleDay)}{translateDisplay(". Gün")}</p>
             </div>
           </div>
           <button
@@ -113,9 +111,9 @@ export const SymptomModal: React.FC<SymptomModalProps> = ({
         <div className="p-5 overflow-y-auto space-y-5">
           {/* Flow Level */}
           <div>
-            <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">Kanama Yoğunluğu</label>
+            <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">{translateDisplay("Kanama Yoğunluğu")}</label>
             <div className="grid grid-cols-4 gap-2">
-              {(['Yok', 'Hafif', 'Normal', 'Yoğun'] as const).map((item) => (
+              {translateDisplay((['Yok', 'Hafif', 'Normal', 'Yoğun'] as const).map((item) => (
                 <button
                   key={item}
                   onClick={() => setFlow(item)}
@@ -125,40 +123,40 @@ export const SymptomModal: React.FC<SymptomModalProps> = ({
                       : 'bg-[#fff8f8] text-[#5a4044] border-[#f0e6e8] hover:bg-[#ffd9de]/30'
                   }`}
                 >
-                  {item}
+                  {translateDisplay(item)}
                 </button>
-              ))}
+              )))}
             </div>
-            {flow !== 'Yok' && (
+            {translateDisplay(flow !== 'Yok' && (
               <div className="mt-2">
-                <label className="text-[11px] font-bold text-[#805062] mb-1.5 block">Pıhtı</label>
+                <label className="text-[11px] font-bold text-[#805062] mb-1.5 block">{translateDisplay("Pıhtı")}</label>
                 <div className="grid grid-cols-3 gap-2">
-                  {(['Yok', 'Az', 'Belirgin'] as const).map((item) => (
+                  {translateDisplay((['Yok', 'Az', 'Belirgin'] as const).map((item) => (
                     <button
                       key={item}
                       type="button"
                       onClick={() => setClots(item)}
                       className={`py-2 text-xs font-bold rounded-xl border cursor-pointer ${clots === item ? 'bg-[#d81b60] text-white border-[#d81b60]' : 'bg-white text-[#5a4044] border-pink-100'}`}
                     >
-                      {item}
+                      {translateDisplay(item)}
                     </button>
-                  ))}
+                  )))}
                 </div>
               </div>
-            )}
+            ))}
             <div className="mt-2">
-              <label className="text-[11px] font-bold text-[#805062] mb-1.5 block">Kramp yeri</label>
+              <label className="text-[11px] font-bold text-[#805062] mb-1.5 block">{translateDisplay("Kramp yeri")}</label>
               <div className="grid grid-cols-5 gap-1.5">
-                {(['Yok', 'Karın', 'Bel', 'Kasık', 'Bacak'] as const).map((item) => (
+                {translateDisplay((['Yok', 'Karın', 'Bel', 'Kasık', 'Bacak'] as const).map((item) => (
                   <button
                     key={item}
                     type="button"
                     onClick={() => setCrampWhere(item)}
                     className={`py-2 text-[11px] font-bold rounded-xl border cursor-pointer ${crampWhere === item ? 'bg-[#1f1a1c] text-white border-[#1f1a1c]' : 'bg-white text-[#5a4044] border-pink-100'}`}
                   >
-                    {item}
+                    {translateDisplay(item)}
                   </button>
-                ))}
+                )))}
               </div>
             </div>
           </div>
@@ -166,11 +164,11 @@ export const SymptomModal: React.FC<SymptomModalProps> = ({
           {/* Mood */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-bold text-[#1f1a1c]">Ruh Hali</label>
-              <span className="text-[10px] text-[#b0004a] font-bold">Öneriler buna göre ayarlanır</span>
+              <label className="text-xs font-bold text-[#1f1a1c]">{translateDisplay("Ruh Hali")}</label>
+              <span className="text-[10px] text-[#b0004a] font-bold">{translateDisplay("Öneriler buna göre ayarlanır")}</span>
             </div>
             <div className="grid grid-cols-3 gap-2">
-              {moodList.map((m) => (
+              {translateDisplay(moodList.map((m) => (
                 <button
                   key={m.label}
                   onClick={() => {
@@ -183,37 +181,33 @@ export const SymptomModal: React.FC<SymptomModalProps> = ({
                       : 'bg-white text-[#5a4044] border-gray-100 hover:bg-pink-50/40'
                   }`}
                 >
-                  <span className="text-base">{m.icon}</span>
-                  <span>{m.label}</span>
+                  <span className="text-base">{translateDisplay(m.icon)}</span>
+                  <span>{translateDisplay(m.label)}</span>
                 </button>
-              ))}
+              )))}
             </div>
 
-            {mood === 'Sinirli' && (
+            {translateDisplay(mood === 'Sinirli' && (
               <div className="mt-2.5 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 flex items-center gap-2 animate-in fade-in">
                 <span>🕊️</span>
-                <span className="text-[11px] leading-snug">
-                  Öfke ve gerginlik için 4-7-8 yatıştırıcı nefes ve melisa çayı molası ana ekrana eklendi.
-                </span>
+                <span className="text-[11px] leading-snug">{translateDisplay("Öfke ve gerginlik için 4-7-8 yatıştırıcı nefes ve melisa çayı molası ana ekrana eklendi.")}</span>
               </div>
-            )}
-            {mood === 'Hassas' && (
+            ))}
+            {translateDisplay(mood === 'Hassas' && (
               <div className="mt-2.5 p-2.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-900 flex items-center gap-2 animate-in fade-in">
                 <span>🌸</span>
-                <span className="text-[11px] leading-snug">
-                  Duygusal esenlik ve şefkatli öz-bakım alanı hazırlandı.
-                </span>
+                <span className="text-[11px] leading-snug">{translateDisplay("Duygusal esenlik ve şefkatli öz-bakım alanı hazırlandı.")}</span>
               </div>
-            )}
+            ))}
           </div>
 
           <div className="space-y-3">
-            <label className="text-xs font-bold text-[#1f1a1c] block">Belirtiler · {selectedSymptoms.length} seçili</label>
-            {symptomGroups.map((group) => (
+            <label className="text-xs font-bold text-[#1f1a1c] block">{translateDisplay("Belirtiler · ")}{translateDisplay(selectedSymptoms.length)}{translateDisplay(" seçili")}</label>
+            {translateDisplay(symptomGroups.map((group) => (
               <div key={group.title}>
-                <p className="text-[10px] font-bold uppercase tracking-wide text-[#b0004a] mb-1.5">{group.title}</p>
+                <p className="text-[10px] font-bold uppercase tracking-wide text-[#b0004a] mb-1.5">{translateDisplay(group.title)}</p>
                 <div className="flex flex-wrap gap-1.5">
-                  {group.items.map((sym) => {
+                  {translateDisplay(group.items.map((sym) => {
                     const isSelected = selectedSymptoms.includes(sym);
                     return (
                       <button
@@ -225,24 +219,24 @@ export const SymptomModal: React.FC<SymptomModalProps> = ({
                             : 'bg-[#f6ebed] text-[#805062] hover:bg-[#ffd9de]/60'
                         }`}
                       >
-                        {isSelected && <Check className="w-3 h-3" />}
-                        {sym}
+                        {translateDisplay(isSelected && <Check className="w-3 h-3" />)}
+                        {translateDisplay(sym)}
                       </button>
                     );
-                  })}
+                  }))}
                 </div>
               </div>
-            ))}
+            )))}
           </div>
 
           {/* Enerji & Vitalite Seviyesi (replaces cervical mucus) */}
           <div>
             <label className="text-xs font-bold text-[#1f1a1c] mb-2 flex items-center justify-between">
-              <span>Enerji & Biyo-Vitalite Seviyesi</span>
-              <span className="text-[#b0004a] font-black">{energyLevel}</span>
+              <span>{translateDisplay("Enerji & Biyo-Vitalite Seviyesi")}</span>
+              <span className="text-[#b0004a] font-black">{translateDisplay(energyLevel)}</span>
             </label>
             <div className="grid grid-cols-3 gap-2">
-              {(['Düşük', 'Dengeli', 'Zirve'] as const).map((lvl) => (
+              {translateDisplay((['Düşük', 'Dengeli', 'Zirve'] as const).map((lvl) => (
                 <button
                   key={lvl}
                   onClick={() => setEnergyLevel(lvl)}
@@ -252,17 +246,17 @@ export const SymptomModal: React.FC<SymptomModalProps> = ({
                       : 'bg-white text-gray-700 border-gray-100 hover:bg-amber-50/30'
                   }`}
                 >
-                  {lvl === 'Düşük' ? '🌙 Dinlenme' : lvl === 'Dengeli' ? '🌱 Dengeli' : '⚡ %85 Zirve'}
+                  {translateDisplay(lvl === 'Düşük' ? '🌙 Dinlenme' : lvl === 'Dengeli' ? '🌱 Dengeli' : '⚡ %85 Zirve')}
                 </button>
-              ))}
+              )))}
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">Cinsel ilişki</label>
-            <p className="text-[11px] text-[#805062] mb-2">İstersen boş bırak. Bu kayıt yalnızca bu cihazda durur.</p>
+            <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">{translateDisplay("Cinsel ilişki")}</label>
+            <p className="text-[11px] text-[#805062] mb-2">{translateDisplay("İstersen boş bırak. Bu kayıt yalnızca bu cihazda durur.")}</p>
             <div className="grid grid-cols-3 gap-2">
-              {(['Yok', 'Korunarak', 'Korunmasız'] as const).map((item) => (
+              {translateDisplay((['Yok', 'Korunarak', 'Korunmasız'] as const).map((item) => (
                 <button
                   key={item}
                   type="button"
@@ -271,16 +265,16 @@ export const SymptomModal: React.FC<SymptomModalProps> = ({
                     intimacy === item ? 'bg-[#1f1a1c] text-white border-[#1f1a1c]' : 'bg-white text-[#5a4044] border-pink-100'
                   }`}
                 >
-                  {item}
+                  {translateDisplay(item)}
                 </button>
-              ))}
+              )))}
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">Akıntı</label>
+            <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">{translateDisplay("Akıntı")}</label>
             <div className="grid grid-cols-4 gap-2">
-              {(['Yok', 'Az', 'Krem', 'Yumurta akı'] as const).map((item) => (
+              {translateDisplay((['Yok', 'Az', 'Krem', 'Yumurta akı'] as const).map((item) => (
                 <button
                   key={item}
                   type="button"
@@ -289,63 +283,63 @@ export const SymptomModal: React.FC<SymptomModalProps> = ({
                     discharge === item ? 'bg-[#d81b60] text-white border-[#d81b60]' : 'bg-white text-[#5a4044] border-pink-100'
                   }`}
                 >
-                  {item}
+                  {translateDisplay(item)}
                 </button>
-              ))}
+              )))}
             </div>
             <div className="mt-2">
-              <label className="text-[11px] font-bold text-[#805062] mb-1.5 block">Akıntı rengi</label>
+              <label className="text-[11px] font-bold text-[#805062] mb-1.5 block">{translateDisplay("Akıntı rengi")}</label>
               <div className="grid grid-cols-3 gap-2">
-                {(['Yok', 'Şeffaf', 'Beyaz', 'Sarı', 'Kahverengi', 'Pembe'] as const).map((item) => (
+                {translateDisplay((['Yok', 'Şeffaf', 'Beyaz', 'Sarı', 'Kahverengi', 'Pembe'] as const).map((item) => (
                   <button
                     key={item}
                     type="button"
                     onClick={() => setDischargeColor(item)}
                     className={`py-2 text-[11px] font-bold rounded-xl border cursor-pointer ${dischargeColor === item ? 'bg-[#d81b60] text-white border-[#d81b60]' : 'bg-white text-[#5a4044] border-pink-100'}`}
                   >
-                    {item}
+                    {translateDisplay(item)}
                   </button>
-                ))}
+                )))}
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">Uyku</label>
+              <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">{translateDisplay("Uyku")}</label>
               <div className="grid grid-cols-1 gap-1.5">
-                {(['İyi', 'Bölündü', 'Az'] as const).map((item) => (
-                  <button key={item} type="button" onClick={() => setSleep(item)} className={`py-2 text-xs font-bold rounded-xl border cursor-pointer ${sleep === item ? 'bg-[#1f1a1c] text-white' : 'bg-white border-pink-100'}`}>{item}</button>
-                ))}
+                {translateDisplay((['İyi', 'Bölündü', 'Az'] as const).map((item) => (
+                  <button key={item} type="button" onClick={() => setSleep(item)} className={`py-2 text-xs font-bold rounded-xl border cursor-pointer ${sleep === item ? 'bg-[#1f1a1c] text-white' : 'bg-white border-pink-100'}`}>{translateDisplay(item)}</button>
+                )))}
               </div>
             </div>
             <div>
-              <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">Ağrı</label>
+              <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">{translateDisplay("Ağrı")}</label>
               <div className="grid grid-cols-2 gap-1.5">
-                {(['Yok', 'Hafif', 'Orta', 'Şiddetli'] as const).map((item) => (
-                  <button key={item} type="button" onClick={() => setPain(item)} className={`py-2 text-xs font-bold rounded-xl border cursor-pointer ${pain === item ? 'bg-[#1f1a1c] text-white' : 'bg-white border-pink-100'}`}>{item}</button>
-                ))}
+                {translateDisplay((['Yok', 'Hafif', 'Orta', 'Şiddetli'] as const).map((item) => (
+                  <button key={item} type="button" onClick={() => setPain(item)} className={`py-2 text-xs font-bold rounded-xl border cursor-pointer ${pain === item ? 'bg-[#1f1a1c] text-white' : 'bg-white border-pink-100'}`}>{translateDisplay(item)}</button>
+                )))}
               </div>
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">Gün notu</label>
+            <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">{translateDisplay("Gün notu")}</label>
             <textarea
               value={note}
               onChange={(event) => setNote(event.target.value)}
               maxLength={280}
               rows={3}
-              placeholder="Bugün ne oldu, ne iyi geldi..."
+              placeholder={translateDisplay("Bugün ne oldu, ne iyi geldi...")}
               className="w-full rounded-2xl border border-pink-100 px-3 py-2 text-sm outline-none"
             />
           </div>
 
           {/* Libido */}
           <div>
-            <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">Cinsel İstek (Libido)</label>
+            <label className="text-xs font-bold text-[#1f1a1c] mb-2 block">{translateDisplay("Cinsel İstek (Libido)")}</label>
             <div className="grid grid-cols-3 gap-2">
-              {(['Düşük', 'Normal', 'Yüksek'] as const).map((l) => (
+              {translateDisplay((['Düşük', 'Normal', 'Yüksek'] as const).map((l) => (
                 <button
                   key={l}
                   onClick={() => setLibido(l)}
@@ -355,9 +349,9 @@ export const SymptomModal: React.FC<SymptomModalProps> = ({
                       : 'bg-white text-gray-700 border-gray-100 hover:bg-rose-50/30'
                   }`}
                 >
-                  {l}
+                  {translateDisplay(l)}
                 </button>
-              ))}
+              )))}
             </div>
           </div>
         </div>
@@ -367,15 +361,11 @@ export const SymptomModal: React.FC<SymptomModalProps> = ({
           <button
             onClick={onClose}
             className="flex-1 py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-600 hover:bg-gray-100 cursor-pointer"
-          >
-            İptal
-          </button>
+          >{translateDisplay("İptal")}</button>
           <button
             onClick={handleSave}
             className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#b0004a] to-[#d81b60] text-white text-xs font-bold shadow-md hover:brightness-105 active:scale-98 transition-all cursor-pointer"
-          >
-            Kaydet
-          </button>
+          >{translateDisplay("Kaydet")}</button>
         </div>
       </div>
     </div>

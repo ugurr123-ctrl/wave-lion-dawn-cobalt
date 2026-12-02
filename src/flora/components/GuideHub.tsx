@@ -1,3 +1,4 @@
+import { translateDisplay } from '../i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, Info } from 'lucide-react';
 import { CyclePhase } from '../types';
@@ -341,13 +342,13 @@ export function RehberTab({
   }, [guideId, onTitle]);
   return (
     <div className="pt-2">
-      {guideId === null && (
+      {translateDisplay(guideId === null && (
         <div className="mb-3 px-1">
-          <h2 className="text-[28px] font-semibold tracking-tight">Rehber</h2>
-          <p className="text-[12px] text-[#9a8088] mb-3">Bugünün fazına göre.</p>
+          <h2 className="text-[28px] font-semibold tracking-tight">{translateDisplay("Rehber")}</h2>
+          <p className="text-[12px] text-[#9a8088] mb-3">{translateDisplay("Bugünün fazına göre.")}</p>
           <RehberAlerts phase={phase} />
         </div>
-      )}
+      ))}
       <GuideHub
         phase={phase}
         cycleDay={cycleDay}
@@ -404,24 +405,22 @@ export function GuideHub({ phase, cycleDay, cycleLength, periodLength, lastPerio
         className="relative w-full overflow-hidden text-left rounded-[32px] bg-[#161314] text-white p-6 cursor-pointer"
       >
         <span className="absolute -right-8 -top-10 h-36 w-36 rounded-full bg-[#b0004a]/40 blur-2xl" />
-        <p className="relative text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-200">{focus.kicker}</p>
-        <p className="relative text-[28px] font-semibold tracking-tight mt-2 leading-none">{focus.title}</p>
-        <p className="relative text-sm text-white/70 mt-3 leading-relaxed max-w-[28ch]">{focus.body}</p>
-        <span className="relative inline-flex mt-5 items-center gap-2 text-[12px] font-semibold text-white">
-          Aç
-          <span className="h-px w-8 bg-white/40" />
+        <p className="relative text-[11px] font-semibold uppercase tracking-[0.22em] text-rose-200">{translateDisplay(focus.kicker)}</p>
+        <p className="relative text-[28px] font-semibold tracking-tight mt-2 leading-none">{translateDisplay(focus.title)}</p>
+        <p className="relative text-sm text-white/70 mt-3 leading-relaxed max-w-[28ch]">{translateDisplay(focus.body)}</p>
+        <span className="relative inline-flex mt-5 items-center gap-2 text-[12px] font-semibold text-white">{translateDisplay("Aç")}<span className="h-px w-8 bg-white/40" />
         </span>
       </button>
       <div className="rounded-[28px] bg-white border border-[#f6e4ea] px-5 py-4 shadow-[0_10px_30px_rgba(22,19,20,0.04)]">
-        <p className="text-[11px] font-bold tracking-[0.16em] text-[#e23b78]">BUGÜNÜN FISILTISI</p>
-        <p className="text-sm leading-relaxed text-[#5c4a50] mt-2">{whisper}</p>
+        <p className="text-[11px] font-bold tracking-[0.16em] text-[#e23b78]">{translateDisplay("BUGÜNÜN FISILTISI")}</p>
+        <p className="text-sm leading-relaxed text-[#5c4a50] mt-2">{translateDisplay(whisper)}</p>
       </div>
-      {SECTIONS.map((section) => (
+      {translateDisplay(SECTIONS.map((section) => (
         <div key={section.title} className="space-y-2.5">
           <div className="flex items-center justify-between px-1">
             <div>
-              <h3 className="text-[13px] font-semibold tracking-tight text-[#1f1a1c]">{section.title}</h3>
-              <span className="text-[11px] text-[#9a8088]">{section.subtitle}</span>
+              <h3 className="text-[13px] font-semibold tracking-tight text-[#1f1a1c]">{translateDisplay(section.title)}</h3>
+              <span className="text-[11px] text-[#9a8088]">{translateDisplay(section.subtitle)}</span>
             </div>
             <button
               onClick={() => {
@@ -429,14 +428,14 @@ export function GuideHub({ phase, cycleDay, cycleLength, periodLength, lastPerio
                 setInfo(section.title);
               }}
               className="w-8 h-8 rounded-full bg-white border border-[#f0e4e8] text-[#b0004a] flex items-center justify-center cursor-pointer"
-              aria-label={`${section.title} bilgisi`}
+              aria-label={translateDisplay(`${section.title} bilgisi`)}
             >
               <Info className="w-3.5 h-3.5" />
             </button>
           </div>
           <div className={`rounded-[30px] bg-gradient-to-br ${section.wash} p-2`}>
             <div className="grid grid-cols-3 gap-2">
-              {section.boxes.map((box) => (
+              {translateDisplay(section.boxes.map((box) => (
                 <button
                   key={box.id}
                   onClick={() => {
@@ -446,28 +445,28 @@ export function GuideHub({ phase, cycleDay, cycleLength, periodLength, lastPerio
                   className="text-center rounded-[26px] bg-white/90 border border-white p-3 shadow-[0_10px_24px_rgba(176,0,74,0.06)] active:scale-[0.98] cursor-pointer min-h-[132px] flex flex-col items-center justify-between"
                 >
                   <span className={`w-16 h-16 rounded-[22px] ${box.tint} flex items-center justify-center text-[32px] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]`}>
-                    {box.icon}
+                    {translateDisplay(box.icon)}
                   </span>
                   <span className="mt-2">
-                    <span className="block text-[13px] font-semibold text-[#1f1a1c] leading-tight">{box.title}</span>
-                    <span className="block text-[10px] text-[#9a8088] mt-1 leading-tight">{box.hint}</span>
+                    <span className="block text-[13px] font-semibold text-[#1f1a1c] leading-tight">{translateDisplay(box.title)}</span>
+                    <span className="block text-[10px] text-[#9a8088] mt-1 leading-tight">{translateDisplay(box.hint)}</span>
                   </span>
                 </button>
-              ))}
+              )))}
             </div>
           </div>
         </div>
-      ))}
-      {info && (
+      )))}
+      {translateDisplay(info && (
         <div className="fixed inset-0 z-50 bg-[#161314]/45 backdrop-blur-[2px] flex items-end justify-center" onClick={() => setInfo(null)}>
           <div className="max-w-md w-full mx-3 mb-24 rounded-[28px] bg-[#fffdfb] p-6 shadow-2xl" onClick={(event) => event.stopPropagation()}>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b0004a]">Rehber</p>
-            <p className="text-xl font-semibold tracking-tight mt-1">{info}</p>
-            <p className="text-sm leading-relaxed text-[#5c4a50] mt-3">{SECTION_INFO[info]}</p>
-            <button onClick={() => setInfo(null)} className="mt-5 px-4 py-2 rounded-full bg-[#161314] text-white text-xs font-semibold cursor-pointer">Kapat</button>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b0004a]">{translateDisplay("Rehber")}</p>
+            <p className="text-xl font-semibold tracking-tight mt-1">{translateDisplay(info)}</p>
+            <p className="text-sm leading-relaxed text-[#5c4a50] mt-3">{translateDisplay(SECTION_INFO[info])}</p>
+            <button onClick={() => setInfo(null)} className="mt-5 px-4 py-2 rounded-full bg-[#161314] text-white text-xs font-semibold cursor-pointer">{translateDisplay("Kapat")}</button>
           </div>
         </div>
-      )}
+      ))}
     </section>
   );
 }
@@ -501,7 +500,7 @@ function Shell({ title, phase, onBack, children }: { title: string; phase: Cycle
     <div className="space-y-3 pb-40 pt-1 text-[#1f1a1c]">
       <GuideTop chip={look.chip} onBack={onBack} />
       <GuideIntro icon={look.icon} name={look.name} sub={look.sub} description={SCREEN_DESCRIPTION[title] ?? look.sub} />
-      {children}
+      {translateDisplay(children)}
     </div>
   );
 }
@@ -516,10 +515,8 @@ function GuideTop({ chip, onBack }: { chip: string; onBack: () => void }) {
         }}
         className="flex items-center gap-1 rounded-full bg-white border border-[#f3e7eb] px-3 py-2 text-xs font-semibold cursor-pointer"
       >
-        <ChevronLeft className="w-3.5 h-3.5" />
-        Rehbere Dön
-      </button>
-      <span className="rounded-full bg-[#fde7ef] text-[#e23b78] px-3 py-2 text-xs font-bold">{chip}</span>
+        <ChevronLeft className="w-3.5 h-3.5" />{translateDisplay("Rehbere Dön")}</button>
+      <span className="rounded-full bg-[#fde7ef] text-[#e23b78] px-3 py-2 text-xs font-bold">{translateDisplay(chip)}</span>
     </div>
   );
 }
@@ -528,14 +525,14 @@ function GuideIntro({ icon, name, sub, description }: { icon: string; name: stri
   return (
     <div className="rounded-[28px] bg-white border border-[#f6e4ea] p-4 shadow-[0_10px_30px_rgba(22,19,20,0.04)]">
       <div className="flex items-start gap-3">
-        <div className="w-14 h-14 rounded-[18px] bg-[#fff4d8] flex items-center justify-center text-2xl shrink-0">{icon}</div>
+        <div className="w-14 h-14 rounded-[18px] bg-[#fff4d8] flex items-center justify-center text-2xl shrink-0">{translateDisplay(icon)}</div>
         <div className="min-w-0">
-          <p className="text-[11px] font-bold tracking-[0.14em] text-[#e23b78]">FLORIA</p>
-          <h2 className="text-[26px] font-black leading-none mt-1">{name}</h2>
-          <p className="text-sm font-bold text-[#e23b78] mt-1">{sub}</p>
+          <p className="text-[11px] font-bold tracking-[0.14em] text-[#e23b78]">{translateDisplay("FLORIA")}</p>
+          <h2 className="text-[26px] font-black leading-none mt-1">{translateDisplay(name)}</h2>
+          <p className="text-sm font-bold text-[#e23b78] mt-1">{translateDisplay(sub)}</p>
         </div>
       </div>
-      <p className="text-[14px] leading-relaxed text-[#6d5a60] mt-3">{description}</p>
+      <p className="text-[14px] leading-relaxed text-[#6d5a60] mt-3">{translateDisplay(description)}</p>
     </div>
   );
 }
@@ -543,7 +540,7 @@ function GuideIntro({ icon, name, sub, description }: { icon: string; name: stri
 function Card({ children }: { children: React.ReactNode }) {
   return (
     <div className="rounded-[28px] bg-white border border-[#f3e7eb] p-[18px] shadow-[0_10px_30px_rgba(22,19,20,0.04)] space-y-3">
-      {children}
+      {translateDisplay(children)}
     </div>
   );
 }
@@ -598,9 +595,9 @@ function Recipes({ phase, cycleDay, onBack }: { phase: CyclePhase; cycleDay: num
   const menu = menuFor(tab);
   const order: CyclePhase[] = ['regl', 'folikuler', 'ovulasyon', 'luteal', 'pms'];
   return (
-    <Shell title="Tarif ve menü" phase={phase} onBack={onBack}>
+    <Shell title={"Tarif ve menü"} phase={phase} onBack={onBack}>
       <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
-        {order.map((key) => (
+        {translateDisplay(order.map((key) => (
           <button
             key={key}
             onClick={() => setTab(key)}
@@ -608,27 +605,27 @@ function Recipes({ phase, cycleDay, onBack }: { phase: CyclePhase; cycleDay: num
               tab === key ? 'bg-[#b0004a] text-white' : 'bg-white text-[#805062] border border-pink-100'
             }`}
           >
-            {PHASE_LABEL[key]}
+            {translateDisplay(PHASE_LABEL[key])}
           </button>
-        ))}
+        )))}
       </div>
       <Card>
-        <p className="text-[11px] font-black text-[#b0004a]">Bugün · {menu.name} · döngü {cycleDay}. gün</p>
-        <p className="text-[11px] text-[#805062]">{menu.note} Yarın başka bir tabak gelir. Market aynı malzemeleri listeler.</p>
+        <p className="text-[11px] font-black text-[#b0004a]">{translateDisplay("Bugün · ")}{translateDisplay(menu.name)}{translateDisplay(" · döngü ")}{translateDisplay(cycleDay)}{translateDisplay(". gün")}</p>
+        <p className="text-[11px] text-[#805062]">{translateDisplay(menu.note)}{translateDisplay(" Yarın başka bir tabak gelir. Market aynı malzemeleri listeler.")}</p>
         {menu.meals.map((meal) => (
           <div key={meal.when} className={`py-2 border-b border-pink-50 last:border-0 ${meal.when === nowWhen ? 'bg-rose-50/80 -mx-2 px-2 rounded-2xl' : ''}`}>
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center text-lg">{meal.icon}</span>
+              <span className="w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center text-lg">{translateDisplay(meal.icon)}</span>
               <span>
-                <span className="block text-[10px] font-black uppercase tracking-wide text-[#b0004a]">{meal.when}{meal.when === nowWhen ? ' · şimdi' : ''}</span>
-                <span className="block text-xs font-black text-[#1f1a1c]">{meal.title}</span>
+                <span className="block text-[10px] font-black uppercase tracking-wide text-[#b0004a]">{translateDisplay(meal.when)}{translateDisplay(meal.when === nowWhen ? ' · şimdi' : '')}</span>
+                <span className="block text-xs font-black text-[#1f1a1c]">{translateDisplay(meal.title)}</span>
               </span>
             </div>
-            <p className="text-[11px] text-[#5a4044] leading-relaxed mt-1.5">{meal.detail}</p>
+            <p className="text-[11px] text-[#5a4044] leading-relaxed mt-1.5">{translateDisplay(meal.detail)}</p>
             <div className="flex flex-wrap gap-1 mt-1.5">
-              {meal.items.map((item) => (
-                <span key={item} className="px-2 py-0.5 rounded-full bg-amber-50 text-[10px] font-semibold text-[#805062]">{item}</span>
-              ))}
+              {translateDisplay(meal.items.map((item) => (
+                <span key={item} className="px-2 py-0.5 rounded-full bg-amber-50 text-[10px] font-semibold text-[#805062]">{translateDisplay(item)}</span>
+              )))}
             </div>
           </div>
         ))}
@@ -663,12 +660,10 @@ function Market({
     });
   };
   return (
-    <Shell title="Market listesi" phase={phase} onBack={onBack}>
+    <Shell title={"Market listesi"} phase={phase} onBack={onBack}>
       <Card>
-        <p className="text-xs font-black">{today.name}</p>
-        <p className="text-[11px] text-[#805062]">
-          Liste bugünkü menüden ve yarının fazından kurulur. {done}/{rows.length} alındı. İşaretler bu günde kalır.
-        </p>
+        <p className="text-xs font-black">{translateDisplay(today.name)}</p>
+        <p className="text-[11px] text-[#805062]">{translateDisplay("Liste bugünkü menüden ve yarının fazından kurulur.")}{translateDisplay(done)}/{translateDisplay(rows.length)}{translateDisplay("alındı. İşaretler bu günde kalır.")}</p>
         <div className="h-1.5 rounded-full bg-amber-100 overflow-hidden">
           <div className="h-full bg-emerald-500" style={{ width: `${rows.length ? (done / rows.length) * 100 : 0}%` }} />
         </div>
@@ -681,11 +676,11 @@ function Market({
             }`}
           >
             <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] ${checks[row.name] ? 'bg-emerald-500 text-white' : 'bg-white border border-pink-200'}`}>
-              {checks[row.name] ? '✓' : ''}
+              {translateDisplay(checks[row.name] ? '✓' : '')}
             </span>
             <span>
-              <span className={`block text-xs font-semibold ${checks[row.name] ? 'line-through text-[#805062]' : ''}`}>{row.name}</span>
-              <span className="block text-[10px] text-[#805062]">{row.why}</span>
+              <span className={`block text-xs font-semibold ${checks[row.name] ? 'line-through text-[#805062]' : ''}`}>{translateDisplay(row.name)}</span>
+              <span className="block text-[10px] text-[#805062]">{translateDisplay(row.why)}</span>
             </span>
           </button>
         ))}
@@ -734,58 +729,54 @@ function Balance({ phase, onBack }: { phase: CyclePhase; onBack: () => void }) {
     return { key, label: date.getDate(), row: log[key] };
   });
   return (
-    <Shell title="Denge" phase={phase} onBack={onBack}>
+    <Shell title={"Denge"} phase={phase} onBack={onBack}>
       <Card>
-        <p className="text-xs font-black">Bugünün notu</p>
-        <p className="text-xs leading-relaxed">{tip}</p>
+        <p className="text-xs font-black">{translateDisplay("Bugünün notu")}</p>
+        <p className="text-xs leading-relaxed">{translateDisplay(tip)}</p>
         <p className="text-xs leading-relaxed">
-          {seedEarly
+          {translateDisplay(seedEarly
             ? 'Tohum: 1 yemek kaşığı kabak çekirdeği + 1 yemek kaşığı keten. Sabah yoğurda.'
-            : 'Tohum: 1 yemek kaşığı susam + 1 yemek kaşığı ayçiçeği. Öğle salatasına.'}
+            : 'Tohum: 1 yemek kaşığı susam + 1 yemek kaşığı ayçiçeği. Öğle salatasına.')}
         </p>
         <button
           onClick={() => save({ seed: !current.seed })}
           className={`px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer ${current.seed ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800'}`}
         >
-          {current.seed ? 'Tohum alındı' : 'Tohumu işaretle'}
+          {translateDisplay(current.seed ? 'Tohum alındı' : 'Tohumu işaretle')}
         </button>
       </Card>
       <Card>
-        <p className="text-xs font-black">Su ve tatlı</p>
+        <p className="text-xs font-black">{translateDisplay("Su ve tatlı")}</p>
         <div className="flex items-center justify-between text-xs">
-          <span>Su bardağı · {current.water}</span>
+          <span>{translateDisplay("Su bardağı · ")}{translateDisplay(current.water)}</span>
           <button onClick={() => save({ water: Math.min(12, current.water + 1) })} className="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-bold cursor-pointer">+1</button>
         </div>
         <button
           onClick={() => save({ sweet: !current.sweet })}
           className={`px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer ${current.sweet ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800'}`}
         >
-          {current.sweet ? 'Tatlı krizi vardı' : 'Tatlı krizi yok'}
+          {translateDisplay(current.sweet ? 'Tatlı krizi vardı' : 'Tatlı krizi yok')}
         </button>
-        <p className="text-[11px] text-[#805062]">Şeker yerine protein ve lif. Ödem için tuzu kıs, akşam bacakları yukarı. Bitki kürü ilaç değildir.</p>
+        <p className="text-[11px] text-[#805062]">{translateDisplay("Şeker yerine protein ve lif. Ödem için tuzu kıs, akşam bacakları yukarı. Bitki kürü ilaç değildir.")}</p>
       </Card>
       <Card>
-        <p className="text-xs font-black">Kafein ve alkol</p>
-        <label className="flex items-center justify-between text-xs">
-          Kahve fincanı
-          <input type="number" min={0} max={8} value={current.coffee} onChange={(event) => save({ coffee: Number(event.target.value) || 0 })} className="w-16 rounded-lg border border-pink-200 px-2 py-1 text-right" />
+        <p className="text-xs font-black">{translateDisplay("Kafein ve alkol")}</p>
+        <label className="flex items-center justify-between text-xs">{translateDisplay("Kahve fincanı")}<input type="number" min={0} max={8} value={current.coffee} onChange={(event) => save({ coffee: Number(event.target.value) || 0 })} className="w-16 rounded-lg border border-pink-200 px-2 py-1 text-right" />
         </label>
-        <label className="flex items-center justify-between text-xs">
-          Alkol kadeh
-          <input type="number" min={0} max={8} value={current.alcohol} onChange={(event) => save({ alcohol: Number(event.target.value) || 0 })} className="w-16 rounded-lg border border-pink-200 px-2 py-1 text-right" />
+        <label className="flex items-center justify-between text-xs">{translateDisplay("Alkol kadeh")}<input type="number" min={0} max={8} value={current.alcohol} onChange={(event) => save({ alcohol: Number(event.target.value) || 0 })} className="w-16 rounded-lg border border-pink-200 px-2 py-1 text-right" />
         </label>
-        <p className="text-[11px] text-[#805062] leading-relaxed">{note}</p>
+        <p className="text-[11px] text-[#805062] leading-relaxed">{translateDisplay(note)}</p>
         <div className="flex items-end justify-between gap-1 h-16 pt-2">
-          {week.map((day) => (
+          {translateDisplay(week.map((day) => (
             <div key={day.key} className="flex-1 flex flex-col items-center gap-1">
               <div className="w-full h-10 bg-pink-50 rounded-full overflow-hidden flex items-end">
                 <div className="w-full bg-[#d81b60]" style={{ height: `${Math.min(100, ((day.row?.coffee || 0) + (day.row?.alcohol || 0)) * 25)}%` }} />
               </div>
-              <span className="text-[9px] text-[#805062]">{day.label}</span>
+              <span className="text-[9px] text-[#805062]">{translateDisplay(day.label)}</span>
             </div>
-          ))}
+          )))}
         </div>
-        <p className="text-[10px] text-[#805062]">Son 7 gün bu cihazda durur. Sıfırlama hepsini siler.</p>
+        <p className="text-[10px] text-[#805062]">{translateDisplay("Son 7 gün bu cihazda durur. Sıfırlama hepsini siler.")}</p>
       </Card>
     </Shell>
   );
@@ -820,24 +811,24 @@ function Training({ phase, onBack }: { phase: CyclePhase; onBack: () => void }) 
   const ratio = total > 0 ? Math.max(0, Math.min(1, spent / total)) : 0;
 
   return (
-    <Shell title="Antrenman" phase={phase} onBack={onBack}>
+    <Shell title={"Antrenman"} phase={phase} onBack={onBack}>
       <div className="overflow-hidden rounded-[32px] bg-white border border-[#f3e7eb] shadow-[0_10px_30px_rgba(22,19,20,0.04)]">
-        <img src={block.image} alt={block.name} className="h-64 w-full object-cover" />
+        <img src={block.image} alt={translateDisplay(block.name)} className="h-64 w-full object-cover" />
         <div className="px-5 py-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b0004a]">{plan.type}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b0004a]">{translateDisplay(plan.type)}</p>
           <div className="mt-4 flex items-center gap-4">
             <div className="relative h-20 w-20 shrink-0">
               <div className="absolute inset-0 rounded-full" style={{ background: `conic-gradient(#161314 ${ratio * 360}deg, #f4e7eb 0deg)` }} />
               <div className="absolute inset-[5px] rounded-full bg-white flex items-center justify-center">
-                <span className="text-2xl font-semibold tabular-nums">{finished ? '00' : String(Math.max(0, left)).padStart(2, '0')}</span>
+                <span className="text-2xl font-semibold tabular-nums">{translateDisplay(finished ? '00' : String(Math.max(0, left)).padStart(2, '0'))}</span>
               </div>
             </div>
             <div className="min-w-0 text-left">
-              <p className="text-xl font-semibold tracking-tight">{finished ? 'Seans bitti' : block.name}</p>
-              <p className="mt-1 text-sm text-[#5c4a50] leading-relaxed">{finished ? plan.type : block.cue}</p>
+              <p className="text-xl font-semibold tracking-tight">{translateDisplay(finished ? 'Seans bitti' : block.name)}</p>
+              <p className="mt-1 text-sm text-[#5c4a50] leading-relaxed">{translateDisplay(finished ? plan.type : block.cue)}</p>
             </div>
           </div>
-        <p className="mt-3 text-xs text-[#9a8088] leading-relaxed">{plan.avoid} İstediğin harekete dokun.</p>
+        <p className="mt-3 text-xs text-[#9a8088] leading-relaxed">{translateDisplay(plan.avoid)}{translateDisplay(" İstediğin harekete dokun.")}</p>
           <button
             onClick={() => {
               if (finished) {
@@ -851,18 +842,18 @@ function Training({ phase, onBack }: { phase: CyclePhase; onBack: () => void }) 
             }}
             className="mt-4 w-full rounded-full bg-[#161314] text-white py-3 text-sm font-semibold cursor-pointer"
           >
-            {finished ? 'Yeniden başlat' : running ? 'Duraklat' : 'Seansı başlat'}
+            {translateDisplay(finished ? 'Yeniden başlat' : running ? 'Duraklat' : 'Seansı başlat')}
           </button>
         </div>
       </div>
       <div className="rounded-[28px] bg-white border border-[#f3e7eb] p-2">
-        {blocks.map((item, itemIndex) => {
+        {translateDisplay(blocks.map((item, itemIndex) => {
           const active = itemIndex === index && !finished;
           const past = itemIndex < index || finished;
           return (
             <button
               type="button"
-              key={item.name}
+              key={translateDisplay(item.name)}
               onClick={() => {
                 soundEngine.playDropletSound();
                 setRunning(false);
@@ -872,15 +863,15 @@ function Training({ phase, onBack }: { phase: CyclePhase; onBack: () => void }) 
               }}
               className={`w-full flex items-center gap-3 rounded-2xl px-3 py-2.5 text-left cursor-pointer ${active ? 'bg-[#161314] text-white' : ''}`}
             >
-              <img src={item.image} alt="" className="h-12 w-12 rounded-xl object-cover" />
+              <img src={item.image} alt={translateDisplay("")} className="h-12 w-12 rounded-xl object-cover" />
               <span className="flex-1 min-w-0">
-                <span className={`block text-sm font-semibold ${active ? '' : past ? 'text-[#9a8088]' : ''}`}>{item.name}</span>
-                <span className={`block text-[11px] truncate ${active ? 'text-white/60' : 'text-[#9a8088]'}`}>{item.cue}</span>
+                <span className={`block text-sm font-semibold ${active ? '' : past ? 'text-[#9a8088]' : ''}`}>{translateDisplay(item.name)}</span>
+                <span className={`block text-[11px] truncate ${active ? 'text-white/60' : 'text-[#9a8088]'}`}>{translateDisplay(item.cue)}</span>
               </span>
-              <span className={`text-[11px] tabular-nums ${active ? 'text-white/70' : 'text-[#9a8088]'}`}>{item.seconds} sn</span>
+              <span className={`text-[11px] tabular-nums ${active ? 'text-white/70' : 'text-[#9a8088]'}`}>{translateDisplay(item.seconds)}{translateDisplay(" sn")}</span>
             </button>
           );
-        })}
+        }))}
       </div>
     </Shell>
   );
@@ -902,28 +893,28 @@ function Energy({ phase, signals = EMPTY_SIGNALS, onBack }: { phase: CyclePhase;
     { label: 'Takviye', value: `${signals.supplementsTaken}/${signals.supplementsTotal}` },
   ];
   return (
-    <Shell title="Enerji ve eklem" phase={phase} onBack={onBack}>
+    <Shell title={"Enerji ve eklem"} phase={phase} onBack={onBack}>
       <Card>
         <div className="flex items-center gap-4">
           <div className="relative w-28 h-28 shrink-0">
             <div className="absolute inset-0 rounded-full" style={{ background: `conic-gradient(#d81b60 ${score * 3.6}deg, #fde7ef 0deg)` }} />
             <div className="absolute inset-2 rounded-full bg-white flex flex-col items-center justify-center">
-              <span className="text-3xl font-black text-[#b0004a]">{score}</span>
-              <span className="text-[9px] text-[#805062]">senkron</span>
+              <span className="text-3xl font-black text-[#b0004a]">{translateDisplay(score)}</span>
+              <span className="text-[9px] text-[#805062]">{translateDisplay("senkron")}</span>
             </div>
           </div>
           <div>
-            <p className="text-xs font-black">Bugünkü güç</p>
-            <p className="text-xs leading-relaxed mt-1">{base.joint}</p>
+            <p className="text-xs font-black">{translateDisplay("Bugünkü güç")}</p>
+            <p className="text-xs leading-relaxed mt-1">{translateDisplay(base.joint)}</p>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2 pt-1">
-          {rows.map((row) => (
+          {translateDisplay(rows.map((row) => (
             <div key={row.label} className="rounded-2xl bg-amber-50 px-3 py-2">
-              <p className="text-[10px] text-[#805062]">{row.label}</p>
-              <p className="text-xs font-black">{row.value}</p>
+              <p className="text-[10px] text-[#805062]">{translateDisplay(row.label)}</p>
+              <p className="text-xs font-black">{translateDisplay(row.value)}</p>
             </div>
-          ))}
+          )))}
         </div>
       </Card>
     </Shell>
@@ -953,23 +944,23 @@ function Stretch({ phase, onBack }: { phase: CyclePhase; onBack: () => void }) {
   const poseRatio = running ? Math.max(0, Math.min(1, 1 - left / seconds)) : 0;
 
   return (
-    <Shell title="Esneme" phase={phase} onBack={onBack}>
+    <Shell title={"Esneme"} phase={phase} onBack={onBack}>
       <div className="overflow-hidden rounded-[32px] bg-white border border-[#f3e7eb] shadow-[0_10px_30px_rgba(22,19,20,0.04)]">
-        <img src={item.image} alt={item.name} className="h-64 w-full object-cover" />
+        <img src={item.image} alt={translateDisplay(item.name)} className="h-64 w-full object-cover" />
         <div className="px-5 py-5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#3f6f62]">
-            {phase === 'regl' || phase === 'pms' ? 'Yumuşak akış' : 'Hareket akışı'}
+            {translateDisplay(phase === 'regl' || phase === 'pms' ? 'Yumuşak akış' : 'Hareket akışı')}
           </p>
           <div className="mt-4 flex items-center gap-4">
             <div className="relative h-20 w-20 shrink-0">
               <div className="absolute inset-0 rounded-full" style={{ background: `conic-gradient(#1f4d42 ${poseRatio * 360}deg, #e7f3ef 0deg)` }} />
               <div className="absolute inset-[5px] rounded-full bg-white flex items-center justify-center">
-                <span className="text-2xl font-semibold tabular-nums">{running ? left : seconds}</span>
+                <span className="text-2xl font-semibold tabular-nums">{translateDisplay(running ? left : seconds)}</span>
               </div>
             </div>
             <div className="min-w-0 text-left">
-              <p className="text-xl font-semibold tracking-tight">{item.name}</p>
-              <p className="mt-1 text-sm text-[#5c4a50] leading-relaxed">{item.note} İstediğin poza dokun.</p>
+              <p className="text-xl font-semibold tracking-tight">{translateDisplay(item.name)}</p>
+              <p className="mt-1 text-sm text-[#5c4a50] leading-relaxed">{translateDisplay(item.note)}{translateDisplay(" İstediğin poza dokun.")}</p>
             </div>
           </div>
           <button
@@ -980,12 +971,12 @@ function Stretch({ phase, onBack }: { phase: CyclePhase; onBack: () => void }) {
             }}
             className="mt-5 w-full rounded-full bg-[#10221c] text-white py-3 text-sm font-semibold cursor-pointer"
           >
-            {running ? 'Duraklat' : 'Akışı başlat'}
+            {translateDisplay(running ? 'Duraklat' : 'Akışı başlat')}
           </button>
         </div>
       </div>
       <div className="rounded-[28px] bg-white border border-[#f3e7eb] p-2">
-        {STRETCHES.map((pose, poseIndex) => {
+        {translateDisplay(STRETCHES.map((pose, poseIndex) => {
           const active = poseIndex === index;
           return (
             <button
@@ -1001,17 +992,17 @@ function Stretch({ phase, onBack }: { phase: CyclePhase; onBack: () => void }) {
               className={`w-full flex items-center gap-3 rounded-2xl px-3 py-2.5 text-left cursor-pointer ${active ? 'bg-[#10221c] text-white' : ''}`}
             >
               <span className={`w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-semibold ${active ? 'bg-white/15' : 'bg-[#eef6f3] text-[#1f4d42]'}`}>
-                {poseIndex + 1}
+                {translateDisplay(poseIndex + 1)}
               </span>
-              <img src={pose.image} alt="" className="h-12 w-12 rounded-xl object-cover" />
+              <img src={pose.image} alt={translateDisplay("")} className="h-12 w-12 rounded-xl object-cover" />
               <span className="flex-1 min-w-0 text-left">
-                <span className="block text-sm font-semibold">{pose.name}</span>
-                <span className={`block text-[11px] truncate ${active ? 'text-white/60' : 'text-[#9a8088]'}`}>{pose.note}</span>
+                <span className="block text-sm font-semibold">{translateDisplay(pose.name)}</span>
+                <span className={`block text-[11px] truncate ${active ? 'text-white/60' : 'text-[#9a8088]'}`}>{translateDisplay(pose.note)}</span>
               </span>
-              <span className={`text-[11px] ${active ? 'text-white/70' : 'text-[#9a8088]'}`}>{pose.hold}</span>
+              <span className={`text-[11px] ${active ? 'text-white/70' : 'text-[#9a8088]'}`}>{translateDisplay(pose.hold)}</span>
             </button>
           );
-        })}
+        }))}
       </div>
     </Shell>
   );
@@ -1061,16 +1052,16 @@ function SoundBath({ phase, onBack }: { phase: CyclePhase; onBack: () => void })
   const ratio = playing ? Math.max(0, Math.min(1, (20 - left) / 20)) : 0;
 
   return (
-    <Shell title="Ses banyosu" phase={phase} onBack={onBack}>
-      <style>{`
+    <Shell title={"Ses banyosu"} phase={phase} onBack={onBack}>
+      <style>{translateDisplay(`
         @keyframes flora-drift { from { transform: scale(1.06); } to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); } }
         @keyframes flora-ripple { 0% { transform: translateX(-50%) scaleX(0.35); opacity: 0; } 25% { opacity: 0.55; } 100% { transform: translateX(-50%) scaleX(1.8); opacity: 0; } }
         @keyframes flora-moon { 0%,100% { opacity: 0.25; } 50% { opacity: 0.7; } }
-      `}</style>
+      `)}</style>
       <div className="relative overflow-hidden rounded-[36px] h-[480px] shadow-[0_20px_50px_rgba(22,19,20,0.18)]">
         <img
           src="/sounds/gece.jpg"
-          alt="Ay ışığında durgun göl"
+          alt={translateDisplay("Ay ışığında durgun göl")}
           className="absolute inset-0 h-full w-full object-cover"
           style={{ animation: playing ? 'flora-drift 16s ease-in-out infinite alternate' : undefined }}
         />
@@ -1079,42 +1070,42 @@ function SoundBath({ phase, onBack }: { phase: CyclePhase; onBack: () => void })
           style={{ animation: playing ? 'flora-moon 3.5s ease-in-out infinite' : undefined }}
         />
         <div className="pointer-events-none absolute inset-x-0 bottom-[18%] h-28">
-          {(playing ? [0, 0.8, 1.6, 2.4] : []).map((delay) => (
+          {translateDisplay((playing ? [0, 0.8, 1.6, 2.4] : []).map((delay) => (
             <span
               key={delay}
               className="absolute left-[48%] bottom-2 h-8 w-40 rounded-[100%] border border-white/70"
               style={{ animation: `flora-ripple 3.2s ease-out infinite ${delay}s` }}
             />
-          ))}
+          )))}
         </div>
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent px-5 pb-5 pt-16 text-white">
-          <p className="text-[11px] tracking-[0.18em] uppercase text-white/70">{playing ? current?.hz : 'Gece'}</p>
-          <p className="text-3xl font-semibold tracking-tight mt-1">{current ? current.title : 'Ayın altındaki göl'}</p>
-          <p className="text-sm text-white/80 mt-1">{playing ? `${left} saniye` : '20 saniyelik ses'}</p>
+          <p className="text-[11px] tracking-[0.18em] uppercase text-white/70">{translateDisplay(playing ? current?.hz : 'Gece')}</p>
+          <p className="text-3xl font-semibold tracking-tight mt-1">{translateDisplay(current ? current.title : 'Ayın altındaki göl')}</p>
+          <p className="text-sm text-white/80 mt-1">{translateDisplay(playing ? `${left} saniye` : '20 saniyelik ses')}</p>
           <div className="mt-3 h-1 rounded-full bg-white/25 overflow-hidden">
             <div className="h-full bg-white" style={{ width: `${ratio * 100}%` }} />
           </div>
         </div>
       </div>
-      <p className="text-[11px] text-[#9a8088] px-1">Kulaklıkla dinle. Ses kısık başlar. Tedavi değildir.</p>
-      {error && <p role="alert" className="px-1 text-sm text-rose-800">Ses başlatılamadı. Medya sesini kontrol edip tekrar dene.</p>}
+      <p className="text-[11px] text-[#9a8088] px-1">{translateDisplay("Kulaklıkla dinle. Ses kısık başlar. Tedavi değildir.")}</p>
+      {error && <p role="alert" className="px-1 text-sm text-rose-800">{translateDisplay("Ses başlatılamadı. Medya sesini kontrol edip tekrar dene.")}</p>}
       {SOUNDS.map((sound) => (
         <Card key={sound.id}>
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="w-11 h-11 rounded-2xl bg-indigo-50 flex items-center justify-center text-xl">
-                {sound.id === '432' ? '🎧' : sound.id === 'theta' ? '🌊' : '🌌'}
+                {translateDisplay(sound.id === '432' ? '🎧' : sound.id === 'theta' ? '🌊' : '🌌')}
               </span>
               <div>
-                <p className="text-xs font-black">{sound.title}</p>
-                <p className="text-[11px] text-[#805062]">{sound.hz}</p>
+                <p className="text-xs font-black">{translateDisplay(sound.title)}</p>
+                <p className="text-[11px] text-[#805062]">{translateDisplay(sound.hz)}</p>
               </div>
             </div>
             <button
               onClick={() => (playing === sound.id ? stop() : play(sound))}
               className={`px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer ${playing === sound.id ? 'bg-fuchsia-600 text-white' : 'bg-[#1f1a1c] text-white'}`}
             >
-              {playing === sound.id ? 'Durdur' : 'Dinle'}
+              {translateDisplay(playing === sound.id ? 'Durdur' : 'Dinle')}
             </button>
           </div>
         </Card>
@@ -1207,9 +1198,9 @@ function BreathSleep({ phase, onBack }: { phase: CyclePhase; onBack: () => void 
   const breathSeconds = !on ? 1.4 : current.n;
 
   return (
-    <Shell title="Nefes ve uyku" phase={phase} onBack={onBack}>
+    <Shell title={"Nefes ve uyku"} phase={phase} onBack={onBack}>
       <div className="flex gap-2 overflow-x-auto pb-1">
-        {BREATHS.map((item) => (
+        {translateDisplay(BREATHS.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -1225,15 +1216,15 @@ function BreathSleep({ phase, onBack }: { phase: CyclePhase; onBack: () => void 
             }}
             className={`shrink-0 rounded-full px-3 py-2 text-left cursor-pointer ${item.id === tech.id ? 'bg-[#1f1a1c] text-white' : 'bg-white border border-[#f3e7eb]'}`}
           >
-            <span className="block text-xs font-black">{item.name}</span>
-            <span className={`block text-[10px] ${item.id === tech.id ? 'text-white/70' : 'text-[#9a8088]'}`}>{item.use}</span>
+            <span className="block text-xs font-black">{translateDisplay(item.name)}</span>
+            <span className={`block text-[10px] ${item.id === tech.id ? 'text-white/70' : 'text-[#9a8088]'}`}>{translateDisplay(item.use)}</span>
           </button>
-        ))}
+        )))}
       </div>
       <div className="relative overflow-hidden rounded-[36px] h-[460px] shadow-[0_20px_50px_rgba(22,19,20,0.18)]">
         <img
           src="/sounds/nefes.jpg"
-          alt="Pencerede gözleri kapalı, elini kaburgasında tutan kadın"
+          alt={translateDisplay("Pencerede gözleri kapalı, elini kaburgasında tutan kadın")}
           className="absolute inset-0 h-full w-full object-cover"
           style={{
             transform: `scale(${breathScale})`,
@@ -1249,26 +1240,26 @@ function BreathSleep({ phase, onBack }: { phase: CyclePhase; onBack: () => void 
           }}
         />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent px-5 pb-5 pt-20 text-white">
-          <p className="text-[11px] tracking-[0.18em] uppercase text-white/70">{tech.name}</p>
-          <p className="text-4xl font-semibold tracking-tight mt-1">{on ? left : current.n}</p>
-          <p className="text-sm text-white/85 mt-1">{current.label} · {current.cue}</p>
+          <p className="text-[11px] tracking-[0.18em] uppercase text-white/70">{translateDisplay(tech.name)}</p>
+          <p className="text-4xl font-semibold tracking-tight mt-1">{translateDisplay(on ? left : current.n)}</p>
+          <p className="text-sm text-white/85 mt-1">{translateDisplay(current.label)} · {translateDisplay(current.cue)}</p>
           <button
             onClick={() => setOn((value) => !value)}
             className="mt-4 px-5 py-2.5 rounded-full bg-white text-[#1f1a1c] text-xs font-semibold cursor-pointer"
           >
-            {on ? 'Durdur' : 'Nefese başla'}
+            {translateDisplay(on ? 'Durdur' : 'Nefese başla')}
           </button>
         </div>
       </div>
       <Card>
-        <p className="text-xs font-black">{tech.name} nasıl yapılır</p>
-        <p className="text-sm leading-relaxed text-[#5a4044]">{tech.learn}</p>
-        <p className="text-[11px] text-[#9a8088]">Pratik ritmi. Tedavi değildir. Baş dönmesi olursa bırak.</p>
+        <p className="text-xs font-black">{translateDisplay(tech.name)}{translateDisplay(" nasıl yapılır")}</p>
+        <p className="text-sm leading-relaxed text-[#5a4044]">{translateDisplay(tech.learn)}</p>
+        <p className="text-[11px] text-[#9a8088]">{translateDisplay("Pratik ritmi. Tedavi değildir. Baş dönmesi olursa bırak.")}</p>
       </Card>
       <Card>
-        <p className="text-xs font-black">Uykuya geçiş</p>
-        <progress className="block h-2 w-full accent-[#b0004a]" max={3} value={rounds} aria-label="Tamamlanan uyku turları" />
-        <p className="text-xs text-[#5a4044]">{rounds} / 3 tur</p>
+        <p className="text-xs font-black">{translateDisplay("Uykuya geçiş")}</p>
+        <progress className="block h-2 w-full accent-[#b0004a]" max={3} value={rounds} aria-label={translateDisplay("Tamamlanan uyku turları")} />
+        <p className="text-xs text-[#5a4044]">{translateDisplay(rounds)}{translateDisplay(" / 3 tur")}</p>
         <button type="button" className="rounded-full bg-[#4a1230] px-4 py-2 text-sm text-white" onClick={() => {
           setTechId('478');
           stepRef.current = 0;
@@ -1277,10 +1268,8 @@ function BreathSleep({ phase, onBack }: { phase: CyclePhase; onBack: () => void 
           setRounds(0);
           setSleep(true);
           setOn(true);
-        }}>3 turluk uyku ritmini başlat</button>
-        <p className="text-xs leading-relaxed text-[#5a4044]">
-          Işığı kıs. Ayaklar sıcak, oda serin. 4-7-8 ile üç tur yap, sonra 5-5 ritmine geç. Cümleler seyrekleşince saymayı bırak.
-        </p>
+        }}>{translateDisplay("3 turluk uyku ritmini başlat")}</button>
+        <p className="text-xs leading-relaxed text-[#5a4044]">{translateDisplay("Işığı kıs. Ayaklar sıcak, oda serin. 4-7-8 ile üç tur yap, sonra 5-5 ritmine geç. Cümleler seyrekleşince saymayı bırak.")}</p>
       </Card>
     </Shell>
   );
@@ -1335,15 +1324,15 @@ function Journal() {
 
   return (
     <Card>
-      <p className="text-xs font-black">Duygusal günlük</p>
+      <p className="text-xs font-black">{translateDisplay("Duygusal günlük")}</p>
       <textarea
         value={text}
         onChange={(e) => save(e.target.value)}
-        placeholder="Bugün bedende ne var?"
+        placeholder={translateDisplay("Bugün bedende ne var?")}
         className="w-full min-h-24 rounded-xl border border-pink-200 p-3 text-xs"
       />
       <button onClick={toggleRec} className="px-3 py-1.5 rounded-full bg-[#1f1a1c] text-white text-[11px] font-bold cursor-pointer">
-        {recording ? 'Kaydı bitir' : 'Sesli not'}
+        {translateDisplay(recording ? 'Kaydı bitir' : 'Sesli not')}
       </button>
       {voiceUrl && <audio src={voiceUrl} controls className="w-full" />}
     </Card>
@@ -1380,70 +1369,68 @@ function SkinCare({
       <div className="flex items-start gap-3.5">
         <div className="w-16 h-16 rounded-[22px] bg-[#fde7ef] flex items-center justify-center text-[28px] shrink-0">✨</div>
         <div className="min-w-0 pt-0.5">
-          <p className="text-[11px] font-bold tracking-[0.14em] text-[#e23b78]">FLORIA</p>
-          <h2 className="text-[28px] font-black leading-none mt-1">Cilt</h2>
-          <p className="text-[15px] font-bold mt-1">Bakım takvimi</p>
+          <p className="text-[11px] font-bold tracking-[0.14em] text-[#e23b78]">{translateDisplay("FLORIA")}</p>
+          <h2 className="text-[28px] font-black leading-none mt-1">{translateDisplay("Cilt")}</h2>
+          <p className="text-[15px] font-bold mt-1">{translateDisplay("Bakım takvimi")}</p>
         </div>
       </div>
-      <p className="text-[15px] leading-relaxed text-[#6d5a60]">Bakım önerilerini incele ve epilasyon için takvimdeki günlere göz at.</p>
+      <p className="text-[15px] leading-relaxed text-[#6d5a60]">{translateDisplay("Bakım önerilerini incele ve epilasyon için takvimdeki günlere göz at.")}</p>
 
       <div className={`rounded-[28px] bg-gradient-to-br ${phase === 'folikuler' ? 'from-emerald-100 via-white to-teal-50' : phase === 'ovulasyon' ? 'from-amber-100 via-white to-orange-50' : phase === 'luteal' ? 'from-violet-100 via-white to-fuchsia-50' : phase === 'pms' ? 'from-fuchsia-100 via-white to-rose-50' : 'from-rose-100 via-white to-pink-50'} border border-white p-4 shadow-sm`}>
         <div className="flex items-center justify-between gap-2">
-          <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold text-white ${tone.bar}`}>{tone.label}</span>
-          <span className="text-[11px] font-semibold text-[#805062]">Döngü {cycleDay}. gün</span>
+          <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold text-white ${tone.bar}`}>{translateDisplay(tone.label)}</span>
+          <span className="text-[11px] font-semibold text-[#805062]">{translateDisplay("Döngü ")}{translateDisplay(cycleDay)}{translateDisplay(". gün")}</span>
         </div>
-        <p className="text-lg font-black mt-3 leading-snug">{info.state}</p>
+        <p className="text-lg font-black mt-3 leading-snug">{translateDisplay(info.state)}</p>
       </div>
 
       <div className="flex gap-2 overflow-x-auto pb-1">
-        {order.map((key) => {
+        {translateDisplay(order.map((key) => {
           const on = key === phase;
           return (
             <div key={key} className={`min-w-[148px] rounded-2xl p-3 ${on ? 'bg-[#1f1a1c] text-white' : tones[key].soft}`}>
               <span className={`block h-1.5 w-8 rounded-full mb-2 ${tones[key].bar}`} />
-              <p className="text-[12px] font-black">{tones[key].label}</p>
-              <p className={`text-[11px] mt-1 leading-snug ${on ? 'text-white/75' : 'text-[#5c4a50]'}`}>{SKIN[key].state}</p>
+              <p className="text-[12px] font-black">{translateDisplay(tones[key].label)}</p>
+              <p className={`text-[11px] mt-1 leading-snug ${on ? 'text-white/75' : 'text-[#5c4a50]'}`}>{translateDisplay(SKIN[key].state)}</p>
             </div>
           );
-        })}
+        }))}
       </div>
 
       <div className="grid grid-cols-2 gap-2">
         <div className="rounded-[24px] bg-gradient-to-b from-orange-100 to-amber-50 p-3.5">
-          <p className="text-[11px] font-black uppercase tracking-wide text-orange-700">Sabah</p>
+          <p className="text-[11px] font-black uppercase tracking-wide text-orange-700">{translateDisplay("Sabah")}</p>
           <div className="mt-2 space-y-1.5">
-            {info.morning.map((step) => (
-              <p key={step} className="text-[12px] leading-snug font-medium">{step}</p>
-            ))}
+            {translateDisplay(info.morning.map((step) => (
+              <p key={step} className="text-[12px] leading-snug font-medium">{translateDisplay(step)}</p>
+            )))}
           </div>
         </div>
         <div className="rounded-[24px] bg-gradient-to-b from-indigo-100 to-violet-50 p-3.5">
-          <p className="text-[11px] font-black uppercase tracking-wide text-indigo-700">Gece</p>
+          <p className="text-[11px] font-black uppercase tracking-wide text-indigo-700">{translateDisplay("Gece")}</p>
           <div className="mt-2 space-y-1.5">
-            {info.night.map((step) => (
-              <p key={step} className="text-[12px] leading-snug font-medium">{step}</p>
-            ))}
+            {translateDisplay(info.night.map((step) => (
+              <p key={step} className="text-[12px] leading-snug font-medium">{translateDisplay(step)}</p>
+            )))}
           </div>
         </div>
       </div>
 
       <div className="rounded-[24px] bg-rose-50 p-3.5">
-        <p className="text-[11px] font-black uppercase tracking-wide text-rose-700">Bugün uzak dur</p>
-        <p className="text-sm mt-1 leading-relaxed">{info.avoid}</p>
+        <p className="text-[11px] font-black uppercase tracking-wide text-rose-700">{translateDisplay("Bugün uzak dur")}</p>
+        <p className="text-sm mt-1 leading-relaxed">{translateDisplay(info.avoid)}</p>
       </div>
       <div className="rounded-[24px] bg-amber-50 p-3.5">
-        <p className="text-[11px] font-black uppercase tracking-wide text-amber-800">Akne penceresi</p>
-        <p className="text-sm mt-1 leading-relaxed">{info.acne}</p>
+        <p className="text-[11px] font-black uppercase tracking-wide text-amber-800">{translateDisplay("Akne penceresi")}</p>
+        <p className="text-sm mt-1 leading-relaxed">{translateDisplay(info.acne)}</p>
       </div>
       <div className="rounded-[24px] bg-emerald-50 p-3.5">
-        <p className="text-[11px] font-black uppercase tracking-wide text-emerald-800">Saç ve epilasyon</p>
-        <p className="text-sm mt-1 leading-relaxed">{info.hair}</p>
-        <p className="text-[12px] mt-2 leading-relaxed text-[#3f4a3c]">
-          Daha sakin aralık {calmStart}. ve {calmEnd}. günler. Bugün {cycleDay}. gün.
-          {cycleDay >= calmStart && cycleDay <= calmEnd ? ' Bu aralıktasın.' : ' Kanama ve adet öncesi günlerde ertele.'}
+        <p className="text-[11px] font-black uppercase tracking-wide text-emerald-800">{translateDisplay("Saç ve epilasyon")}</p>
+        <p className="text-sm mt-1 leading-relaxed">{translateDisplay(info.hair)}</p>
+        <p className="text-[12px] mt-2 leading-relaxed text-[#3f4a3c]">{translateDisplay("Daha sakin aralık")}{translateDisplay(calmStart)}{translateDisplay(". ve ")}{translateDisplay(calmEnd)}{translateDisplay(". günler. Bugün ")}{translateDisplay(cycleDay)}{translateDisplay(". gün.")}{translateDisplay(cycleDay >= calmStart && cycleDay <= calmEnd ? ' Bu aralıktasın.' : ' Kanama ve adet öncesi günlerde ertele.')}
         </p>
         <div className="flex flex-wrap gap-1 mt-3">
-          {Array.from({ length: cycleLength }, (_, index) => {
+          {translateDisplay(Array.from({ length: cycleLength }, (_, index) => {
             const day = index + 1;
             const calm = day >= calmStart && day <= calmEnd;
             const today = day === cycleDay;
@@ -1453,7 +1440,7 @@ function SkinCare({
                 className={`h-2.5 w-2.5 rounded-full ${today ? 'bg-[#e23b78] ring-2 ring-rose-200' : calm ? 'bg-emerald-400' : 'bg-white'}`}
               />
             );
-          })}
+          }))}
         </div>
       </div>
     </div>

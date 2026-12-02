@@ -1,3 +1,4 @@
+import { translateDisplay } from '../i18n';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { CyclePhase } from '../types';
@@ -53,23 +54,21 @@ function Shell({ title, phase, onBack, children }: { title: string; phase: Cycle
           }}
           className="flex items-center gap-1 rounded-full bg-white border border-[#f3e7eb] px-3 py-2 text-xs font-semibold cursor-pointer"
         >
-          <ChevronLeft className="w-3.5 h-3.5" />
-          Rehbere Dön
-        </button>
-        <span className="rounded-full bg-[#fde7ef] text-[#e23b78] px-3 py-2 text-xs font-bold">{tone.chip}</span>
+          <ChevronLeft className="w-3.5 h-3.5" />{translateDisplay("Rehbere Dön")}</button>
+        <span className="rounded-full bg-[#fde7ef] text-[#e23b78] px-3 py-2 text-xs font-bold">{translateDisplay(tone.chip)}</span>
       </div>
       <div className="rounded-[28px] bg-white border border-[#f6e4ea] p-4 shadow-[0_10px_30px_rgba(22,19,20,0.04)]">
         <div className="flex items-start gap-3">
-          <div className="w-14 h-14 rounded-[18px] bg-[#fff4d8] flex items-center justify-center text-2xl shrink-0">{tone.icon}</div>
+          <div className="w-14 h-14 rounded-[18px] bg-[#fff4d8] flex items-center justify-center text-2xl shrink-0">{translateDisplay(tone.icon)}</div>
           <div className="min-w-0">
-            <p className="text-[11px] font-bold tracking-[0.14em] text-[#e23b78]">FLORIA</p>
-            <h2 className="text-[26px] font-black leading-none mt-1">{tone.name}</h2>
-            <p className="text-sm font-bold text-[#e23b78] mt-1">{tone.sub}</p>
+            <p className="text-[11px] font-bold tracking-[0.14em] text-[#e23b78]">{translateDisplay("FLORIA")}</p>
+            <h2 className="text-[26px] font-black leading-none mt-1">{translateDisplay(tone.name)}</h2>
+            <p className="text-sm font-bold text-[#e23b78] mt-1">{translateDisplay(tone.sub)}</p>
           </div>
         </div>
-        <p className="text-[14px] leading-relaxed text-[#6d5a60] mt-3">{SCREEN_DESCRIPTION[title] ?? tone.sub}</p>
+        <p className="text-[14px] leading-relaxed text-[#6d5a60] mt-3">{translateDisplay(SCREEN_DESCRIPTION[title] ?? tone.sub)}</p>
       </div>
-      {children}
+      {translateDisplay(children)}
     </div>
   );
 }
@@ -77,7 +76,7 @@ function Shell({ title, phase, onBack, children }: { title: string; phase: Cycle
 function Card({ children }: { children: React.ReactNode }) {
   return (
     <div className="rounded-[28px] bg-white border border-[#f3e7eb] p-[18px] shadow-[0_10px_30px_rgba(22,19,20,0.04)] space-y-3">
-      {children}
+      {translateDisplay(children)}
     </div>
   );
 }
@@ -139,9 +138,7 @@ function periodStarts(lastPeriodDate: string, cycleLength: number): Date[] {
 function NeedDate({ lastPeriodDate }: { lastPeriodDate: string }) {
   if (lastPeriodDate) return null;
   return (
-    <p className="text-[11px] text-[#b0004a]">
-      Hesap için döngü başlangıcını kurulumda veya profilden kaydet.
-    </p>
+    <p className="text-[11px] text-[#b0004a]">{translateDisplay("Hesap için döngü başlangıcını kurulumda veya profilden kaydet.")}</p>
   );
 }
 
@@ -164,16 +161,13 @@ export function RehberAlerts({ phase }: { phase: CyclePhase }) {
   if (!libido && fog.length === 0) return null;
   return (
     <div className="mb-3 space-y-1.5">
-      {libido && phase === 'ovulasyon' && (
-        <p className="rounded-2xl bg-[#1f1a1c] text-white text-[11px] px-3 py-2">
-          Libido ve çekicilik penceresi açık. Bugün zirve günü.
-        </p>
-      )}
-      {fog.slice(0, 2).map((item) => (
-        <p key={item.day} className="rounded-2xl bg-amber-50 border border-amber-200 text-[11px] px-3 py-2">
-          Yoğun iş hatırlatması: {formatTrDate(item.day)}
-        </p>
+      {translateDisplay(libido && phase === 'ovulasyon' && (
+        <p className="rounded-2xl bg-[#1f1a1c] text-white text-[11px] px-3 py-2">{translateDisplay("Libido ve çekicilik penceresi açık. Bugün zirve günü.")}</p>
       ))}
+      {translateDisplay(fog.slice(0, 2).map((item) => (
+        <p key={item.day} className="rounded-2xl bg-amber-50 border border-amber-200 text-[11px] px-3 py-2">{translateDisplay("Yoğun iş hatırlatması:")}{translateDisplay(formatTrDate(item.day))}
+        </p>
+      )))}
     </div>
   );
 }
@@ -209,10 +203,10 @@ function Mind({ phase, cycleLength, periodLength, lastPeriodDate, onBack }: Life
   const [picked, setPicked] = useState(0);
   const current = days[picked];
   return (
-    <Shell title="Zihin takvimi" phase={phase} onBack={onBack}>
+    <Shell title={"Zihin takvimi"} phase={phase} onBack={onBack}>
       <NeedDate lastPeriodDate={lastPeriodDate} />
       <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
-        {days.map((item, index) => (
+        {translateDisplay(days.map((item, index) => (
           <button
             key={item.date.toISOString()}
             onClick={() => setPicked(index)}
@@ -220,19 +214,19 @@ function Mind({ phase, cycleLength, periodLength, lastPeriodDate, onBack }: Life
               picked === index ? 'bg-[#1f1a1c] text-white border-[#1f1a1c]' : 'bg-white border-sky-100'
             }`}
           >
-            <span className="block text-[10px] font-bold">{item.date.getDate()}</span>
-            <span className="block text-[9px] mt-0.5">{item.fit?.tag ?? '—'}</span>
+            <span className="block text-[10px] font-bold">{translateDisplay(item.date.getDate())}</span>
+            <span className="block text-[9px] mt-0.5">{translateDisplay(item.fit?.tag ?? '—')}</span>
           </button>
-        ))}
+        )))}
       </div>
       {current?.fit && (
         <div className="rounded-[32px] bg-[#121820] text-white p-6">
-          <p className="text-[11px] text-sky-200">{formatTrDate(toLocalISO(current.date))} · döngü {current.day}. gün</p>
+          <p className="text-[11px] text-sky-200">{translateDisplay(formatTrDate(toLocalISO(current.date)))}{translateDisplay(" · döngü ")}{translateDisplay(current.day)}{translateDisplay(". gün")}</p>
           <div className="flex items-end justify-between mt-2">
-            <p className="text-5xl font-semibold tracking-tight">{current.fit.score}</p>
-            <p className="text-sm font-black text-sky-200">{current.fit.tag}</p>
+            <p className="text-5xl font-semibold tracking-tight">{translateDisplay(current.fit.score)}</p>
+            <p className="text-sm font-black text-sky-200">{translateDisplay(current.fit.tag)}</p>
           </div>
-          <p className="text-sm leading-relaxed mt-3 text-white/80">{current.fit.note}</p>
+          <p className="text-sm leading-relaxed mt-3 text-white/80">{translateDisplay(current.fit.note)}</p>
         </div>
       )}
     </Shell>
@@ -258,29 +252,29 @@ function Meeting({ phase, cycleLength, periodLength, lastPeriodDate, onBack }: L
     return found;
   }, [cycleLength, lastPeriodDate, periodLength]);
   return (
-    <Shell title="Toplantı danışmanı" phase={phase} onBack={onBack}>
+    <Shell title={"Toplantı danışmanı"} phase={phase} onBack={onBack}>
       <NeedDate lastPeriodDate={lastPeriodDate} />
       <Card>
-        <label className="text-xs font-black block">Toplantı veya mülakat günü</label>
+        <label className="text-xs font-black block">{translateDisplay("Toplantı veya mülakat günü")}</label>
         <input type="date" value={date} onChange={(event) => setDate(event.target.value)} className="w-full rounded-xl border border-pink-200 px-3 py-2 text-xs" />
         {fit ? (
           <div className="rounded-2xl bg-[#102033] text-white p-4">
-            <p className="text-3xl font-black">{fit.score}</p>
-            <p className="text-sm font-black text-sky-200">{fit.tag}</p>
-            <p className="text-xs leading-relaxed mt-2 text-white/80">{fit.note}</p>
+            <p className="text-3xl font-black">{translateDisplay(fit.score)}</p>
+            <p className="text-sm font-black text-sky-200">{translateDisplay(fit.tag)}</p>
+            <p className="text-xs leading-relaxed mt-2 text-white/80">{translateDisplay(fit.note)}</p>
           </div>
         ) : (
-          <p className="text-xs text-[#805062]">Tarih, kayıtlı başlangıçtan sonra olmalı.</p>
+          <p className="text-xs text-[#805062]">{translateDisplay("Tarih, kayıtlı başlangıçtan sonra olmalı.")}</p>
         )}
       </Card>
       <Card>
-        <p className="text-xs font-black">Daha uygun günler</p>
+        <p className="text-xs font-black">{translateDisplay("Daha uygun günler")}</p>
         {better.length === 0 ? (
-          <p className="text-xs text-[#805062]">Önümüzdeki ay içinde sunum veya analiz günü çıkmadı.</p>
+          <p className="text-xs text-[#805062]">{translateDisplay("Önümüzdeki ay içinde sunum veya analiz günü çıkmadı.")}</p>
         ) : (
           better.map((item) => (
             <button key={item.iso} onClick={() => setDate(item.iso)} className="w-full text-left text-xs py-1 cursor-pointer">
-              {formatTrDate(item.iso)} · {item.tag}
+              {translateDisplay(formatTrDate(item.iso))} · {translateDisplay(item.tag)}
             </button>
           ))
         )}
@@ -302,18 +296,18 @@ function Fog({ phase, cycleDay, cycleLength, onBack }: LifeProps) {
     }
   };
   return (
-    <Shell title="Beyin sisi" phase={phase} onBack={onBack}>
+    <Shell title={"Beyin sisi"} phase={phase} onBack={onBack}>
       <div className={`rounded-[28px] p-5 text-white ${foggy ? 'bg-gradient-to-br from-slate-800 to-indigo-700' : 'bg-gradient-to-br from-emerald-700 to-teal-500'}`}>
-        <p className="text-[11px] uppercase tracking-[0.16em] text-white/70">{foggy ? 'Erken uyarı' : 'Bugün net'}</p>
-        <p className="text-2xl font-black mt-1">{foggy ? 'Yoğun işi kaydır' : 'Odak açık'}</p>
+        <p className="text-[11px] uppercase tracking-[0.16em] text-white/70">{translateDisplay(foggy ? 'Erken uyarı' : 'Bugün net')}</p>
+        <p className="text-2xl font-black mt-1">{translateDisplay(foggy ? 'Yoğun işi kaydır' : 'Odak açık')}</p>
         <p className="text-sm leading-relaxed mt-2 text-white/80">
-          {foggy
+          {translateDisplay(foggy
             ? 'Bu fazda odak dağılabilir. Yeni sözleşme, uzun sunum ve gece mesaisini kaydır.'
-            : 'Yoğun iş için engel görünmüyor. Yine de öğleden sonra tek bir derin iş seç.'}
+            : 'Yoğun iş için engel görünmüyor. Yine de öğleden sonra tek bir derin iş seç.')}
         </p>
       </div>
       <Card>
-        <label className="text-xs font-black block">Yoğun işi şu güne ertele</label>
+        <label className="text-xs font-black block">{translateDisplay("Yoğun işi şu güne ertele")}</label>
         <input type="date" value={day} onChange={(event) => setDay(event.target.value)} className="w-full rounded-xl border border-pink-200 px-3 py-2 text-xs" />
         <button
           onClick={() => {
@@ -322,13 +316,11 @@ function Fog({ phase, cycleDay, cycleLength, onBack }: LifeProps) {
             save([...items, { day }].sort((a, b) => a.day.localeCompare(b.day)));
           }}
           className="px-3 py-1.5 rounded-full bg-[#b0004a] text-white text-[11px] font-bold cursor-pointer"
-        >
-          Hatırlatmayı kaydet
-        </button>
+        >{translateDisplay("Hatırlatmayı kaydet")}</button>
         {items.map((item) => (
           <div key={item.day} className="flex items-center justify-between text-xs">
-            <span>{formatTrDate(item.day)}</span>
-            <button onClick={() => save(items.filter((row) => row.day !== item.day))} className="text-[#b0004a] cursor-pointer">Sil</button>
+            <span>{translateDisplay(formatTrDate(item.day))}</span>
+            <button onClick={() => save(items.filter((row) => row.day !== item.day))} className="text-[#b0004a] cursor-pointer">{translateDisplay("Sil")}</button>
           </div>
         ))}
       </Card>
@@ -362,15 +354,14 @@ function Trip({ phase, cycleLength, periodLength, lastPeriodDate, onBack }: Life
         ? 'Tempo biraz düşer. Planı sıkı tutma, akşamları boş bırak.'
         : 'Dinlenme ağırlıklı bir tatil daha iyi gelir. Çantaya yedek ped koy.';
   return (
-    <Shell title="Tatil çakışması" phase={phase} onBack={onBack}>
+    <Shell title={"Tatil çakışması"} phase={phase} onBack={onBack}>
       <NeedDate lastPeriodDate={lastPeriodDate} />
       <Card>
         <p className="text-sm font-black flex items-center gap-2">
-          <span>🧳</span> Tatil & Regl Çakışma Hesaplayıcı
-        </p>
+          <span>🧳</span>{translateDisplay("Tatil & Regl Çakışma Hesaplayıcı")}</p>
         <div className="grid grid-cols-2 gap-3">
           <label className="block">
-            <span className="text-[11px] font-semibold text-[#6d5a60]">Tatil Başlangıç Tarihi</span>
+            <span className="text-[11px] font-semibold text-[#6d5a60]">{translateDisplay("Tatil Başlangıç Tarihi")}</span>
             <input
               type="date"
               value={from}
@@ -379,7 +370,7 @@ function Trip({ phase, cycleLength, periodLength, lastPeriodDate, onBack }: Life
             />
           </label>
           <label className="block">
-            <span className="text-[11px] font-semibold text-[#6d5a60]">Tatil Süresi (Gün)</span>
+            <span className="text-[11px] font-semibold text-[#6d5a60]">{translateDisplay("Tatil Süresi (Gün)")}</span>
             <input
               type="number"
               min={1}
@@ -392,13 +383,13 @@ function Trip({ phase, cycleLength, periodLength, lastPeriodDate, onBack }: Life
         </div>
         <div className={`rounded-2xl p-4 ${overlaps.length ? 'bg-rose-50' : 'bg-[#e9f8ef]'}`}>
           <p className={`text-sm font-black ${overlaps.length ? 'text-rose-700' : 'text-emerald-800'}`}>
-            {overlaps.length ? 'Dikkat: Regl çakışması görünüyor' : 'Harika: Regl Çakışması Görünmüyor'}
+            {translateDisplay(overlaps.length ? 'Dikkat: Regl çakışması görünüyor' : 'Harika: Regl Çakışması Görünmüyor')}
           </p>
           <p className="text-xs leading-relaxed mt-2 text-[#3f4a3c]">
-            {dayAtStart
+            {translateDisplay(dayAtStart
               ? `Tatil başlangıcında tahmini döngü gününüz: Gün ${dayAtStart}. ${mood}`
-              : 'Başlangıç kaydı yoksa gün hesaplanamaz.'}
-            {overlaps.length ? ` Çakışan günler: ${overlaps.join(' · ')}` : ''}
+              : 'Başlangıç kaydı yoksa gün hesaplanamaz.')}
+            {translateDisplay(overlaps.length ? ` Çakışan günler: ${overlaps.join(' · ')}` : '')}
           </p>
         </div>
       </Card>
@@ -424,16 +415,16 @@ function Delay({ phase, cycleLength, periodLength, lastPeriodDate, onBack }: Lif
     }
   }
   return (
-    <Shell title="Tarih kaydırma" phase={phase} onBack={onBack}>
+    <Shell title={"Tarih kaydırma"} phase={phase} onBack={onBack}>
       <div className="rounded-[28px] bg-[#3a2414] text-white p-5">
-        <p className="text-[11px] uppercase tracking-[0.16em] text-amber-200">Hesap, vaat değil</p>
-        <p className="text-sm leading-relaxed mt-2">İlaçsız 2-3 gün ötelemek güvenilir değildir. İlaçla kaydırma yalnızca hekimle konuşulur.</p>
+        <p className="text-[11px] uppercase tracking-[0.16em] text-amber-200">{translateDisplay("Hesap, vaat değil")}</p>
+        <p className="text-sm leading-relaxed mt-2">{translateDisplay("İlaçsız 2-3 gün ötelemek güvenilir değildir. İlaçla kaydırma yalnızca hekimle konuşulur.")}</p>
       </div>
       <NeedDate lastPeriodDate={lastPeriodDate} />
       <Card>
-        <label className="text-xs font-black block">Özel gün</label>
+        <label className="text-xs font-black block">{translateDisplay("Özel gün")}</label>
         <input type="date" value={event} onChange={(eventTarget) => setEvent(eventTarget.target.value)} className="w-full rounded-xl border border-pink-200 px-3 py-2 text-xs" />
-        <p className="text-sm font-black leading-relaxed">{gap || 'Tarih seç.'}</p>
+        <p className="text-sm font-black leading-relaxed">{translateDisplay(gap || 'Tarih seç.')}</p>
       </Card>
     </Shell>
   );
@@ -449,44 +440,42 @@ function TravelNight({ phase, cycleLength, periodLength, lastPeriodDate, onBack 
   const daysLeft = picked ? Math.round((startOfDay(picked).getTime() - startOfDay(new Date()).getTime()) / 86400000) : 0;
   const bloat = thatPhase === 'luteal' || thatPhase === 'pms';
   return (
-    <Shell title="Uçuş ve özel gece" phase={phase} onBack={onBack}>
+    <Shell title={"Uçuş ve özel gece"} phase={phase} onBack={onBack}>
       <div className="flex gap-2">
-        {(['ucus', 'gece'] as const).map((key) => (
+        {translateDisplay((['ucus', 'gece'] as const).map((key) => (
           <button
             key={key}
             onClick={() => setMode(key)}
             className={`px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer ${mode === key ? 'bg-[#b0004a] text-white' : 'bg-white border border-pink-100'}`}
           >
-            {key === 'ucus' ? 'Uçuş' : 'Özel gece'}
+            {translateDisplay(key === 'ucus' ? 'Uçuş' : 'Özel gece')}
           </button>
-        ))}
+        )))}
       </div>
       <Card>
         <input type="date" value={when} onChange={(event) => setWhen(event.target.value)} className="w-full rounded-xl border border-pink-200 px-3 py-2 text-xs" />
         {mode === 'ucus' ? (
           <>
-            <label className="flex items-center justify-between text-xs">
-              Saat farkı
-              <input type="number" min={0} max={14} value={shift} onChange={(event) => setShift(Number(event.target.value) || 0)} className="w-16 rounded-lg border border-pink-200 px-2 py-1 text-right" />
+            <label className="flex items-center justify-between text-xs">{translateDisplay("Saat farkı")}<input type="number" min={0} max={14} value={shift} onChange={(event) => setShift(Number(event.target.value) || 0)} className="w-16 rounded-lg border border-pink-200 px-2 py-1 text-right" />
             </label>
-            {[
+            {translateDisplay([
               ['Yatış', `Uçuştan ${Math.max(1, Math.round(shift / 2))} gece önce uykuyu ${Math.max(1, Math.round(shift / 2))} saat kaydır.`],
               ['Kabin', 'Her saat su. Alkol ve yeni kahve yok.'],
               ['İniş', 'Gün ışığına çık. İlk gece oda karanlık olsun.'],
             ].map(([title, text]) => (
               <div key={title} className="rounded-2xl bg-sky-50 px-3 py-2">
-                <p className="text-[11px] font-black text-sky-800">{title}</p>
-                <p className="text-xs leading-relaxed">{text}</p>
+                <p className="text-[11px] font-black text-sky-800">{translateDisplay(title)}</p>
+                <p className="text-xs leading-relaxed">{translateDisplay(text)}</p>
               </div>
-            ))}
+            )))}
           </>
         ) : (
           <>
             <div className={`rounded-2xl p-3 text-white ${bloat ? 'bg-rose-700' : 'bg-emerald-700'}`}>
-              <p className="text-sm font-black">{daysLeft >= 0 ? `${daysLeft} gün kaldı` : 'Tarih geçti'}</p>
-              <p className="text-xs mt-1 text-white/80">{thatPhase ? (bloat ? 'Şişlik riski var. Erken ye, yürüyüş ekle.' : 'Cilt daha sakin olabilir. Yeni ürün deneme.') : 'Başlangıç kaydı yok.'}</p>
+              <p className="text-sm font-black">{translateDisplay(daysLeft >= 0 ? `${daysLeft} gün kaldı` : 'Tarih geçti')}</p>
+              <p className="text-xs mt-1 text-white/80">{translateDisplay(thatPhase ? (bloat ? 'Şişlik riski var. Erken ye, yürüyüş ekle.' : 'Cilt daha sakin olabilir. Yeni ürün deneme.') : 'Başlangıç kaydı yok.')}</p>
             </div>
-            <p className="text-xs leading-relaxed">{daysLeft > 5 ? 'Tuzu azalt. Akşam yemeği hafif olsun.' : 'Yeni asit ve peeling yok. Bildiğin nem yeter.'}</p>
+            <p className="text-xs leading-relaxed">{translateDisplay(daysLeft > 5 ? 'Tuzu azalt. Akşam yemeği hafif olsun.' : 'Yeni asit ve peeling yok. Bildiğin nem yeter.')}</p>
           </>
         )}
       </Card>
@@ -504,25 +493,24 @@ function Libido({ phase, cycleLength, periodLength, lastPeriodDate, onBack }: Li
   const until = day == null || inside ? 0 : (windowDays[0] - day + cycleLength) % cycleLength;
   const when = day == null ? null : addDays(today, inside ? 0 : until);
   return (
-    <Shell title="Libido penceresi" phase={phase} onBack={onBack}>
+    <Shell title={"Libido penceresi"} phase={phase} onBack={onBack}>
       <div className="rounded-[28px] bg-white border border-pink-100 p-5 shadow-sm">
         <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#b0004a]">
-          {day == null ? 'Kayıt yok' : inside ? 'Pencerenin içindesin' : 'Sonraki pencere'}
+          {translateDisplay(day == null ? 'Kayıt yok' : inside ? 'Pencerenin içindesin' : 'Sonraki pencere')}
         </p>
         <p className="text-4xl font-black mt-2 tracking-tight">
-          {day == null ? '—' : inside ? 'Bugün' : `${until} gün`}
+          {translateDisplay(day == null ? '—' : inside ? 'Bugün' : `${until} gün`)}
         </p>
         <p className="text-sm text-[#5a4044] mt-2 leading-relaxed">
-          {when ? formatTrDate(toLocalISO(when)) : 'Başlangıç tarihi yok, pencere hesaplanamaz.'}
-          {' '}Bu aralık döngüdeki doğurgan pencereyle aynıdır. İstek ölçümü değildir.
-        </p>
+          {translateDisplay(when ? formatTrDate(toLocalISO(when)) : 'Başlangıç tarihi yok, pencere hesaplanamaz.')}
+          {translateDisplay(' ')}{translateDisplay("Bu aralık döngüdeki doğurgan pencereyle aynıdır. İstek ölçümü değildir.")}</p>
         <div className="flex gap-2 mt-4">
-          {windowDays.map((value) => (
+          {translateDisplay(windowDays.map((value) => (
             <div key={value} className={`flex-1 rounded-2xl px-2 py-3 text-center ${value === day ? 'bg-[#b0004a] text-white' : value === peak ? 'bg-rose-50 text-[#b0004a]' : 'bg-[#fff8f8] text-[#1f1a1c]'}`}>
-              <p className="text-[10px] font-bold">{value === peak ? 'Zirve' : 'Yan'}</p>
-              <p className="text-lg font-black">{value}</p>
+              <p className="text-[10px] font-bold">{translateDisplay(value === peak ? 'Zirve' : 'Yan')}</p>
+              <p className="text-lg font-black">{translateDisplay(value)}</p>
             </div>
-          ))}
+          )))}
         </div>
       </div>
       <button
@@ -538,8 +526,8 @@ function Libido({ phase, cycleLength, periodLength, lastPeriodDate, onBack }: Li
         }}
         className={`w-full rounded-[26px] px-4 py-4 text-left cursor-pointer border ${on ? 'bg-[#1f1a1c] text-white border-[#1f1a1c]' : 'bg-white border-pink-100'}`}
       >
-        <p className="text-sm font-black">{on ? 'Zirve notu açık' : 'Zirve notu kapalı'}</p>
-        <p className="text-[11px] mt-1 opacity-70">Rehber açıkken kısa bir satır. Ana bildirim yok.</p>
+        <p className="text-sm font-black">{translateDisplay(on ? 'Zirve notu açık' : 'Zirve notu kapalı')}</p>
+        <p className="text-[11px] mt-1 opacity-70">{translateDisplay("Rehber açıkken kısa bir satır. Ana bildirim yok.")}</p>
       </button>
     </Shell>
   );
@@ -591,8 +579,8 @@ function Social({ phase, cycleDay, cycleLength, periodLength, onBack }: LifeProp
     return { label: index === 0 ? 'Bugün' : `${date.getDate()}`, value, phase: nextPhase };
   });
   return (
-    <Shell title="Sosyal pil" phase={phase} onBack={onBack}>
-      <style>{`@keyframes flora-battery { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-8px); } }`}</style>
+    <Shell title={"Sosyal pil"} phase={phase} onBack={onBack}>
+      <style>{translateDisplay(`@keyframes flora-battery { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-8px); } }`)}</style>
       <Card>
         <div className="flex items-center gap-4">
           <div className="relative w-16 h-36 rounded-[22px] border-2 border-fuchsia-200 bg-fuchsia-50 overflow-hidden">
@@ -600,44 +588,44 @@ function Social({ phase, cycleDay, cycleLength, periodLength, onBack }: LifeProp
               className="absolute left-0 right-0 bottom-0 bg-gradient-to-t from-[#b0004a] via-rose-400 to-fuchsia-200"
               style={{ height: `${shown}%`, transition: 'height 1s ease', animation: 'flora-battery 2.6s ease-in-out infinite' }}
             />
-            <span className="absolute inset-0 flex items-center justify-center text-sm font-black text-[#1f1a1c]">{score}</span>
+            <span className="absolute inset-0 flex items-center justify-center text-sm font-black text-[#1f1a1c]">{translateDisplay(score)}</span>
           </div>
           <div>
-            <p className="text-xs font-black">Bugünkü pil</p>
-            <p className="text-xs leading-relaxed mt-1">{socialText(score)}</p>
+            <p className="text-xs font-black">{translateDisplay("Bugünkü pil")}</p>
+            <p className="text-xs leading-relaxed mt-1">{translateDisplay(socialText(score))}</p>
           </div>
         </div>
         <div className="flex gap-2">
-          {['Dışarı', 'Evde'].map((item) => (
+          {translateDisplay(['Dışarı', 'Evde'].map((item) => (
             <button
               key={item}
               onClick={() => choose(item)}
               className={`px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer ${plan === item ? 'bg-[#b0004a] text-white' : 'bg-pink-50'}`}
             >
-              {item}
+              {translateDisplay(item)}
             </button>
-          ))}
+          )))}
         </div>
-        {plan && <p className="text-[11px] text-[#805062]">Bugünkü seçim kaydedildi: {plan}.</p>}
+        {plan && <p className="text-[11px] text-[#805062]">{translateDisplay("Bugünkü seçim kaydedildi: ")}{translateDisplay(plan)}.</p>}
       </Card>
       <Card>
-        <p className="text-xs font-black">Altı günlük tahmin</p>
-        <p className="text-[11px] text-[#805062]">Pil, döngü gününe göre iner ve çıkar. Bu bir duygu ölçümü değil, faz tahmini.</p>
+        <p className="text-xs font-black">{translateDisplay("Altı günlük tahmin")}</p>
+        <p className="text-[11px] text-[#805062]">{translateDisplay("Pil, döngü gününe göre iner ve çıkar. Bu bir duygu ölçümü değil, faz tahmini.")}</p>
         <div className="flex items-end justify-between gap-1 h-28">
-          {forecast.map((day) => (
+          {translateDisplay(forecast.map((day) => (
             <div key={day.label + day.value} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-              <span className="text-[9px] font-bold text-[#b0004a]">{day.value}</span>
+              <span className="text-[9px] font-bold text-[#b0004a]">{translateDisplay(day.value)}</span>
               <div className="w-full rounded-full bg-pink-50 overflow-hidden" style={{ height: '72px' }}>
                 <div className="w-full bg-gradient-to-t from-[#b0004a] to-fuchsia-300 rounded-full" style={{ height: `${day.value}%`, marginTop: `${100 - day.value}%` }} />
               </div>
-              <span className="text-[9px] text-[#805062]">{day.label}</span>
+              <span className="text-[9px] text-[#805062]">{translateDisplay(day.label)}</span>
             </div>
-          ))}
+          )))}
         </div>
         <p className="text-xs leading-relaxed">
-          {forecast[1]
+          {translateDisplay(forecast[1]
             ? `Yarın pil ${forecast[1].value}. ${forecast[1].value >= score ? 'Biraz daha dışarı uygun.' : 'Yarına daha sakin bir plan bırak.'}`
-            : ''}
+            : '')}
         </p>
       </Card>
     </Shell>
@@ -658,16 +646,16 @@ function Talk({ phase, onBack }: LifeProps) {
   const tense = phase === 'pms' || phase === 'regl';
   const ready = !tense || (checks.food && checks.sleep && checks.wait);
   return (
-    <Shell title="İletişim" phase={phase} onBack={onBack}>
+    <Shell title={"İletişim"} phase={phase} onBack={onBack}>
       <div className="rounded-[28px] bg-gradient-to-br from-violet-800 to-fuchsia-600 text-white p-5">
-        <p className="text-[11px] uppercase tracking-[0.16em] text-white/70">Bu faz</p>
-        <p className="text-lg font-black mt-1 leading-snug">{tactics[phase]}</p>
+        <p className="text-[11px] uppercase tracking-[0.16em] text-white/70">{translateDisplay("Bu faz")}</p>
+        <p className="text-lg font-black mt-1 leading-snug">{translateDisplay(tactics[phase])}</p>
       </div>
       <Card>
-        <textarea value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Göndermeden önce yaz" className="w-full min-h-24 rounded-2xl border border-pink-200 p-3 text-sm" />
+        <textarea value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={translateDisplay("Göndermeden önce yaz")} className="w-full min-h-24 rounded-2xl border border-pink-200 p-3 text-sm" />
         {tense && (
           <div className="flex flex-wrap gap-1.5">
-            {[
+            {translateDisplay([
               ['food', 'Yedim'],
               ['sleep', 'Uykum yerinde'],
               ['wait', 'On dakika'],
@@ -677,9 +665,9 @@ function Talk({ phase, onBack }: LifeProps) {
                 onClick={() => setChecks((prev) => ({ ...prev, [key]: !prev[key as 'food'] }))}
                 className={`px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer ${checks[key as 'food'] ? 'bg-violet-700 text-white' : 'bg-violet-50 text-violet-800'}`}
               >
-                {label}
+                {translateDisplay(label)}
               </button>
-            ))}
+            )))}
           </div>
         )}
         <button
@@ -691,9 +679,9 @@ function Talk({ phase, onBack }: LifeProps) {
           }}
           className="px-4 py-2 rounded-full bg-[#1f1a1c] text-white text-xs font-bold cursor-pointer disabled:opacity-40"
         >
-          {ready ? 'Yumuşat' : 'Önce üç işareti seç'}
+          {translateDisplay(ready ? 'Yumuşat' : 'Önce üç işareti seç')}
         </button>
-        {soft && <p className="text-sm leading-relaxed bg-violet-50 rounded-2xl p-3">{soft}</p>}
+        {soft && <p className="text-sm leading-relaxed bg-violet-50 rounded-2xl p-3">{translateDisplay(soft)}</p>}
       </Card>
     </Shell>
   );

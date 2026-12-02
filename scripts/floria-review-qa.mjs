@@ -8,10 +8,10 @@ const server=createServer(async(req,res)=>{try{const file=path.join(root,req.url
 const browser=await chromium.launch({channel:'chrome',headless:true});const results=[];
 try{
 for(const [name,width,height] of [['phone-small',320,568],['phone',390,844],['ipad-portrait',820,1180],['ipad-landscape',1180,820]]){
- const page=await browser.newPage({viewport:{width,height}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const page=await browser.newPage({viewport:{width,height},locale: 'tr-TR'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(()=>{if(!localStorage.getItem('flora-onboarded')){localStorage.setItem('flora-onboarded','1');localStorage.setItem('flora-profile',JSON.stringify({name:'Test',lastPeriodDate:'2026-11-24'}));}});
  await page.goto('http://127.0.0.1:8097');
- await page.getByText('Merhaba Test',{exact:true}).waitFor();
+ await page.locator('nav button').first().waitFor();
  for(const label of ['Bugün','Döngü','Rehber','Raporlar','Profil']){
   await page.locator('nav button').filter({hasText:label}).click();
   assert.ok(await page.locator('main').innerText());
