@@ -1,3 +1,4 @@
+import { addPeriodStart } from './periodHistory';
 import { useLanguage } from './i18n';
 import { getLocale } from './i18n';
 import { translateDisplay } from './i18n';
@@ -385,20 +386,23 @@ export default function App() {
   };
 
   // Quick Mood Update from TodayTab or SymptomModal
-  const handlePeriodStarted = () => {
-    const today = toLocalISO(new Date());
-    if (profile.lastPeriodDate === today) return;
-    const day = new Date().getDate();
-    handleUpdateProfile({ lastPeriodDate: today });
-    setDayDataMap((prev) => {
-      const key = dayKey(day);
-      const existing = prev[key] || blankDay(day, { ...profile, lastPeriodDate: today });
-      return {
-        ...prev,
-        [key]: { ...existing, date: key, flow: existing.flow && existing.flow !== 'Yok' ? existing.flow : 'Hafif' },
-      };
+  const handlePeriodStarted = (start = toLocalISO(new Date())) => {
+    const result = addPeriodStart(cycles, profile.lastPeriodDate, start, toLocalISO(new Date()), profile.cycleLength, profile.periodLength);
+    if (!result) return false;
+    setCycles(result.cycles);
+    if (result.latest !== profile.lastPeriodDate) handleUpdateProfile({ lastPeriodDate: result.latest });
+    const date = parseLocalISO(start)!;
+    setDayDataMap(prev => {
+      const existing = prev[start];
+      return { ...prev, [start]: {
+        ...existing, date: start, dayNumber: date.getDate(),
+        dayName: date.toLocaleDateString(getLocale(), { weekday: 'long' }),
+        cycleDay: 1, phase: 'regl', isToday: start === toLocalISO(new Date()),
+        flow: existing?.flow && existing.flow !== 'Yok' ? existing.flow : 'Hafif',
+      } };
     });
-    showToast('Yeni döngü', 'Bugün 1. gün. Sayaç buradan başladı.', 'success');
+    showToast('Periyot başlangıcı kaydedildi', start === toLocalISO(new Date()) ? 'Bugün 1. gün. Sayaç buradan başladı.' : 'Seçtiğin tarih döngü geçmişine eklendi.', 'success');
+    return true;
   };
 
   const handleUpdateMood = (newMood: string) => {

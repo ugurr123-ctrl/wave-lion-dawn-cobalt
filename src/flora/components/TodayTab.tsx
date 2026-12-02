@@ -49,7 +49,7 @@ interface TodayTabProps {
   onToggleSupplement: (id: string) => void;
   userName?: string;
   lastPeriodDate?: string;
-  onPeriodStarted?: () => void;
+  onPeriodStarted?: (start?: string) => boolean;
 }
 
 export const TodayTab: React.FC<TodayTabProps> = ({
@@ -71,6 +71,10 @@ export const TodayTab: React.FC<TodayTabProps> = ({
   lastPeriodDate = '',
   onPeriodStarted,
 }) => {
+  const [showPeriodDate, setShowPeriodDate] = useState(false);
+  const [periodStart, setPeriodStart] = useState(() => toLocalISO(new Date()));
+  const [periodDateError, setPeriodDateError] = useState(false);
+
   // Favorite state
   const [isBreathingActive, setIsBreathingActive] = useState(false);
   const [breathPhase, setBreathPhase] = useState<'Nefes Al (4s)' | 'Tut (7s)' | 'Yavaşça Ver (8s)'>('Nefes Al (4s)');
@@ -336,6 +340,27 @@ export const TodayTab: React.FC<TodayTabProps> = ({
         >
           {translateDisplay(lastPeriodDate === toLocalISO(new Date()) ? 'Bugün periyodumun birinci günü' : 'Periyodumun birinci günü')}
         </button>
+        <button type="button" onClick={() => { setShowPeriodDate(value => !value); setPeriodDateError(false); }} aria-expanded={showPeriodDate} className="mt-3 min-h-11 px-3 text-xs font-bold text-[#b0004a] underline underline-offset-4">
+          {translateDisplay('Geçmiş bir tarihe başlangıç ekle')}
+        </button>
+        {showPeriodDate && (
+          <form className="mt-2 w-full rounded-2xl border border-pink-100 bg-pink-50/50 p-4 text-left space-y-3" onSubmit={event => {
+            event.preventDefault();
+            if (onPeriodStarted?.(periodStart)) { setShowPeriodDate(false); setPeriodDateError(false); }
+            else setPeriodDateError(true);
+          }}>
+            <label className="block text-xs font-bold text-[#805062]">
+              {translateDisplay('Periyot başlangıç tarihi')}
+              <input type="date" required min="1900-01-01" max={toLocalISO(new Date())} value={periodStart} onChange={event => { setPeriodStart(event.target.value); setPeriodDateError(false); }} className="mt-2 block min-h-11 w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-[#1f1a1c]" />
+            </label>
+            <p className="text-xs text-[#805062]">{translateDisplay('Daha eski başlangıçlar geçmişe eklenir; son döngünün başlangıcı değişmez.')}</p>
+            {periodDateError && <p role="alert" className="text-xs text-rose-800">{translateDisplay('Bugün veya geçmişte geçerli bir tarih seç.')}</p>}
+            <div className="flex gap-2">
+              <button type="submit" className="min-h-11 flex-1 rounded-full bg-[#b0004a] px-4 py-2 text-xs font-bold text-white">{translateDisplay('Başlangıcı kaydet')}</button>
+              <button type="button" onClick={() => setShowPeriodDate(false)} className="min-h-11 rounded-full border border-pink-200 bg-white px-4 py-2 text-xs font-bold text-[#805062]">{translateDisplay('Vazgeç')}</button>
+            </div>
+          </form>
+        )}
       </section>
 
       <section className="floria-tab-heading pt-1">

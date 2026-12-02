@@ -1978,5 +1978,12 @@
   "Günlük Biyo-Ritim & Sıvı": "Daily rhythm & hydration",
   "Başlat": "Start",
   "Su bardağı · ": "Glasses of water · ",
-  "Şefkat": "Kindness"
+  "Şefkat": "Kindness",
+  "Geçmiş bir tarihe başlangıç ekle": "Log a past period start",
+  "Periyot başlangıç tarihi": "Period start date",
+  "Daha eski başlangıçlar geçmişe eklenir; son döngünün başlangıcı değişmez.": "Older starts are added to your history without changing your latest cycle start.",
+  "Bugün veya geçmişte geçerli bir tarih seç.": "Choose a valid date today or in the past.",
+  "Başlangıcı kaydet": "Save period start",
+  "Periyot başlangıcı kaydedildi": "Period start saved",
+  "Seçtiğin tarih döngü geçmişine eklendi.": "The selected date was added to your cycle history."
 }
