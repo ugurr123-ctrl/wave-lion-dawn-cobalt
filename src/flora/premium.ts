@@ -6,11 +6,9 @@ export type PremiumPlanId = 'week' | 'month' | 'year';
 export type PremiumReceipt = { plan: PremiumPlanId; until: string };
 export type StorePlan = { id: PremiumPlanId; name: string; price: string; period: string; package: PurchasesPackage };
 export const PREMIUM_INCLUDES = [
-  { title: 'Rehber', text: 'Beslenme, egzersiz, ses, nefes, cilt ve günlük yaşam rehberleri.' },
-  { title: 'PDF özet', text: 'Döngü ve belirti kayıtlarından kişisel özet.' },
   { title: 'Reklamsız', text: 'Aktif abonelik boyunca reklamsız kullanım.' },
 ];
-export const FREE_LINE = 'Bugün, döngü takvimi, su, belirti ve rapor rakamları ücretsiz kalır.';
+export const FREE_LINE = 'Rehber, PDF raporları ve döngü takibi herkes için ücretsiz.';
 let receipt: PremiumReceipt | null = null;
 let managementURL: string | null = null;
 let configured: Promise<boolean> | undefined;
@@ -21,7 +19,6 @@ export function premiumConfigured(): boolean {
     ? import.meta.env.VITE_REVENUECAT_IOS_API_KEY : import.meta.env.VITE_REVENUECAT_ANDROID_API_KEY);
 }
 export function premiumChecked(): boolean { return checked; }
-export function premiumSalesEnabled(): boolean { return available.length > 0; }
 export function readReceipt(): PremiumReceipt | null { return isPremiumActive() ? receipt : null; }
 export function isPremiumActive(now = new Date()): boolean {
   return Boolean(receipt && new Date(receipt.until).getTime() > now.getTime());

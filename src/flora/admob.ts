@@ -39,7 +39,7 @@ function guideAdUnit(): string | null {
   const platform = Capacitor.getPlatform();
   if (platform !== 'ios' && platform !== 'android') return null;
   if (testInventory()) return platform === 'ios' ? 'ca-app-pub-3940256099942544/4411468910' : 'ca-app-pub-3940256099942544/1033173712';
-  const adId = platform === 'ios' ? import.meta.env.VITE_FLORIA_IOS_INTERSTITIAL_ID : import.meta.env.VITE_FLORIA_ANDROID_INTERSTITIAL_ID;
+  const adId = platform === 'ios' ? (import.meta.env.VITE_FLORIA_IOS_INTERSTITIAL_ID || 'ca-app-pub-1265611390628500/8496573005') : import.meta.env.VITE_FLORIA_ANDROID_INTERSTITIAL_ID;
   return /^ca-app-pub-1265611390628500\/\d{10}$/.test(adId ?? '') ? adId : null;
 }
 
@@ -79,6 +79,9 @@ export async function showPreparedGuideReturnAd(): Promise<void> {
 }
 export function adsEnabled(): boolean {
   return Capacitor.isNativePlatform() && import.meta.env.VITE_FLORIA_ADS_ENABLED === 'true';
+}
+export function adFreePurchaseAvailable(): boolean {
+  return adsEnabled() && !testInventory() && adultProfile();
 }
 function adultProfile(): boolean {
   try {

@@ -22,8 +22,7 @@ import { WaterSettingsModal } from './components/WaterSettingsModal';
 import { DoctorReportModal } from './components/DoctorReportModal';
 import { RehberTab } from './components/GuideHub';
 import { cycleDayFromLastPeriod, phaseForCycleDay, parseLocalISO, toLocalISO } from './utils/cycleIntelligence';
-import { isPremiumActive, loadStorePlans, refreshPremium, premiumSalesEnabled } from './premium';
-import { PremiumGarden } from './components/PremiumGarden';
+import { isPremiumActive, loadStorePlans, refreshPremium } from './premium';
 import { defaultPartnerShare, PARTNER_ENABLED } from './types';
 import { syncReminders } from './notifications';
 
@@ -477,7 +476,7 @@ export default function App() {
           ))}
 
           {translateDisplay(activeTab === 'rehber' && (
-            premiumSalesEnabled() && !isPremiumActive() ? <PremiumGarden /> : <RehberTab
+            <RehberTab
               phase={phase}
               cycleDay={cycleDay}
               cycleLength={profile.cycleLength}
@@ -497,7 +496,7 @@ export default function App() {
 
           {translateDisplay(activeTab === 'raporlar' && (
             <ReportsTab
-              onOpenDoctorReport={() => premiumSalesEnabled() && !isPremiumActive() ? setActiveTab('profil') : setShowDoctorReportModal(true)}
+              onOpenDoctorReport={() => setShowDoctorReportModal(true)}
               cycleLength={profile.cycleLength}
               periodLength={profile.periodLength}
               lastPeriodDate={profile.lastPeriodDate}
@@ -534,7 +533,6 @@ export default function App() {
               reminderError={reminderError}
               onReminderError={setReminderError}
             />
-            <PremiumGarden showToast={showToast} />
             </div>
           ))}
         </main>

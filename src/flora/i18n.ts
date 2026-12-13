@@ -19,7 +19,15 @@ function subscribe(callback: () => void) {
   return () => { window.removeEventListener(EVENT, callback); window.removeEventListener('storage', callback); };
 }
 export function useLanguage() { return useSyncExternalStore(subscribe, getLanguage, () => 'tr' as Language); }
-const dictionary: Record<string, string> = english;
+const dictionary: Record<string, string> = {
+  ...english,
+  'Reklamsız kullanım': 'Ad-free experience',
+  'Rehber, PDF raporları ve döngü takibi herkes için ücretsiz.': 'Guide, PDF reports and cycle tracking are free for everyone.',
+  'Premium yalnızca reklamları kaldırır.': 'Premium only removes ads.',
+  '{0} açık. {1} tarihine kadar reklamsız kullanım açık.': '{0} is active. Ad-free until {1}.',
+  'tarihine kadar reklamsız.': 'ad-free until.',
+  'Şu anda reklam gösterilmiyor. Reklam kaldırmak için ödeme gerekmez.': 'Ads are off right now. There’s nothing to pay to remove.',
+};
 const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const patterns = Object.entries(dictionary)
   .filter(([key]) => /\{\d+\}/.test(key) && key.replace(/\{\d+\}/g, '').replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ]/g, '').length >= 3)

@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { UserProfile, SupplementItem, defaultPartnerShare, PartnerShareKey, PARTNER_ENABLED } from '../types';
 import { FloraLogo } from './FloraLogo';
+import { PremiumGarden } from './PremiumGarden';
 import { soundEngine } from '../utils/audio';
 import { triggerRosePollenBurst } from '../utils/confetti';
 import { prepareProfilePhoto } from '../utils/profilePhoto';
@@ -501,6 +502,13 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
 
       {/* FOOTER ACTIONS */}
       <div className="space-y-2 pt-2">
+        <details className="group rounded-2xl border border-pink-100 bg-white overflow-hidden">
+          <summary className="flex items-center justify-between gap-3 min-h-12 cursor-pointer list-none px-3.5 py-3 text-xs font-bold text-[#805062] [&::-webkit-details-marker]:hidden">
+            <span className="flex items-center gap-2"><Sparkles aria-hidden="true" className="w-4 h-4 text-[#d81b60]" />{translateDisplay("Reklamsız kullanım")}</span>
+            <ChevronRight aria-hidden="true" className="w-4 h-4 transition-transform group-open:rotate-90" />
+          </summary>
+          <div className="px-2 pb-2"><PremiumGarden compact showToast={showToast} /></div>
+        </details>
         <button
           onClick={() => {
             soundEngine.playDropletSound();

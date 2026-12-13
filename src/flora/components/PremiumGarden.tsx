@@ -1,6 +1,6 @@
 import { translateDisplay } from '../i18n';
 import React, { useEffect, useState } from 'react';
-import { adPrivacyRequired, openAdPrivacy } from '../admob';
+import { adFreePurchaseAvailable, adPrivacyRequired, openAdPrivacy } from '../admob';
 import { FREE_LINE, formatUntil, isPremiumActive, planName, PREMIUM_INCLUDES, loadStorePlans, purchasePlan, readReceipt, restorePlan, subscriptionManagementURL, type StorePlan } from '../premium';
 
 export function PremiumGarden({
@@ -29,9 +29,10 @@ export function PremiumGarden({
     return () => { mounted = false; window.removeEventListener('flora-premium', sync); window.removeEventListener('flora-ad-privacy', privacySync); };
   }, []);
   const active = isPremiumActive();
+  const canBuy = adFreePurchaseAvailable();
 
   const buy = async (id: StorePlan['id']) => {
-    if (busy) return;
+    if (busy || active || !adFreePurchaseAvailable()) return;
     setBusy(true);
     try {
     const next = await purchasePlan(id);
@@ -76,8 +77,8 @@ export function PremiumGarden({
         <h3 className="text-2xl font-semibold tracking-tight">{translateDisplay("Floria Premium")}</h3>
         <p className="mt-2 text-sm text-white/80 max-w-[32ch] leading-relaxed">
           {translateDisplay(active && receipt
-            ? `${planName(receipt.plan)} açık. ${formatUntil(receipt.until)} tarihine kadar Rehber, PDF ve reklamsız kullanım açık.`
-            : 'Kraliçe planı Rehber’i ve PDF özetini açar, reklamı kaldırır. Döngüyü kaydetmek buna bağlı değil.')}
+            ? `${planName(receipt.plan)} açık. ${formatUntil(receipt.until)} tarihine kadar reklamsız kullanım açık.`
+            : 'Premium yalnızca reklamları kaldırır.')}
         </p>
         <ul className="mt-4 w-full space-y-2 text-left">
           {translateDisplay(PREMIUM_INCLUDES.map((item) => (
@@ -89,7 +90,7 @@ export function PremiumGarden({
         </ul>
         <p className="mt-3 text-[11px] text-white/75 leading-relaxed">{translateDisplay(FREE_LINE)}</p>
       </div>
-      {translateDisplay(plans.length > 0 && <>
+      {translateDisplay(canBuy && plans.length > 0 && <>
       <div className={`relative mt-4 grid gap-2 ${compact ? 'grid-cols-1' : 'grid-cols-3'}`}>
         {translateDisplay(plans.map((plan) => (
           <button
@@ -109,9 +110,10 @@ export function PremiumGarden({
       </div>
       <p className="relative mt-3 text-xs text-center">{translateDisplay("Ödeme mağaza hesabından alınır. Abonelik iptal edilene kadar seçilen dönem ve mağazada gösterilen fiyatla yenilenir. İptali mağazanın abonelik ayarlarından yapabilirsin.")}</p>
       </>)}
+      {!canBuy && !active && <p className="relative mt-3 text-center text-xs text-white/85">{translateDisplay("Şu anda reklam gösterilmiyor. Reklam kaldırmak için ödeme gerekmez.")}</p>}
       <button type="button" disabled={busy} onClick={restore} className="relative mt-3 min-h-11 w-full text-xs font-semibold underline underline-offset-4 cursor-pointer">{translateDisplay("Satın almayı geri yükle")}</button>
       {translateDisplay(busy && <p className="relative mt-4 text-center text-sm" role="status">{translateDisplay("Mağaza işlemi sürüyor…")}</p>)}
-      {translateDisplay(!busy && plans.length === 0 && <p className="relative mt-4 text-center text-sm">{translateDisplay("Premium yakında mağazada kullanıma açılacak.")}</p>)}
+      {translateDisplay(!busy && canBuy && plans.length === 0 && <p className="relative mt-4 text-center text-sm">{translateDisplay("Premium yakında mağazada kullanıma açılacak.")}</p>)}
       <div className="relative mt-3 flex flex-wrap justify-center gap-4 text-xs underline">
         {translateDisplay(active && <a href={subscriptionManagementURL()} target="_blank" rel="noreferrer">{translateDisplay("Aboneliği yönet")}</a>)}
         <a href="https://floria.business/gizlilik/" target="_blank" rel="noreferrer">{translateDisplay("Gizlilik")}</a>
@@ -129,7 +131,7 @@ export function PremiumRibbon({ active, onOpen }: { active: boolean; onOpen: () 
     return (
       <button type="button" onClick={onOpen} className="w-full rounded-[24px] bg-[#4a1230] text-white px-4 py-3 text-left cursor-pointer">
         <p className="text-sm font-semibold">{translateDisplay("👑 Kraliçe açık")}</p>
-        <p className="text-[11px] text-white/75 mt-0.5">{translateDisplay(planName(receipt.plan))} · {translateDisplay(formatUntil(receipt.until))}{translateDisplay(" tarihine kadar. Rehber ve PDF açık.")}</p>
+        <p className="text-[11px] text-white/75 mt-0.5">{translateDisplay(planName(receipt.plan))} · {translateDisplay(formatUntil(receipt.until))}{translateDisplay(" tarihine kadar reklamsız.")}</p>
       </button>
     );
   }
