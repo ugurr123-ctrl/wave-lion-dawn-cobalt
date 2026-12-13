@@ -6,8 +6,10 @@ async function fixture({ testMode = false, adsEnabled = true, live = '', saved =
  const s = { resolveConsent: null, consentStatus: 'OBTAINED', age: 25, premium: false, checked: true, consent: true, requests: 0, shows: 0, bannerOptions: [], removes: 0, configured: true, prepares: [], fullscreen: [], failLoad: false, failShow: false };
  globalThis.window = new EventTarget(); globalThis.document = { visibilityState: 'visible' };
  globalThis.localStorage = {
-  getItem: key => key === 'flora-profile' ? JSON.stringify({ age: s.age }) : saved.get(key),
-  setItem: (key, value) => saved.set(key, value),
+  getItem: key => saved.has(key) ? saved.get(key) : key === 'flora-ad-audience-v1'
+   ? (typeof s.age !== 'number' ? null : s.age >= 18 ? 'adult' : 'restricted') : null,
+  setItem: (key, value) => { saved.set(key, value); if (key === 'flora-ad-audience-v1') s.age = undefined; },
+  removeItem: (key) => { saved.delete(key); if (key === 'flora-ad-audience-v1') s.age = undefined; },
  };
  globalThis.__adsMock = { Capacitor: { isNativePlatform: () => true, getPlatform: () => 'ios' },
   AdmobConsentStatus: { REQUIRED: 'REQUIRED' }, BannerAdPosition: { BOTTOM_CENTER: 'bottom' }, BannerAdSize: { BANNER: 'banner' }, MaxAdContentRating: { ParentalGuidance: 'PG' },
@@ -30,6 +32,23 @@ test('unknown/minor age and unresolved or active premium never request ads', asy
  for (const age of [undefined, 13, 17]) { s.age = age; assert.equal(await api.showAdMobBanner(), false); }
  s.age = 25; s.checked = false; await api.showAdMobBanner(); s.checked = true; s.premium = true; await api.showAdMobBanner();
  assert.equal(s.requests, 0); assert.equal(s.shows, 0);
+});
+test('an explicit local adult choice opens the demo path; clearing it closes both placements', async () => {
+ const { s, api } = await fixture({ testMode: true });
+ s.age = undefined;
+ assert.equal(api.readAdAudience(), 'unset');
+ localStorage.setItem('flora-profile', JSON.stringify({ age: 31, cycleLength: 28, fictionalSymptoms: ['cramps'] }));
+ assert.equal(await api.showAdMobBanner(), false);
+ assert.equal(api.setAdAudience('adult'), true);
+ assert.equal(await api.showAdMobBanner(), true);
+ await api.prepareGuideReturnAd();
+ assert.equal(s.prepares.length, 1);
+ assert.equal(api.setAdAudience('unset'), true);
+ await api.hideAdMobBanner();
+ await api.showPreparedGuideReturnAd();
+ assert.equal(s.removes, 1);
+ assert.equal(s.fullscreen.length, 0);
+ assert.equal(await api.showAdMobBanner(), false);
 });
 test('consent blocks ads; repeated show does not duplicate; hide removes banner', async () => {
  const { s, api } = await fixture(); s.consent = false; assert.equal(await api.showAdMobBanner(), false); assert.equal(s.shows, 0);

@@ -22,7 +22,8 @@ import { WaterSettingsModal } from './components/WaterSettingsModal';
 import { DoctorReportModal } from './components/DoctorReportModal';
 import { RehberTab } from './components/GuideHub';
 import { cycleDayFromLastPeriod, phaseForCycleDay, parseLocalISO, toLocalISO } from './utils/cycleIntelligence';
-import { isPremiumActive, loadStorePlans, refreshPremium } from './premium';
+import { isPremiumActive, refreshPremium } from './premium';
+import { setAdAudience } from './admob';
 import { defaultPartnerShare, PARTNER_ENABLED } from './types';
 import { syncReminders } from './notifications';
 
@@ -147,7 +148,7 @@ export default function App() {
     const refresh = () => { if (document.visibilityState === 'visible') void refreshPremium().catch(() => {}); };
     window.addEventListener('flora-premium', sync);
     document.addEventListener('visibilitychange', refresh);
-    void loadStorePlans().catch(() => {});
+    refresh();
     return () => { window.removeEventListener('flora-premium', sync); document.removeEventListener('visibilitychange', refresh); };
   }, []);
 
@@ -269,6 +270,7 @@ export default function App() {
       showToast('Silme tamamlanamadı', 'Cihaz depolamasına erişilemedi. Lütfen tekrar deneyin.', 'info');
       return;
     }
+    setAdAudience('unset');
     setCycles([]);
     setProfile(emptyProfile());
     setDayDataMap({});

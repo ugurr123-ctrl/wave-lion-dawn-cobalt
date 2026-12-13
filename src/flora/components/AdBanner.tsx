@@ -7,8 +7,15 @@ export function AdBanner({ premium }: { premium: boolean; onRemove: () => void }
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const sync = () => setRevision(value => value + 1);
+    const onVisible = () => { if (document.visibilityState === 'visible') sync(); };
     window.addEventListener('flora-premium', sync);
-    return () => window.removeEventListener('flora-premium', sync);
+    window.addEventListener('flora-ad-audience', sync);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('flora-premium', sync);
+      window.removeEventListener('flora-ad-audience', sync);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, []);
   useEffect(() => {
     let disposed = false;

@@ -22,6 +22,13 @@ export function useLanguage() { return useSyncExternalStore(subscribe, getLangua
 const dictionary: Record<string, string> = {
   ...english,
   'Reklamsız kullanım': 'Ad-free experience',
+  'Reklamlar için yaş tercihi': 'Age preference for ads',
+  'Doğum tarihi istemiyoruz. Seçimin yalnızca bu cihazda tutulur. Belirtmezsen reklam gösterilmez.': 'We do not ask for your date of birth. Your choice stays on this device. If you leave it unset, ads stay off.',
+  '18 yaş ve üzeriyim': 'I am 18 or older',
+  '18 yaşın altındayım': 'I am under 18',
+  'Belirtmek istemiyorum': 'Prefer not to say',
+  'Reklam tercihi kaydedilemedi': 'Could not save the ad preference',
+  'Cihaz depolamasına erişilemedi.': 'Could not access device storage.',
   'Rehber, PDF raporları ve döngü takibi herkes için ücretsiz.': 'Guide, PDF reports and cycle tracking are free for everyone.',
   'Premium yalnızca reklamları kaldırır.': 'Premium only removes ads.',
   '{0} açık. {1} tarihine kadar reklamsız kullanım açık.': '{0} is active. Ad-free until {1}.',
