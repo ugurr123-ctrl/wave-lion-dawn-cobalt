@@ -16,6 +16,7 @@ let guideAd: { adId: string; readyAt: number } | null = null;
 let guideBusy = false;
 let guideLastShown = 0;
 let consentRevision = 0;
+let privacyOpen = false;
 
 function testInventory(): boolean {
   return import.meta.env.VITE_FLORIA_ADS_TEST_MODE === 'true' || import.meta.env.DEV === true;
@@ -25,9 +26,13 @@ async function initializeAds(): Promise<void> {
   await AdMob.initialize({ initializeForTesting: testInventory(), maxAdContentRating: MaxAdContentRating.ParentalGuidance });
   initialized = true;
 }
-function canUseGuideInterstitial(): boolean {
+function eligibleForAds(): boolean {
   return adsEnabled() && adultProfile() && premiumConfigured() && premiumChecked() && !isPremiumActive()
-    && typeof document !== 'undefined' && document.visibilityState === 'visible';
+    && !privacyOpen && typeof document !== 'undefined' && document.visibilityState === 'visible';
+}
+function canUseGuideInterstitial(): boolean { return eligibleForAds(); }
+function canShowBanner(revision: number): boolean {
+  return requested && revision === consentRevision && eligibleForAds();
 }
 function guideCooldownPassed(now: number): boolean {
   try {
@@ -58,7 +63,9 @@ export async function prepareGuideReturnAd(): Promise<void> {
       if (consent.status === AdmobConsentStatus.REQUIRED || !consent.canRequestAds || revision !== consentRevision) return;
       await initializeAds();
       if (!canUseGuideInterstitial() || revision !== consentRevision) return;
-      await AdMob.prepareInterstitial({ adId: unit, isTesting: testInventory(), npa: true });
+      // The native plugin substitutes its own generic unit when isTesting is true.
+      // Our test path already uses Google's official platform-specific demo unit.
+      await AdMob.prepareInterstitial({ adId: unit, isTesting: false, npa: true });
       if (canUseGuideInterstitial() && revision === consentRevision) guideAd = { adId: unit, readyAt: Date.now() };
     }));
   } catch { /* unavailable inventory must not interrupt the guide */ }
@@ -78,10 +85,12 @@ export async function showPreparedGuideReturnAd(): Promise<void> {
   catch { /* keep the transition unblocked, no retries */ }
 }
 export function adsEnabled(): boolean {
-  return Capacitor.isNativePlatform() && import.meta.env.VITE_FLORIA_ADS_ENABLED === 'true';
+  const mode = import.meta.env.VITE_FLORIA_ADS_TEST_MODE;
+  return Capacitor.isNativePlatform() && import.meta.env.VITE_FLORIA_ADS_ENABLED === 'true'
+    && (mode === 'true' || mode === 'false' || import.meta.env.DEV === true);
 }
 export function adFreePurchaseAvailable(): boolean {
-  return adsEnabled() && !testInventory() && adultProfile();
+  return adsEnabled() && !testInventory() && adultProfile() && premiumConfigured();
 }
 function adultProfile(): boolean {
   try {
@@ -91,33 +100,44 @@ function adultProfile(): boolean {
 }
 export function adPrivacyRequired(): boolean { return privacyRequired; }
 export async function openAdPrivacy(): Promise<void> {
-  if (!adsEnabled()) return;
+  if (!adsEnabled() || !privacyRequired || privacyOpen) return;
+  privacyOpen = true;
   consentRevision++;
   guideAd = null;
-  await hideAdMobBanner();
-  await AdMob.showPrivacyOptionsForm();
+  try {
+    await hideAdMobBanner();
+    await AdMob.showPrivacyOptionsForm();
+  } finally {
+    privacyOpen = false;
+  }
   await showAdMobBanner();
 }
 export async function showAdMobBanner(): Promise<boolean> {
   requested = true;
   let result = false;
+  const revision = consentRevision;
   queue = queue.catch(() => {}).then(async () => {
-    if (!requested || !adsEnabled() || !adultProfile() || !premiumChecked() || isPremiumActive()) return;
+    if (!canShowBanner(revision)) return;
     if (shown) { result = true; return; }
     let consent = await AdMob.requestConsentInfo();
-    if (consent.status === AdmobConsentStatus.REQUIRED && consent.isConsentFormAvailable) consent = await AdMob.showConsentForm();
+    if (consent.status === AdmobConsentStatus.REQUIRED && consent.isConsentFormAvailable && canShowBanner(revision)) consent = await AdMob.showConsentForm();
     privacyRequired = consent.privacyOptionsRequirementStatus === 'REQUIRED';
     window.dispatchEvent(new Event('flora-ad-privacy'));
-    if (!consent.canRequestAds || !requested || isPremiumActive()) return;
+    if (consent.status === AdmobConsentStatus.REQUIRED || !consent.canRequestAds || !canShowBanner(revision)) return;
     await initializeAds();
-    if (!requested || isPremiumActive()) return;
+    if (!canShowBanner(revision)) return;
     const ios = Capacitor.getPlatform() === 'ios';
     const adId = testInventory()
       ? (ios ? 'ca-app-pub-3940256099942544/2934735716' : 'ca-app-pub-3940256099942544/6300978111')
       : (ios ? 'ca-app-pub-1265611390628500/4896074078' : 'ca-app-pub-1265611390628500/8198518122');
     await AdMob.showBanner({ adId, adSize: BannerAdSize.BANNER, position: BannerAdPosition.BOTTOM_CENTER,
-      margin: 100, isTesting: testInventory(), npa: true });
+      margin: 100, isTesting: false, npa: true });
     shown = true;
+    if (!canShowBanner(revision)) {
+      await AdMob.removeBanner();
+      shown = false;
+      return;
+    }
     result = true;
   });
   await queue;

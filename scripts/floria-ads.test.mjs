@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
-async function fixture({ testMode = false, live = '', saved = new Map() } = {}) {
- const s = { age: 25, premium: false, checked: true, consent: true, requests: 0, shows: 0, removes: 0, configured: true, prepares: [], fullscreen: [], failLoad: false, failShow: false };
+async function fixture({ testMode = false, adsEnabled = true, live = '', saved = new Map() } = {}) {
+ const s = { resolveConsent: null, consentStatus: 'OBTAINED', age: 25, premium: false, checked: true, consent: true, requests: 0, shows: 0, bannerOptions: [], removes: 0, configured: true, prepares: [], fullscreen: [], failLoad: false, failShow: false };
  globalThis.window = new EventTarget(); globalThis.document = { visibilityState: 'visible' };
  globalThis.localStorage = {
   getItem: key => key === 'flora-profile' ? JSON.stringify({ age: s.age }) : saved.get(key),
@@ -12,12 +12,12 @@ async function fixture({ testMode = false, live = '', saved = new Map() } = {}) 
  globalThis.__adsMock = { Capacitor: { isNativePlatform: () => true, getPlatform: () => 'ios' },
   AdmobConsentStatus: { REQUIRED: 'REQUIRED' }, BannerAdPosition: { BOTTOM_CENTER: 'bottom' }, BannerAdSize: { BANNER: 'banner' }, MaxAdContentRating: { ParentalGuidance: 'PG' },
   isPremiumActive: () => s.premium, premiumChecked: () => s.checked, premiumConfigured: () => s.configured,
-  AdMob: { requestConsentInfo: async () => { s.requests++; return { status: 'OBTAINED', canRequestAds: s.consent }; }, initialize: async () => {}, showBanner: async () => { s.shows++; }, removeBanner: async () => { s.removes++; },
+  AdMob: { requestConsentInfo: async () => { s.requests++; if (s.resolveConsent) await s.resolveConsent; return { status: s.consentStatus, canRequestAds: s.consent }; }, initialize: async () => {}, showBanner: async options => { s.shows++; s.bannerOptions.push(options); }, removeBanner: async () => { s.removes++; },
    showPrivacyOptionsForm: async () => {},
    prepareInterstitial: async options => { s.prepares.push(options); if (s.failLoad) throw Error('no ad'); },
    showInterstitial: async options => { s.fullscreen.push(options); if (s.failShow) throw Error('show failed'); } } };
  let source = (await readFile(new URL('../src/flora/admob.ts', import.meta.url), 'utf8')).replace(/^import .*$/gm,'')
-  .replaceAll('import.meta.env.VITE_FLORIA_ADS_ENABLED', "'true'").replaceAll('import.meta.env.DEV', 'false')
+  .replaceAll('import.meta.env.VITE_FLORIA_ADS_ENABLED', JSON.stringify(String(adsEnabled))).replaceAll('import.meta.env.DEV', 'false')
   .replaceAll('import.meta.env.VITE_FLORIA_ADS_TEST_MODE', JSON.stringify(String(testMode)))
   .replaceAll('import.meta.env.VITE_FLORIA_IOS_INTERSTITIAL_ID', JSON.stringify(live))
   .replaceAll('import.meta.env.VITE_FLORIA_ANDROID_INTERSTITIAL_ID', "''");
@@ -43,7 +43,7 @@ test('guide return does not show before preload, uses non-personalized iOS test 
  await api.showPreparedGuideReturnAd();
  assert.deepEqual(s.fullscreen, []);
  await api.prepareGuideReturnAd();
- assert.deepEqual(s.prepares, [{ adId: 'ca-app-pub-3940256099942544/4411468910', isTesting: true, npa: true }]);
+ assert.deepEqual(s.prepares, [{ adId: 'ca-app-pub-3940256099942544/4411468910', isTesting: false, npa: true }]);
  assert.deepEqual(s.fullscreen, []);
  await Promise.all([api.showPreparedGuideReturnAd(), api.showPreparedGuideReturnAd()]);
  assert.deepEqual(s.fullscreen, [{ adId: 'ca-app-pub-3940256099942544/4411468910' }]);
@@ -97,4 +97,47 @@ test('guide interstitial never waits for a load on return', async () => {
  await api.prepareGuideReturnAd();
  assert.equal(s.fullscreen.length, 1);
  assert.equal(s.prepares.length, 1);
+});
+
+test('iOS ads fail closed without explicit inventory mode; test mode cannot sell ad removal', async () => {
+ for (const configuration of [{ adsEnabled: false }, { testMode: '' }, { testMode: 'unexpected' }]) {
+  const { s, api } = await fixture(configuration);
+  assert.equal(api.adsEnabled(), false);
+  assert.equal(api.adFreePurchaseAvailable(), false);
+  assert.equal(await api.showAdMobBanner(), false);
+  assert.equal(s.requests, 0);
+ }
+ const { s, api } = await fixture({ testMode: true });
+ assert.equal(api.adsEnabled(), true);
+ assert.equal(api.adFreePurchaseAvailable(), false);
+ assert.equal(await api.showAdMobBanner(), true);
+ assert.equal(s.bannerOptions[0].adId, 'ca-app-pub-3940256099942544/2934735716');
+ assert.equal(s.bannerOptions[0].isTesting, false);
+ assert.equal(s.bannerOptions[0].npa, true);
+});
+
+test('banner never runs without configured purchases or unresolved required consent', async () => {
+ const { s, api } = await fixture();
+ s.configured = false;
+ assert.equal(api.adFreePurchaseAvailable(), false);
+ assert.equal(await api.showAdMobBanner(), false);
+ assert.equal(s.requests, 0);
+ s.configured = true;
+ assert.equal(api.adFreePurchaseAvailable(), true);
+ s.consentStatus = 'REQUIRED';
+ assert.equal(await api.showAdMobBanner(), false);
+ assert.equal(s.shows, 0);
+});
+
+test('banner rechecks age and entitlement after asynchronous consent lookup', async () => {
+ const { s, api } = await fixture();
+ let complete;
+ s.resolveConsent = new Promise(resolve => { complete = resolve; });
+ const shown = api.showAdMobBanner();
+ for (let i = 0; i < 5 && !s.requests; i++) await Promise.resolve();
+ assert.equal(s.requests, 1);
+ s.age = 17;
+ complete();
+ assert.equal(await shown, false);
+ assert.equal(s.shows, 0);
 });
