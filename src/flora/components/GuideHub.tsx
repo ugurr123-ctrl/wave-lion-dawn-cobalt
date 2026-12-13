@@ -7,6 +7,7 @@ import { soundEngine } from '../utils/audio';
 import { isLifeId, LifeScreen, RehberAlerts } from './GuideLife';
 import { marketLines, menuFor, readJson, writeJson } from '../guideKitchen';
 import { guideNote } from '../dailyTips';
+import { prepareGuideReturnAd, showPreparedGuideReturnAd } from '../admob';
 
 export type GuideSignals = {
   waterCurrentMl: number;
@@ -337,6 +338,24 @@ export function RehberTab({
   signals: GuideSignals;
 }) {
   const [guideId, setGuideId] = useState<GuideId | null>(null);
+  const pendingReturn = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (pendingReturn.current !== null) cancelAnimationFrame(pendingReturn.current);
+  }, []);
+  const openGuide = (id: GuideId) => {
+    if (pendingReturn.current !== null) cancelAnimationFrame(pendingReturn.current);
+    pendingReturn.current = null;
+    setGuideId(id);
+    void prepareGuideReturnAd();
+  };
+  const returnFromGuide = () => {
+    if (guideId === null || pendingReturn.current !== null) return;
+    setGuideId(null);
+    pendingReturn.current = requestAnimationFrame(() => {
+      pendingReturn.current = null;
+      void showPreparedGuideReturnAd();
+    });
+  };
   useEffect(() => {
     onTitle?.(guideId ? SCREEN_TITLE[guideId] : 'Rehber');
   }, [guideId, onTitle]);
@@ -357,8 +376,8 @@ export function RehberTab({
         lastPeriodDate={lastPeriodDate}
         signals={signals}
         openId={guideId}
-        onOpen={setGuideId}
-        onBack={() => setGuideId(null)}
+        onOpen={openGuide}
+        onBack={returnFromGuide}
       />
     </div>
   );
