@@ -106,13 +106,6 @@ export const TodayTab: React.FC<TodayTabProps> = ({
       document.removeEventListener('visibilitychange', refresh);
     };
   }, []);
-  const todayFormatted = now.toLocaleDateString(getLocale(), {
-    day: 'numeric',
-    month: 'long',
-  });
-  const todayWeekday = now.toLocaleDateString(getLocale(), {
-    weekday: 'long',
-  });
   const currentMonthYear = now.toLocaleDateString(getLocale(), {
     month: 'long',
     year: 'numeric',
@@ -247,18 +240,6 @@ export const TodayTab: React.FC<TodayTabProps> = ({
           <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-rose-500/25 via-fuchsia-400/25 to-amber-300/20 blur-2xl animate-pulse pointer-events-none opacity-90" />
           <div className="absolute -inset-1 rounded-full border border-pink-200/60 pointer-events-none" />
 
-          {/* Clockwise Orbit Ring with Glowing Particles */}
-          <div className="absolute inset-0 pointer-events-none z-20 overflow-visible animate-spin-slow">
-            <span className="absolute -top-3 left-6 text-amber-400 text-sm filter drop-shadow-[0_0_8px_#facc15]">🌸</span>
-            <span className="absolute top-3 right-0 text-emerald-400 text-xs filter drop-shadow-[0_0_8px_#10b981]">🌿</span>
-            <span className="absolute top-12 -right-3 text-pink-500 text-xs filter drop-shadow-[0_0_8px_#ec4899]">✨</span>
-            <span className="absolute bottom-3 right-1 text-cyan-400 text-xs filter drop-shadow-[0_0_8px_#22d3ee]">🌼</span>
-            <span className="absolute -bottom-3 right-10 text-purple-400 text-xs filter drop-shadow-[0_0_8px_#c084fc]">🌺</span>
-            <span className="absolute -bottom-3 left-9 text-rose-400 text-xs filter drop-shadow-[0_0_8px_#fb7185]">🍃</span>
-            <span className="absolute bottom-5 -left-2 text-amber-400 text-xs filter drop-shadow-[0_0_8px_#facc15]">✨</span>
-            <span className="absolute top-5 left-0 text-emerald-400 text-xs filter drop-shadow-[0_0_8px_#10b981]">🌿</span>
-          </div>
-
           {/* Circular Frame with SVG Progress */}
           <div className="relative w-44 h-44 rounded-full bg-gradient-to-br from-pink-50 via-white to-pink-100 flex items-center justify-center p-3 shadow-[0_12px_32px_rgba(216,27,96,0.18),inset_0_2px_4px_rgba(255,255,255,0.9)]">
             <svg className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 120 120">
@@ -361,12 +342,6 @@ export const TodayTab: React.FC<TodayTabProps> = ({
             </div>
           </form>
         )}
-      </section>
-
-      <section className="floria-tab-heading pt-1">
-        <span className="text-xs font-semibold text-[#805062] block">
-          {todayFormatted}, {todayWeekday}
-        </span>
       </section>
 
       {/* RUH HALİ & ÖFKE ÖNCESİ ŞEFKATLİ RAHATLAMA ALANI */}
