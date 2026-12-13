@@ -4,7 +4,8 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 // The dedicated CI branch may build against Google's demo inventory only.
-const admobDeviceQa = process.env.CM_BRANCH === 'qa/floria-ios-admob-demo';
+const admobDeviceQa = process.env.CM_BRANCH === 'qa/floria-ios-admob-demo'
+  || process.env.CM_BRANCH === 'qa/floria-ios-admob-demo-19';
 
 export default defineConfig({
   define: admobDeviceQa ? {
