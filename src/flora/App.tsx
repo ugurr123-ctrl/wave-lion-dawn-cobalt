@@ -7,7 +7,9 @@ import { translateDisplay } from './i18n';
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import { hasAdultAccess, subscribeAdultAccess } from './ageAccess';
+import { AdultEntry } from './components/AdultEntry';
 import { TabType, DayInfo, UserProfile, ToastMessage, SupplementItem, CycleRecord, CyclePhase } from './types';
 import { Header } from './components/Header';
 import { Navigation } from './components/Navigation';
@@ -23,7 +25,7 @@ import { DoctorReportModal } from './components/DoctorReportModal';
 import { RehberTab } from './components/GuideHub';
 import { cycleDayFromLastPeriod, phaseForCycleDay, parseLocalISO, toLocalISO } from './utils/cycleIntelligence';
 import { isPremiumActive, refreshPremium } from './premium';
-import { setAdAudience } from './admob';
+import { resetAdAccess } from './admob';
 import { defaultPartnerShare, PARTNER_ENABLED } from './types';
 import { syncReminders } from './notifications';
 
@@ -111,6 +113,13 @@ const emptyProfile = (): UserProfile => ({
 });
 
 export default function App() {
+  const approved = useSyncExternalStore(subscribeAdultAccess, hasAdultAccess, () => false);
+  const language = useLanguage();
+  useEffect(() => { document.documentElement.lang = language; }, [language]);
+  return approved ? <FloriaApp /> : <AdultEntry />;
+}
+
+function FloriaApp() {
   const language = useLanguage();
   useEffect(() => { document.documentElement.lang = language; }, [language]);
   const [activeTab, setActiveTab] = useState<TabType>('bugun');
@@ -270,7 +279,7 @@ export default function App() {
       showToast('Silme tamamlanamadı', 'Cihaz depolamasına erişilemedi. Lütfen tekrar deneyin.', 'info');
       return;
     }
-    setAdAudience('unset');
+    resetAdAccess();
     setCycles([]);
     setProfile(emptyProfile());
     setDayDataMap({});

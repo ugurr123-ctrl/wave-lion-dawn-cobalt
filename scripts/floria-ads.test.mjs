@@ -6,10 +6,10 @@ async function fixture({ testMode = false, adsEnabled = true, live = '', saved =
  const s = { resolveConsent: null, consentStatus: 'OBTAINED', age: 25, premium: false, checked: true, consent: true, requests: 0, shows: 0, bannerOptions: [], removes: 0, configured: true, prepares: [], fullscreen: [], failLoad: false, failShow: false };
  globalThis.window = new EventTarget(); globalThis.document = { visibilityState: 'visible' };
  globalThis.localStorage = {
-  getItem: key => saved.has(key) ? saved.get(key) : key === 'flora-ad-audience-v1'
-   ? (typeof s.age !== 'number' ? null : s.age >= 18 ? 'adult' : 'restricted') : null,
-  setItem: (key, value) => { saved.set(key, value); if (key === 'flora-ad-audience-v1') s.age = undefined; },
-  removeItem: (key) => { saved.delete(key); if (key === 'flora-ad-audience-v1') s.age = undefined; },
+  getItem: key => saved.has(key) ? saved.get(key) : key === 'flora-adult-access-v1'
+   ? (typeof s.age !== 'number' ? null : s.age >= 18 ? 'confirmed' : null) : null,
+  setItem: (key, value) => { saved.set(key, value); if (key === 'flora-adult-access-v1') s.age = undefined; },
+  removeItem: (key) => { saved.delete(key); if (key === 'flora-adult-access-v1') s.age = undefined; },
  };
  globalThis.__adsMock = { Capacitor: { isNativePlatform: () => true, getPlatform: () => 'ios' },
   AdmobConsentStatus: { REQUIRED: 'REQUIRED' }, BannerAdPosition: { BOTTOM_CENTER: 'bottom' }, BannerAdSize: { BANNER: 'banner' }, MaxAdContentRating: { ParentalGuidance: 'PG' },
@@ -23,7 +23,8 @@ async function fixture({ testMode = false, adsEnabled = true, live = '', saved =
   .replaceAll('import.meta.env.VITE_FLORIA_ADS_TEST_MODE', JSON.stringify(String(testMode)))
   .replaceAll('import.meta.env.VITE_FLORIA_IOS_INTERSTITIAL_ID', JSON.stringify(live))
   .replaceAll('import.meta.env.VITE_FLORIA_ANDROID_INTERSTITIAL_ID', "''");
- source = 'const { Capacitor, AdMob, AdmobConsentStatus, BannerAdPosition, BannerAdSize, MaxAdContentRating, isPremiumActive, premiumChecked, premiumConfigured } = globalThis.__adsMock;\n' + source;
+ const access = await readFile(new URL('../src/flora/ageAccess.ts', import.meta.url), 'utf8');
+ source = access + '\n' + 'const { Capacitor, AdMob, AdmobConsentStatus, BannerAdPosition, BannerAdSize, MaxAdContentRating, isPremiumActive, premiumChecked, premiumConfigured } = globalThis.__adsMock;\n' + source;
  const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
  return { s, api: await import('data:text/javascript;base64,' + Buffer.from(js + '\n//' + Math.random()).toString('base64')) };
 }
@@ -36,14 +37,18 @@ test('unknown/minor age and unresolved or active premium never request ads', asy
 test('an explicit local adult choice opens the demo path; clearing it closes both placements', async () => {
  const { s, api } = await fixture({ testMode: true });
  s.age = undefined;
- assert.equal(api.readAdAudience(), 'unset');
+ assert.equal(api.hasAdultAccess(), false);
+ localStorage.setItem('flora-ad-audience-v1', 'adult');
+ assert.equal(api.hasAdultAccess(), false);
+ assert.equal(api.confirmAdultAccess(false), false);
  localStorage.setItem('flora-profile', JSON.stringify({ age: 31, cycleLength: 28, fictionalSymptoms: ['cramps'] }));
  assert.equal(await api.showAdMobBanner(), false);
- assert.equal(api.setAdAudience('adult'), true);
+ assert.equal(api.confirmAdultAccess(true), true);
  assert.equal(await api.showAdMobBanner(), true);
  await api.prepareGuideReturnAd();
  assert.equal(s.prepares.length, 1);
- assert.equal(api.setAdAudience('unset'), true);
+ localStorage.removeItem(api.ADULT_ACCESS_KEY);
+ api.resetAdAccess();
  await api.hideAdMobBanner();
  await api.showPreparedGuideReturnAd();
  assert.equal(s.removes, 1);

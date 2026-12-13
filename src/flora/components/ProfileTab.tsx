@@ -2,7 +2,6 @@ import { getLanguage, setLanguage } from '../i18n';
 import { getLocale } from '../i18n';
 import { translateDisplay } from '../i18n';
 import React, { useState, useRef } from 'react';
-import { adsEnabled, readAdAudience, setAdAudience, type AdAudience } from '../admob';
 import {
   Sparkles,
   Settings,
@@ -71,14 +70,6 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
   const [showHormoneModal, setShowHormoneModal] = useState<boolean>(false);
   const [showHelpModal, setShowHelpModal] = useState<boolean>(false);
   const [showResetModal, setShowResetModal] = useState<boolean>(false);
-  const [adAudience, updateAdAudience] = useState(readAdAudience);
-  const changeAdAudience = (choice: AdAudience) => {
-    if (!setAdAudience(choice)) {
-      showToast('Reklam tercihi kaydedilemedi', 'Cihaz depolamasına erişilemedi.', 'info');
-      return;
-    }
-    updateAdAudience(choice);
-  };
 
   // Add Supplement Form State
   const [newSuppName, setNewSuppName] = useState('');
@@ -507,21 +498,6 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
         <summary className="cursor-pointer font-semibold">{translateDisplay("Gizlilik ve cihazdaki veriler")}</summary>
         <p className="mt-2">{translateDisplay("Döngü, belirti, profil ve takviye kayıtların bu cihazda saklanır. Profil ayarlarından uygulama kayıtlarını silebilirsin.")}</p>
         <p className="mt-2">{translateDisplay("İndirdiğin raporlar ayrı dosyalardır. Bu dosyaları cihazının dosya yöneticisinden silebilirsin.")}</p>
-        {adsEnabled() && (
-          <fieldset className="mt-4 space-y-2">
-            <legend className="font-semibold">{translateDisplay('Reklamlar için yaş tercihi')}</legend>
-            <p className="text-xs text-[#805062]">{translateDisplay('Doğum tarihi istemiyoruz. Seçimin yalnızca bu cihazda tutulur. Belirtmezsen reklam gösterilmez.')}</p>
-            <div className="flex flex-wrap gap-2">
-              {(['adult', 'restricted', 'unset'] as const).map((choice, index) => (
-                <button key={choice} type="button" aria-pressed={adAudience === choice}
-                  onClick={() => changeAdAudience(choice)}
-                  className={`rounded-full border px-3 py-2 text-xs font-semibold ${adAudience === choice ? 'border-pink-400 bg-pink-100' : 'border-pink-100 bg-white'}`}>
-                  {translateDisplay(['18 yaş ve üzeriyim', '18 yaşın altındayım', 'Belirtmek istemiyorum'][index])}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-        )}
       </details>
 
       {/* FOOTER ACTIONS */}

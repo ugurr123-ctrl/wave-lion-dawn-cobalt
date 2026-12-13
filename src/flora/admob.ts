@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { AdMob, AdmobConsentStatus, BannerAdPosition, BannerAdSize, MaxAdContentRating } from '@capacitor-community/admob';
+import { hasAdultAccess, notifyAdultAccessChange } from './ageAccess';
 import { isPremiumActive, premiumChecked, premiumConfigured } from './premium';
 
 export const ADMOB_ANDROID_APP_ID = 'ca-app-pub-1265611390628500~1248085094';
@@ -17,8 +18,6 @@ let guideBusy = false;
 let guideLastShown = 0;
 let consentRevision = 0;
 let privacyOpen = false;
-const AD_AUDIENCE_KEY = 'flora-ad-audience-v1';
-export type AdAudience = 'adult' | 'restricted' | 'unset';
 
 function testInventory(): boolean {
   return import.meta.env.VITE_FLORIA_ADS_TEST_MODE === 'true' || import.meta.env.DEV === true;
@@ -29,7 +28,7 @@ async function initializeAds(): Promise<void> {
   initialized = true;
 }
 function eligibleForAds(): boolean {
-  return adsEnabled() && adultProfile() && premiumConfigured() && premiumChecked() && !isPremiumActive()
+  return adsEnabled() && hasAdultAccess() && premiumConfigured() && premiumChecked() && !isPremiumActive()
     && !privacyOpen && typeof document !== 'undefined' && document.visibilityState === 'visible';
 }
 function canUseGuideInterstitial(): boolean { return eligibleForAds(); }
@@ -92,27 +91,13 @@ export function adsEnabled(): boolean {
     && (mode === 'true' || mode === 'false' || import.meta.env.DEV === true);
 }
 export function adFreePurchaseAvailable(): boolean {
-  return adsEnabled() && !testInventory() && adultProfile() && premiumConfigured();
+  return adsEnabled() && !testInventory() && hasAdultAccess() && premiumConfigured();
 }
-function adultProfile(): boolean {
-  return readAdAudience() === 'adult';
-}
-export function readAdAudience(): AdAudience {
-  try {
-    const choice = localStorage.getItem(AD_AUDIENCE_KEY);
-    return choice === 'adult' || choice === 'restricted' ? choice : 'unset';
-  } catch { return 'unset'; }
-}
-export function setAdAudience(choice: AdAudience): boolean {
-  try {
-    if (choice === 'unset') localStorage.removeItem(AD_AUDIENCE_KEY);
-    else localStorage.setItem(AD_AUDIENCE_KEY, choice);
-  } catch { return false; }
+export function resetAdAccess(): void {
   consentRevision++;
   guideAd = null;
-  if (choice !== 'adult') void hideAdMobBanner().catch(() => {});
-  window.dispatchEvent(new Event('flora-ad-audience'));
-  return true;
+  void hideAdMobBanner().catch(() => {});
+  notifyAdultAccessChange();
 }
 export function adPrivacyRequired(): boolean { return privacyRequired; }
 export async function openAdPrivacy(): Promise<void> {
