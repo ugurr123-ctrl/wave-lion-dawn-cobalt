@@ -28,7 +28,7 @@ import {
 import { UserProfile, SupplementItem, defaultPartnerShare, PartnerShareKey, PARTNER_ENABLED } from '../types';
 import { FloraLogo } from './FloraLogo';
 import { PremiumGarden } from './PremiumGarden';
-import { adPrivacyRequired, openAdPrivacy } from '../admob';
+import { adPrivacyRequired, adsEnabled, openAdPrivacy } from '../admob';
 import { soundEngine } from '../utils/audio';
 import { triggerRosePollenBurst } from '../utils/confetti';
 import { prepareProfilePhoto } from '../utils/profilePhoto';
@@ -528,6 +528,16 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
           </button>
         )}
 
+        {adsEnabled() && (
+          <div className="mt-3 space-y-1 border-t border-pink-100 pt-3">
+            <p>{translateDisplay('Döngü ve sağlık kayıtların reklamlara gönderilmez ve reklam hedeflemesinde kullanılmaz.')}</p>
+            <a href="mailto:support@floria.business?subject=Floria%20ad%20report"
+              className="inline-flex min-h-11 items-center font-semibold text-[#b0004a] underline underline-offset-4">
+              {translateDisplay('Uygunsuz reklamı bildir')}
+            </a>
+            <p className="text-xs text-[#805062]">{translateDisplay('Reklamın adını ve ne zaman gördüğünü yazabilirsin. Sağlık bilgilerini ekleme.')}</p>
+          </div>
+        )}
       </details>
 
       {/* FOOTER ACTIONS */}

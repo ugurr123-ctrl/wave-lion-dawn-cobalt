@@ -1985,5 +1985,8 @@
   "Bugün veya geçmişte geçerli bir tarih seç.": "Choose a valid date today or in the past.",
   "Başlangıcı kaydet": "Save period start",
   "Periyot başlangıcı kaydedildi": "Period start saved",
-  "Seçtiğin tarih döngü geçmişine eklendi.": "The selected date was added to your cycle history."
+  "Seçtiğin tarih döngü geçmişine eklendi.": "The selected date was added to your cycle history.",
+  "Döngü ve sağlık kayıtların reklamlara gönderilmez ve reklam hedeflemesinde kullanılmaz.": "Your cycle and health records are not sent to ad providers or used to target ads.",
+  "Uygunsuz reklamı bildir": "Report an inappropriate ad",
+  "Reklamın adını ve ne zaman gördüğünü yazabilirsin. Sağlık bilgilerini ekleme.": "You can include the ad name and when you saw it. Do not include health information."
 }
