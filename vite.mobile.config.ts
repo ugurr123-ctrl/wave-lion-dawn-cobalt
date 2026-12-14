@@ -7,10 +7,14 @@ import tailwindcss from '@tailwindcss/vite';
 const admobDeviceQa = process.env.CM_BRANCH === 'qa/floria-ios-admob-demo'
   || process.env.CM_BRANCH === 'qa/floria-ios-admob-demo-19';
 
+// Only the explicitly selected iOS distribution workflow can emit live requests.
+const iosLive = process.env.CM_BRANCH === 'prep/floria-ios-live-ads'
+  && process.env.CM_WORKFLOW_ID === 'floria-ios';
+
 export default defineConfig({
-  define: admobDeviceQa ? {
+  define: (admobDeviceQa || iosLive) ? {
     'import.meta.env.VITE_FLORIA_ADS_ENABLED': JSON.stringify('true'),
-    'import.meta.env.VITE_FLORIA_ADS_TEST_MODE': JSON.stringify('true'),
+    'import.meta.env.VITE_FLORIA_ADS_TEST_MODE': JSON.stringify(admobDeviceQa ? 'true' : 'false'),
   } : undefined,
   root: 'mobile',
   publicDir: resolve('public'),
