@@ -1,7 +1,7 @@
 import { getLanguage, setLanguage } from '../i18n';
 import { getLocale } from '../i18n';
 import { translateDisplay } from '../i18n';
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   Sparkles,
   Settings,
@@ -28,6 +28,7 @@ import {
 import { UserProfile, SupplementItem, defaultPartnerShare, PartnerShareKey, PARTNER_ENABLED } from '../types';
 import { FloraLogo } from './FloraLogo';
 import { PremiumGarden } from './PremiumGarden';
+import { adPrivacyRequired, openAdPrivacy } from '../admob';
 import { soundEngine } from '../utils/audio';
 import { triggerRosePollenBurst } from '../utils/confetti';
 import { prepareProfilePhoto } from '../utils/profilePhoto';
@@ -58,6 +59,28 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
 }) => {
   // Goal state
   const [selectedGoal, setSelectedGoal] = useState<'regl' | 'hamilelik' | 'gebelik'>('hamilelik');
+  const [adChoicesAvailable, setAdChoicesAvailable] = useState(adPrivacyRequired);
+  const [adChoicesBusy, setAdChoicesBusy] = useState(false);
+
+  useEffect(() => {
+    const syncAdChoices = () => setAdChoicesAvailable(adPrivacyRequired());
+    window.addEventListener('flora-ad-privacy', syncAdChoices);
+    syncAdChoices();
+    return () => window.removeEventListener('flora-ad-privacy', syncAdChoices);
+  }, []);
+
+  const manageAdChoices = async () => {
+    if (adChoicesBusy) return;
+    setAdChoicesBusy(true);
+    try {
+      await openAdPrivacy();
+    } catch {
+      showToast(translateDisplay('Reklam gizlilik tercihleri'), translateDisplay('Gizlilik seçenekleri açılamadı. Daha sonra tekrar dene.'), 'info');
+    } finally {
+      setAdChoicesBusy(false);
+    }
+  };
+
 
   // Water slider state
   const [sliderLiters, setSliderLiters] = useState<number>(profile.waterGoalMl / 1000 || 2.4);
@@ -498,6 +521,13 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
         <summary className="cursor-pointer font-semibold">{translateDisplay("Gizlilik ve cihazdaki veriler")}</summary>
         <p className="mt-2">{translateDisplay("Döngü, belirti, profil ve takviye kayıtların bu cihazda saklanır. Profil ayarlarından uygulama kayıtlarını silebilirsin.")}</p>
         <p className="mt-2">{translateDisplay("İndirdiğin raporlar ayrı dosyalardır. Bu dosyaları cihazının dosya yöneticisinden silebilirsin.")}</p>
+        {adChoicesAvailable && (
+          <button type="button" disabled={adChoicesBusy} onClick={() => void manageAdChoices()}
+            className="mt-2 min-h-11 text-left font-semibold text-[#b0004a] underline underline-offset-4 disabled:opacity-60">
+            {translateDisplay('Reklam gizlilik tercihleri')}
+          </button>
+        )}
+
       </details>
 
       {/* FOOTER ACTIONS */}

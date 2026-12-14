@@ -1,6 +1,6 @@
 import { translateDisplay } from '../i18n';
 import React, { useEffect, useState } from 'react';
-import { adFreePurchaseAvailable, adPrivacyRequired, openAdPrivacy } from '../admob';
+import { adFreePurchaseAvailable } from '../admob';
 import { FREE_LINE, formatUntil, isPremiumActive, planName, PREMIUM_INCLUDES, loadStorePlans, purchasePlan, readReceipt, restorePlan, subscriptionManagementURL, type StorePlan } from '../premium';
 
 export function PremiumGarden({
@@ -16,17 +16,14 @@ export function PremiumGarden({
   const [note, setNote] = useState('');
   const [plans, setPlans] = useState<StorePlan[]>([]);
   const [busy, setBusy] = useState(true);
-  const [privacyOptions, setPrivacyOptions] = useState(adPrivacyRequired);
   useEffect(() => {
     let mounted = true;
     const sync = () => setReceipt(readReceipt());
     window.addEventListener('flora-premium', sync);
-    const privacySync = () => setPrivacyOptions(adPrivacyRequired());
-    window.addEventListener('flora-ad-privacy', privacySync);
     loadStorePlans().then(items => { if (mounted) { setPlans(items); sync(); } })
       .catch(() => { if (mounted) setNote('Mağazaya bağlanılamadı. Biraz sonra tekrar dene.'); })
       .finally(() => { if (mounted) setBusy(false); });
-    return () => { mounted = false; window.removeEventListener('flora-premium', sync); window.removeEventListener('flora-ad-privacy', privacySync); };
+    return () => { mounted = false; window.removeEventListener('flora-premium', sync); };
   }, []);
   const active = isPremiumActive();
   const canBuy = adFreePurchaseAvailable();
@@ -119,7 +116,6 @@ export function PremiumGarden({
         <a href="https://floria.business/gizlilik/" target="_blank" rel="noreferrer">{translateDisplay("Gizlilik")}</a>
         <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer">{translateDisplay("Kullanım koşulları")}</a>
       </div>
-      {translateDisplay(privacyOptions && <button type="button" className="relative mt-3 min-h-11 w-full text-xs underline" onClick={() => { void openAdPrivacy().catch(() => setNote('Gizlilik seçenekleri açılamadı. Daha sonra tekrar dene.')); }}>{translateDisplay("Reklam gizlilik tercihleri")}</button>)}
       {translateDisplay(note && <p className="relative mt-2 text-center text-[11px] text-white/85">{translateDisplay(note)}</p>)}
     </div>
   );
