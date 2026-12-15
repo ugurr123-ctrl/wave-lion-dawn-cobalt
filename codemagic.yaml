@@ -8,6 +8,8 @@ workflows:
       vars:
         VITE_REVENUECAT_IOS_API_KEY: appl_MpzmHqYaTXmspLrDXyMEwvliFoH
         VITE_FLORIA_ADS_ENABLED: "false"
+        # Explicit workflow marker used by vite.mobile.config.ts; not a built-in.
+        CM_WORKFLOW_ID: "floria-ios"
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.floria.cycle
