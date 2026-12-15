@@ -1,14 +1,6 @@
 workflows:
   floria-ios:
     name: Floria iOS
-    # Temporary recovery for the single signed build 20.
-    triggering:
-      events:
-        - push
-      branch_patterns:
-        - pattern: prep/floria-ios-live-ads
-          include: true
-          source: true
     instance_type: mac_mini_m2
     environment:
       xcode: latest
