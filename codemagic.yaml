@@ -1,6 +1,14 @@
 workflows:
   floria-ios:
     name: Floria iOS
+    # Temporary trigger for the corrected signed build 20 only.
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: prep/floria-ios-live-ads
+          include: true
+          source: true
     instance_type: mac_mini_m2
     environment:
       xcode: latest
