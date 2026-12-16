@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
 async function fixture({ testMode = false, adsEnabled = true, live = '', saved = new Map() } = {}) {
- const s = { resolveConsent: null, consentStatus: 'OBTAINED', age: 25, premium: false, checked: true, consent: true, requests: 0, shows: 0, bannerOptions: [], removes: 0, configured: true, prepares: [], fullscreen: [], failLoad: false, failShow: false };
+ const s = { resolveConsent: null, consentStatus: 'OBTAINED', age: 25, premium: false, checked: true, consent: true, requests: 0, shows: 0, bannerOptions: [], removes: 0, configured: true, prepares: [], fullscreen: [], failLoad: false, failShow: false, attached: false, retained: false, resumes: 0, advance: 0 };
  globalThis.window = new EventTarget(); globalThis.document = { visibilityState: 'visible' };
  globalThis.localStorage = {
   getItem: key => saved.has(key) ? saved.get(key) : key === 'flora-adult-access-v1'
@@ -13,8 +13,10 @@ async function fixture({ testMode = false, adsEnabled = true, live = '', saved =
  };
  globalThis.__adsMock = { Capacitor: { isNativePlatform: () => true, getPlatform: () => 'ios' },
   AdmobConsentStatus: { REQUIRED: 'REQUIRED' }, BannerAdPosition: { BOTTOM_CENTER: 'bottom' }, BannerAdSize: { BANNER: 'banner' }, MaxAdContentRating: { ParentalGuidance: 'PG' },
-  isPremiumActive: () => s.premium, premiumChecked: () => s.checked, premiumConfigured: () => s.configured,
-  AdMob: { requestConsentInfo: async () => { s.requests++; if (s.resolveConsent) await s.resolveConsent; return { status: s.consentStatus, canRequestAds: s.consent }; }, initialize: async () => {}, showBanner: async options => { s.shows++; s.bannerOptions.push(options); }, removeBanner: async () => { s.removes++; },
+  clock: () => Date.now()+s.advance, isPremiumActive: () => s.premium, premiumChecked: () => s.checked, premiumConfigured: () => s.configured,
+  AdMob: { requestConsentInfo: async () => { s.requests++; if (s.resolveConsent) await s.resolveConsent; return { status: s.consentStatus, canRequestAds: s.consent }; }, initialize: async () => {}, showBanner: async options => { s.shows++; s.bannerOptions.push(options); }, removeBanner: async () => { s.removes++; s.attached=false; s.retained=false; },
+   getBannerSize: async () => ({width:s.attached ? 320 : 0, height:s.attached ? 50 : 0}),
+   resumeBanner: async () => { s.resumes++; if(!s.retained) throw Error('native banner missing'); s.attached=true; },
    showPrivacyOptionsForm: async () => {},
    prepareInterstitial: async options => { s.prepares.push(options); if (s.failLoad) throw Error('no ad'); },
    showInterstitial: async options => { s.fullscreen.push(options); if (s.failShow) throw Error('show failed'); } } };
@@ -22,9 +24,9 @@ async function fixture({ testMode = false, adsEnabled = true, live = '', saved =
   .replaceAll('import.meta.env.VITE_FLORIA_ADS_ENABLED', JSON.stringify(String(adsEnabled))).replaceAll('import.meta.env.DEV', 'false')
   .replaceAll('import.meta.env.VITE_FLORIA_ADS_TEST_MODE', JSON.stringify(String(testMode)))
   .replaceAll('import.meta.env.VITE_FLORIA_IOS_INTERSTITIAL_ID', JSON.stringify(live))
-  .replaceAll('import.meta.env.VITE_FLORIA_ANDROID_INTERSTITIAL_ID', "''");
+  .replaceAll('import.meta.env.VITE_FLORIA_ANDROID_INTERSTITIAL_ID', "''").replaceAll('Date.now()', 'clock()');
  const access = await readFile(new URL('../src/flora/ageAccess.ts', import.meta.url), 'utf8');
- source = access + '\n' + 'const { Capacitor, AdMob, AdmobConsentStatus, BannerAdPosition, BannerAdSize, MaxAdContentRating, isPremiumActive, premiumChecked, premiumConfigured } = globalThis.__adsMock;\n' + source;
+ source = access + '\n' + 'const { clock, Capacitor, AdMob, AdmobConsentStatus, BannerAdPosition, BannerAdSize, MaxAdContentRating, isPremiumActive, premiumChecked, premiumConfigured } = globalThis.__adsMock;\n' + source;
  const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
  return { s, api: await import('data:text/javascript;base64,' + Buffer.from(js + '\n//' + Math.random()).toString('base64')) };
 }
@@ -164,4 +166,43 @@ test('banner rechecks age and entitlement after asynchronous consent lookup', as
  complete();
  assert.equal(await shown, false);
  assert.equal(s.shows, 0);
+});
+
+test('foreground leaves an attached banner alone and restores a retained hidden banner', async () => {
+ const {s,api}=await fixture();
+ assert.equal(await api.showAdMobBanner(),true);
+ s.attached=true; s.retained=true; s.advance=10000;
+ document.visibilityState='hidden';
+ assert.equal(await api.showAdMobBanner(true),false);
+ assert.equal(await api.bannerActuallyVisible(),false);
+ document.visibilityState='visible';
+ assert.equal(await api.showAdMobBanner(true),true);
+ assert.equal(await api.bannerActuallyVisible(),true);
+ assert.equal(s.shows,1); assert.equal(s.resumes,0); assert.equal(s.removes,0);
+ s.attached=false; s.advance+=3000;
+ await Promise.all([api.showAdMobBanner(true),api.showAdMobBanner(true)]);
+ assert.equal(s.resumes,1);assert.equal(s.shows,1);
+ assert.equal(await api.bannerActuallyVisible(),true);
+});
+
+test('lost banner recovers once after foreground, without inventing a displayed ad', async () => {
+ const {s,api}=await fixture();
+ await api.showAdMobBanner();
+ assert.equal(await api.bannerActuallyVisible(),false);
+ await api.showAdMobBanner(true);
+ assert.equal(s.shows,1); assert.equal(s.resumes,0);
+ s.advance=10000;
+ await Promise.all([api.showAdMobBanner(true),api.showAdMobBanner(true)]);
+ assert.equal(s.resumes,1); assert.equal(s.removes,1); assert.equal(s.shows,2);
+ assert.equal(await api.bannerActuallyVisible(),false);
+ s.attached=true;
+ assert.equal(await api.bannerActuallyVisible(),true);
+});
+
+test('foreground never recovers inventory for Premium, lost consent or revoked adult access', async () => {
+ for (const change of [s=>{s.premium=true;},s=>{s.consent=false;},s=>{s.age=16;}]){
+   const {s,api}=await fixture(); await api.showAdMobBanner(); s.advance=10000;
+   change(s); assert.equal(await api.showAdMobBanner(true),false);
+   assert.equal(s.shows,1);
+ }
 });
