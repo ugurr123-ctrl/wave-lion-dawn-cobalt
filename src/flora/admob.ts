@@ -7,6 +7,10 @@ export const ADMOB_ANDROID_APP_ID = 'ca-app-pub-1265611390628500~1248085094';
 export const ADMOB_IOS_APP_ID = 'ca-app-pub-1265611390628500~6648139448';
 let requested = false;
 let shown = false;
+let bannerRequestAt = Number.NEGATIVE_INFINITY;
+let bannerResumeAt = Number.NEGATIVE_INFINITY;
+const BANNER_RESUME_DEDUPE_MS = 1500;
+const BANNER_LOADING_GRACE_MS = 4000;
 let initialized = false;
 let privacyRequired = false;
 let queue = Promise.resolve();
@@ -113,13 +117,50 @@ export async function openAdPrivacy(): Promise<void> {
   }
   await showAdMobBanner();
 }
-export async function showAdMobBanner(): Promise<boolean> {
+async function boundedBannerCall<T>(call: Promise<T>): Promise<T> {
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([call, new Promise<never>((_, reject) => {
+      timeout = setTimeout(() => reject(new Error('Banner view did not respond')), 1500);
+    })]);
+  } finally { if (timeout !== undefined) clearTimeout(timeout); }
+}
+
+export async function bannerActuallyVisible(): Promise<boolean> {
+  if (!eligibleForAds()) return false;
+  try {
+    const size = await boundedBannerCall(AdMob.getBannerSize());
+    return eligibleForAds() && size.height > 0 && size.width > 0;
+  } catch { return false; }
+}
+
+/** Reconcile the attached view on return, without refreshing a healthy banner. */
+export async function showAdMobBanner(checkNativeView = false): Promise<boolean> {
   requested = true;
   let result = false;
   const revision = consentRevision;
   queue = queue.catch(() => {}).then(async () => {
     if (!canShowBanner(revision)) return;
-    if (shown) { result = true; return; }
+    if (shown) {
+      const now = Date.now();
+      if (!checkNativeView || now - bannerResumeAt < BANNER_RESUME_DEDUPE_MS) {
+        result = true;
+        return;
+      }
+      bannerResumeAt = now;
+      // The SDK show call resolves before an ad is attached. Avoid treating a
+      // still-loading banner as lost when the user returns very quickly.
+      if (await bannerActuallyVisible()) { result = canShowBanner(revision); return; }
+      if (!canShowBanner(revision) || now - bannerRequestAt < BANNER_LOADING_GRACE_MS) return;
+      try {
+        await boundedBannerCall(AdMob.resumeBanner());
+        if (await bannerActuallyVisible()) { result = canShowBanner(revision); return; }
+      } catch { /* No attached native view to resume. Recover once below. */ }
+      if (!canShowBanner(revision)) return;
+      await AdMob.removeBanner();
+      shown = false;
+      if (!canShowBanner(revision)) return;
+    }
     let consent = await AdMob.requestConsentInfo();
     if (consent.status === AdmobConsentStatus.REQUIRED && consent.isConsentFormAvailable && canShowBanner(revision)) consent = await AdMob.showConsentForm();
     privacyRequired = consent.privacyOptionsRequirementStatus === 'REQUIRED';
@@ -131,6 +172,7 @@ export async function showAdMobBanner(): Promise<boolean> {
     const adId = testInventory()
       ? (ios ? 'ca-app-pub-3940256099942544/2934735716' : 'ca-app-pub-3940256099942544/6300978111')
       : (ios ? 'ca-app-pub-1265611390628500/4896074078' : 'ca-app-pub-1265611390628500/8198518122');
+    bannerRequestAt = Date.now();
     await AdMob.showBanner({ adId, adSize: BannerAdSize.BANNER, position: BannerAdPosition.BOTTOM_CENTER,
       margin: 100, isTesting: false, npa: true });
     shown = true;
@@ -148,6 +190,7 @@ export async function hideAdMobBanner(): Promise<void> {
   requested = false;
   queue = queue.catch(() => {}).then(async () => {
     if (shown) { await AdMob.removeBanner(); shown = false; }
+    bannerResumeAt = Number.NEGATIVE_INFINITY;
   });
   await queue;
 }
