@@ -69,3 +69,38 @@ workflows:
         auth: integration
         submit_to_testflight: false
         submit_to_app_store: false
+  floria-ios-ad-recovery:
+    name: Floria iOS Ad Recovery TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    environment:
+      xcode: latest
+      node: 24
+      vars:
+        VITE_REVENUECAT_IOS_API_KEY: appl_MpzmHqYaTXmspLrDXyMEwvliFoH
+        VITE_FLORIA_ADS_ENABLED: "false"
+        # Explicit workflow marker used by vite.mobile.config.ts; not a built-in.
+        CM_WORKFLOW_ID: "floria-ios-ad-recovery"
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.floria.cycle
+    scripts:
+      - name: Prepare Capacitor
+        script: |
+          npm ci
+          node --test scripts/floria-ad-recovery.test.mjs scripts/floria-ads.test.mjs scripts/floria-premium.test.mjs scripts/floria-adult-access.test.mjs
+          npm run build:ios
+      - name: Sign and build IPA
+        script: |
+          xcode-project use-profiles --project ios/App/App.xcodeproj --custom-export-options='{"testFlightInternalTestingOnly": true}'
+          xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    integrations:
+      app_store_connect: party-box
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false

@@ -24,7 +24,8 @@ import { WaterSettingsModal } from './components/WaterSettingsModal';
 import { DoctorReportModal } from './components/DoctorReportModal';
 import { RehberTab } from './components/GuideHub';
 import { cycleDayFromLastPeriod, phaseForCycleDay, parseLocalISO, toLocalISO } from './utils/cycleIntelligence';
-import { isPremiumActive, refreshPremium } from './premium';
+import { isPremiumActive, premiumChecked, refreshPremium } from './premium';
+import { oneDelayedRecovery } from './adRecovery';
 import { resetAdAccess } from './admob';
 import { defaultPartnerShare, PARTNER_ENABLED } from './types';
 import { syncReminders } from './notifications';
@@ -154,11 +155,31 @@ function FloriaApp() {
   const [, setPremiumRevision] = useState(0);
   useEffect(() => {
     const sync = () => setPremiumRevision(value => value + 1);
-    const refresh = () => { if (document.visibilityState === 'visible') void refreshPremium().catch(() => {}); };
+    let disposed = false;
+    let inFlight = false;
+    // An unavailable purchase check must not grant or remove entitlements.
+    // Retry once on startup, then let foreground/network recovery try again.
+    const retryPremium = oneDelayedRecovery(() => refresh(), 4_000);
+    const refresh = () => {
+      if (disposed || inFlight || document.visibilityState !== 'visible') return;
+      inFlight = true;
+      void refreshPremium().then(() => retryPremium.cancel()).catch(() => {
+        if (!disposed && !premiumChecked()) retryPremium.schedule();
+      }).finally(() => { inFlight = false; });
+    };
     window.addEventListener('flora-premium', sync);
+    window.addEventListener('online', refresh);
+    window.addEventListener('floria-ios-foreground', refresh);
     document.addEventListener('visibilitychange', refresh);
     refresh();
-    return () => { window.removeEventListener('flora-premium', sync); document.removeEventListener('visibilitychange', refresh); };
+    return () => {
+      disposed = true;
+      retryPremium.cancel();
+      window.removeEventListener('flora-premium', sync);
+      window.removeEventListener('online', refresh);
+      window.removeEventListener('floria-ios-foreground', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
   }, []);
 
   // Day Data Map

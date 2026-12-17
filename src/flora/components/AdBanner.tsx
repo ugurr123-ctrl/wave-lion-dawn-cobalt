@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AdMob, BannerAdPluginEvents } from '@capacitor-community/admob';
 import { adsEnabled, bannerActuallyVisible, hideAdMobBanner, showAdMobBanner } from '../admob';
+import { oneDelayedRecovery } from '../adRecovery';
 import { ADULT_ACCESS_EVENT } from '../ageAccess';
 import { isPremiumActive } from '../premium';
 
@@ -28,6 +29,11 @@ export function AdBanner({ premium }: { premium: boolean; onRemove: () => void }
       await showAdMobBanner(foreground).catch(() => false);
       if (!disposed) await refreshSize();
     };
+    // The iOS bridge removes the native view on a failed load, so its
+    // visible-banner auto-refresh cannot recover that initial request.
+    const retryFailedBanner = oneDelayedRecovery(() => {
+      if (!disposed && document.visibilityState === 'visible') void sync(true);
+    }, 60_000);
     const onEligibility = () => { void sync(false); };
     const onForeground = () => { void sync(true); };
     const onVisibility = () => {
@@ -36,10 +42,13 @@ export function AdBanner({ premium }: { premium: boolean; onRemove: () => void }
     };
     const subscriptions = [
       AdMob.addListener(BannerAdPluginEvents.SizeChanged, () => { void refreshSize(); }),
-      AdMob.addListener(BannerAdPluginEvents.Loaded, () => { void refreshSize(); }),
+      AdMob.addListener(BannerAdPluginEvents.Loaded, () => { retryFailedBanner.cancel(); void refreshSize(); }),
       AdMob.addListener(BannerAdPluginEvents.FailedToLoad, () => {
         screenRead++;
-        if (!disposed) setVisible(false);
+        if (!disposed) {
+          setVisible(false);
+          retryFailedBanner.schedule();
+        }
       }),
     ].map(listener => listener.catch(() => null));
     window.addEventListener('flora-premium', onEligibility);
@@ -50,6 +59,7 @@ export function AdBanner({ premium }: { premium: boolean; onRemove: () => void }
 
     return () => {
       disposed = true;
+      retryFailedBanner.cancel();
       window.removeEventListener('flora-premium', onEligibility);
       window.removeEventListener(ADULT_ACCESS_EVENT, onEligibility);
       window.removeEventListener('floria-ios-foreground', onForeground);
