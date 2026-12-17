@@ -71,6 +71,13 @@ workflows:
         submit_to_app_store: false
   floria-ios-ad-recovery:
     name: Floria iOS Ad Recovery TestFlight
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: fix/floria-ad-startup-recovery
+          include: true
+          source: true
     instance_type: mac_mini_m2
     max_build_duration: 20
     environment:
