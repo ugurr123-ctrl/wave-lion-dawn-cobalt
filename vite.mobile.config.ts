@@ -11,7 +11,9 @@ const admobDeviceQa = process.env.CM_BRANCH === 'qa/floria-ios-admob-demo'
 
 // Only the explicitly selected iOS distribution workflow can emit live requests.
 const iosLive = process.env.CM_BRANCH === 'prep/floria-ios-live-ads'
-  && process.env.CM_WORKFLOW_ID === 'floria-ios';
+  && process.env.CM_WORKFLOW_ID === 'floria-ios'
+  || (process.env.CM_BRANCH === 'prep/floria-live-ads-recovery-22'
+    && process.env.CM_WORKFLOW_ID === 'floria-ios-live-recovery');
 
 export default defineConfig({
   define: (admobDeviceQa || iosLive) ? {
