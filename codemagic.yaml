@@ -1,6 +1,6 @@
 workflows:
-  floria-ios-live-recovery:
-    name: Floria Live Ads iOS TestFlight
+  floria-ios-live-app-store:
+    name: Floria iOS App Store upload (live ads)
     instance_type: mac_mini_m2
     max_build_duration: 20
     environment:
@@ -10,7 +10,7 @@ workflows:
         VITE_REVENUECAT_IOS_API_KEY: appl_MpzmHqYaTXmspLrDXyMEwvliFoH
         VITE_FLORIA_ADS_ENABLED: "false"
         # Explicit workflow marker used by vite.mobile.config.ts; not a built-in.
-        CM_WORKFLOW_ID: "floria-ios-live-recovery"
+        CM_WORKFLOW_ID: "floria-ios-live-app-store"
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.floria.cycle
@@ -19,11 +19,11 @@ workflows:
         script: |
           npm ci
           node --test scripts/floria-ad-recovery.test.mjs scripts/floria-ads.test.mjs scripts/floria-premium.test.mjs scripts/floria-adult-access.test.mjs
-          test "$CM_BRANCH" = "prep/floria-live-ads-recovery-22"
+          test "$CM_BRANCH" = "release/floria-1.2.1-app-store"
           npm run build:ios
       - name: Sign and build IPA
         script: |
-          xcode-project use-profiles --project ios/App/App.xcodeproj --custom-export-options='{"testFlightInternalTestingOnly": true}'
+          xcode-project use-profiles --project ios/App/App.xcodeproj
           xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
     artifacts:
       - build/ios/ipa/*.ipa
