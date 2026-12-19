@@ -13,7 +13,9 @@ const admobDeviceQa = process.env.CM_BRANCH === 'qa/floria-ios-admob-demo'
 const iosLive = process.env.CM_BRANCH === 'prep/floria-ios-live-ads'
   && process.env.CM_WORKFLOW_ID === 'floria-ios'
   || (process.env.CM_BRANCH === 'prep/floria-live-ads-recovery-22'
-    && process.env.CM_WORKFLOW_ID === 'floria-ios-live-recovery');
+    && process.env.CM_WORKFLOW_ID === 'floria-ios-live-recovery')
+  || (process.env.CM_BRANCH === 'release/floria-1.2.1-app-store'
+    && process.env.CM_WORKFLOW_ID === 'floria-ios-live-app-store');
 
 export default defineConfig({
   define: (admobDeviceQa || iosLive) ? {
